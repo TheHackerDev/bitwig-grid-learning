@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-pass MG — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Low-pass MG in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>Low-pass MG</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Moog-flavored ladder filter: thick, warm, and slightly compressed-feeling, with a resonance that sings instead of screeches. When a drone needs to feel expensive, this is the filter you reach for.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Low-pass MG</code> is a low-pass filter — it lets frequencies below its <b>cutoff</b> point through and progressively muffles everything above — modeled on the transistor-ladder circuit of classic Moog synthesizers. Think of it as a heavy steel door between you and a loud machine room: closed, you hear only the low rumble through the wall; open it by degrees and the hiss, whine, and clatter of the upper frequencies pour in. The cutoff knob is the door.</p>
+  <p>What separates MG from a textbook filter is character. The ladder circuit compresses and rounds the low end slightly as it works, resonance thins the bass in a musically pleasing way, and pushing level into it saturates gently. It doesn’t just remove highs; it <em>flavors</em> what remains.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Low-pass MG</code> → <code>Audio Out</code>.</li>
+    <li>Hold a low note and sweep the cutoff by hand, from fully open down to nearly closed. That vowel-like “yaaaow” is the most important gesture in subtractive synthesis.</li>
+    <li>Raise resonance to around 50% and sweep again — a whistling peak now rides the cutoff point, ringing at the edge of the door.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.05 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (~15%) into the cutoff. Walk away. That is a drone breathing.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Low-pass MG","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.05 Hz","c":"mov","to":1,"port":"cutoff","label":"x0.15"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A low-pass filter attenuates above its cutoff at a fixed slope; ladder designs like this one roll off steeply enough to genuinely darken a bright source. <b>Resonance</b> feeds the filter’s output back into itself, creating an emphasis peak right at the cutoff frequency — turn it far enough and many ladder filters self-oscillate into a sine you can play. Two behaviors define the MG flavor specifically:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Cutoff</td><td>Where the roll-off begins</td><td>300–800 Hz base, modulated ±15%</td></tr>
+    <tr><td>Resonance</td><td>Peak at the cutoff; thins lows as it rises</td><td>10–30% for glow, not whistle</td></tr>
+    <tr><td>Input level / drive</td><td>How hard the signal hits the ladder</td><td>Push it — this filter likes to be fed</td></tr>
+  </table>
+  <p>Because every Grid signal runs at audio rate, the cutoff input is a full synthesis port: an envelope gives plucks and swells, an LFO gives breathing, and an <em>oscillator</em> gives filter FM — a growling, clangorous sideband texture that is very much on-theme for this manual.</p>
+  <p>Key-tracking matters for drones: cabling pitch into cutoff (partially, through an Attenuate) keeps the filter’s character consistent when you transpose the whole piece.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>MG is the manual’s default <b>body filter</b> — stage two (“color”) of the pipeline, sitting on the main Swarm/Union/Wavetable layer while a character filter (<a href="comb.html">Comb</a>, <a href="vowels.html">Vowels</a>, <a href="ripple.html">Ripple</a>) handles the trouble layer. Foundry Bed hangs its entire slow-breathing motion on one MG cutoff; Tectonic Drift closes with MG darkening a generative wavetable choir.</p>
+  <p>Two placement rules serve you well. Keep the <a href="sub.html">Sub</a> layer <em>out</em> of the filter path (or split with <a href="crossover.html">Crossover-2</a>) so resonance never thins your foundation. And when a drone must get angrier over minutes, modulate the <em>drive into</em> the filter (via <a href="amplify.html">Amplify</a>) rather than only the cutoff — loudness into a ladder is its own timbre control.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Self-oscillation as a voice.</b> At maximum resonance with key-tracked cutoff, MG becomes a playable sine-ish oscillator with a filtered noise floor — patch nothing into it but a whisper of <a href="noise.html">Noise</a> and you have a ghostly whistle layer.</p>
+  <p><b>Filter FM for metal.</b> A <a href="sine.html">Sine</a> at audio rate into cutoff, depth low, adds inharmonic sidebands that track the note — bell-metal color without a ring modulator.</p>
+  <p><b>In the loop.</b> Inside a Feedback Furnace-style loop, a low-pass is the stabilizer: it decides which register the regeneration favors. MG’s low-end compression makes loops feel weighty; if the loop turns to mud, swap in the cleaner <a href="svf.html">SVF</a> bandpass instead.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (ladder low-pass)</li>
+    <li><b>Key controls</b> — cutoff, resonance, input drive</li>
+    <li><b>Sounds like</b> — A heavy door between you and the machine room, opened by degrees</li>
+    <li><b>Pairs with</b> — <a href="sawtooth.html">Sawtooth</a>, <a href="swarm.html">Swarm</a>, <a href="lfo.html">LFO</a>, <a href="low-pass-sk.html">Low-pass SK</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev"></a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext"></a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

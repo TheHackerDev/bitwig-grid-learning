@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poly Grid — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Poly Grid in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Grid devices</span></p>
+    <h1>Poly Grid</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The instrument-shaped Grid: an empty rack that becomes a synthesizer voice. For drone work it is the default chassis — one held note in, an entire evolving machine out, with voice stacking waiting to turn any patch into a choir.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Poly Grid</code> is one of three devices that host Grid patches (alongside <a href="fx-grid.html">FX Grid</a> and <a href="note-grid.html">Note Grid</a>). It sits on a track like any Bitwig instrument: notes go in, audio comes out, and what happens in between is whatever you patch. Think of it as an empty modular case pre-wired to your keyboard — power, pitch, gate, and output jacks already installed, waiting for modules.</p>
+  <p>“Poly” is literal: the whole patch is duplicated per note you hold. Play three notes and three copies of your entire signal chain run in parallel — every oscillator, filter, and envelope, per voice. For drones this is less about playing chords and more about <b>voice stacking</b>: the device can run several copies of even a <em>single</em> note, spread apart in tune and space.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Add <code>Poly Grid</code> to a new track. The default patch already makes sound — a triangle oscillator into an envelope into the output, wired invisibly by <a href="concept-pre-cords.html">pre-cords</a>.</li>
+    <li>Hold a note, then swap the oscillator for a <a href="swarm.html"><code>Swarm</code></a>. Bigger already.</li>
+    <li>Create a one-bar MIDI clip holding a single low C, set it looping. Your hands are now free — this looping held note is the standard drone rig this manual assumes.</li>
+    <li>In the device’s voice settings, raise the voice stack count to 4 and add the Voice Stack modulator to spread each copy’s detune a few cents. One note, four detuned machines.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Poly Grid supplies the patch’s <b>context</b>: which note is held (pitch), whether it’s held (gate), how hard (velocity, pressure, timbre), plus transport and audio-input taps. Modules receive these implicitly through pre-cords — an oscillator’s pitch input already follows the keyboard, an envelope’s gate input already follows the note — which is why patches work before you’ve wired any of it explicitly. Patch the same ports deliberately (via <a href="pitch-in.html">Pitch In</a>, <a href="gate-in-out.html">Gate In</a>) the moment you want to <em>process</em> that context instead of merely receiving it.</p>
+  <table class="knob-table">
+    <tr><th>Device setting</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Voices</td><td>Simultaneous notes (each runs the whole patch)</td><td>Low — 1–2; drones rarely need chords</td></tr>
+    <tr><td>Voice stacking</td><td>Copies per note, spreadable via the Voice Stack modulator</td><td>3–8; spread detune, pan, timbre</td></tr>
+    <tr><td>Mono / retrigger behavior</td><td>How new notes treat running voices</td><td>Legato-friendly; never chop a drone</td></tr>
+  </table>
+  <p>CPU scales with voices × stack, since each copy is a full patch. A 20-module drone stacked ×8 is 160 modules of work — glorious, and worth watching the meter. Note also that a <em>released</em> voice ends after its envelopes close; a drone that must run unattended wants either a looping clip, a latched gate, or generous release times.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Every synthesis recipe in this manual — Foundry Bed, Rust Choir, Machine Room, Feedback Furnace, Tectonic Drift, Grain Static — assumes Poly Grid as the chassis. The practical rig: one looping clip holding C1, a Peak Limiter on the master while you experiment, and the patch built stage by stage (sources → color → grit → space → output) with the modulation brain wired last.</p>
+  <p>Choose a different chassis when the material changes: processing <em>existing audio</em> (field recordings, another synth) wants <a href="fx-grid.html">FX Grid</a>; generating <em>notes for other instruments</em> wants <a href="note-grid.html">Note Grid</a>. The three run the same modules — only the doors differ.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Stack-aware patching.</b> With voice stacking active, the Voice Stack modulator gives each copy a different value — spread not just detune but <em>timbre</em>: wavetable position, filter cutoff, grain rate. Eight copies of Grain Static’s voice with spread rates is a cloud no duplication-by-hand matches.</p>
+  <p><b>Audio into an instrument.</b> Poly Grid can pull outside audio in through <a href="audio-in.html">Audio In</a> — a keyed resonator bank (noise-fed <a href="comb.html">Comb</a> tuned by the held note, exciting on a recording) blurs the instrument/effect line usefully.</p>
+  <p><b>Modulator Out as an export.</b> Evolution logic living inside the patch can steer the rest of the track through <a href="modulator-out.html">Modulator Out</a> — the drone’s own brain automating the post-FX chain.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Grid device (instrument chassis)</li>
+    <li><b>Key controls</b> — voices, voice stacking + Voice Stack modulator, note-context pre-cords</li>
+    <li><b>Sounds like</b> — Whatever you build; ships silent-but-wired</li>
+    <li><b>Pairs with</b> — <a href="fx-grid.html">FX Grid</a>, <a href="note-grid.html">Note Grid</a>, <a href="concept-pre-cords.html">Pre-cords</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev"></a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext"></a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

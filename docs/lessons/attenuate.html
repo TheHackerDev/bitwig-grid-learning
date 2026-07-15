@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attenuate — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Attenuate in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Attenuate</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A volume knob for any cable. The least glamorous module in The Grid and the one this manual insists on most: depth control is patch design, and Attenuate is where depth lives.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Attenuate</code> scales a signal down (and can invert it). That’s all. If a cable is a water pipe, Attenuate is the valve on it — the modulation source decides the <em>shape</em> of the flow, the valve decides <em>how much</em> arrives.</p>
+  <p>Its importance is structural rather than sonic. Most Grid modulation inputs accept a full −1…+1 swing; most musical results want a tiny fraction of that. Without a valve, every LFO you patch slams its target across its whole range and the patch turns to caricature.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Take any patch with an <a href="lfo.html"><code>LFO</code></a> on a filter cutoff — the Foundry Bed opening works.</li>
+    <li>Cable the LFO <em>directly</em> into cutoff. Listen: seasick, cartoonish, the filter sweeping wall to wall.</li>
+    <li>Insert <code>Attenuate</code> in the cable and set it around 15%. Same LFO, same target — but now it breathes instead of flailing.</li>
+    <li>Drag the amount slowly between 5% and 40% and notice you are playing an expression control, not fixing a mistake.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Attenuate multiplies its input by a constant between −1 and +1 (100% = unchanged, 0% = silence, negative = inverted). Three consequences worth internalizing:</p>
+  <p><b>It works on any signal kind.</b> Audio, pitch, phase, gates — everything in The Grid is the same stereo, audio-rate signal, so one module scales them all. Scaling a pitch cable by 50% halves an interval; scaling a phase ramp reshapes a read; scaling audio is a volume fader.</p>
+  <p><b>Inversion is free opposition.</b> One LFO through two Attenuates — one positive, one negative — opens one filter while closing another. Push-pull motion from a single source is the cheapest “interacting machinery” effect available.</p>
+  <p><b>Attenuate + <a href="bias.html">Bias</a> = range mapping.</b> Attenuate sets the swing’s size, Bias slides its center. Any modulator’s output can be mapped onto exactly the parameter range you want: a ±1 LFO becomes “cutoff between 320 and 480 Hz” with two tiny modules. This pair is the grammar of controlled modulation.</p>
+  <div class="tip"><b>Tip</b> — The Level-category utilities (including Attenuate) offer a <b>Stereo-ize</b> inspector option that inverts the value on the right channel. One click turns any modulation into opposite-motion stereo — width with zero extra modules.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s rule: <b>every modulation cable passes through an Attenuate.</b> The slow-LFO lattice only works because each of its many destinations moves a <em>little</em>; the moment depths are hard-wired at full scale, “many shallow modulations” collapses into noise. In Feedback Furnace, one dedicated Attenuate has a starring role — it <em>is</em> the loop gain, the single most dangerous and expressive knob in the patch, deliberately isolated so you can label it and map it to a remote control.</p>
+  <p>Attenuates are also your performance macros in waiting: any depth you find yourself adjusting twice deserves a remote-control mapping, and because it’s a dedicated module, the mapping stays legible months later.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate multiplication.</b> Modulating an Attenuate’s amount at audio rate turns it into a crude VCA/ring-mod stage — though for real four-quadrant work, reach for <a href="sum-product.html">Product</a> or <a href="amplify.html">Amplify</a>.</p>
+  <p><b>Feedback trim discipline.</b> Inside any loop, prefer one clearly-named Attenuate as the gain element over spreading loss across module levels — when a loop misbehaves at 2 a.m., you want exactly one suspect.</p>
+  <p><b>Negative pitch tricks.</b> Inverting a pitch cable (−100%) mirrors intervals around the center — a rising generative line becomes its own falling answer, useful in Tectonic Drift-style patches.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Level utility (signal scaler)</li>
+    <li><b>Key controls</b> — amount (−100%…+100%), Stereo-ize option</li>
+    <li><b>Sounds like</b> — Nothing; it is the valve on every pipe</li>
+    <li><b>Pairs with</b> — <a href="bias.html">Bias</a>, <a href="lfo.html">LFO</a>, <a href="amplify.html">Amplify</a>, <a href="value.html">Value</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev"></a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext"></a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

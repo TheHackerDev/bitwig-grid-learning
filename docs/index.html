@@ -187,6 +187,21 @@
   footer p{font-size:13px;color:var(--faint);font-family:var(--mono);letter-spacing:.04em;max-width:none}
   .verkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+  /* ---------- lesson links ---------- */
+  a.lesson-link{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--rust-hi);text-decoration:none;
+    border-bottom:1px solid var(--rust-dim);padding-bottom:2px}
+  a.lesson-link:hover{color:var(--ink);border-bottom-color:var(--rust)}
+  a.mod{text-decoration:none;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+  a.mod:hover{border-color:var(--rust-dim);background:var(--raised)}
+  a.mod:hover .mopen{color:var(--rust-hi)}
+  .mod .mopen{padding-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--faint)}
+  a.lessons-cta{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:3px;
+    padding:11px 18px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+  a.lessons-cta:hover{color:var(--rust-hi);border-color:var(--rust-dim)}
+
   table.plain{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}
   table.plain th{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
     text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
@@ -209,6 +224,7 @@
   <a href="#evolve"><span class="idx">06</span>Evolution toolbox</a>
   <a href="#outside"><span class="idx">07</span>Outside the Grid</a>
   <a href="#appendix"><span class="idx">08</span>Kit &amp; safety</a>
+  <a href="lessons/index.html" style="margin-top:14px;border-top:1px solid var(--line-soft);padding-top:14px"><span class="idx">»</span>Lesson index</a>
 </nav>
 
 <main class="shifted" id="top">
@@ -229,6 +245,7 @@
     </p>
     <div class="hero-actions">
       <button class="audio-btn" id="audioBtn" type="button"><span class="dot"></span><span id="audioLabel">Hear the architecture — live Web Audio drone</span></button>
+      <a class="lessons-cta" href="lessons/index.html">110 standalone lessons →</a>
       <span class="audio-note">2 detuned saws → folder → swept band-pass → slow LFO lattice. The exact pipeline this manual teaches.</span>
     </div>
   </div>
@@ -259,36 +276,42 @@
         <p>No audio/CV divide: every cable — audio, pitch, gate, phase — is a full-bandwidth <em>stereo pair</em>.
         Any LFO can become an oscillator; any oscillator can modulate a cutoff. Level utilities offer a
         <strong>Stereo-ize</strong> inspector option (inverts the right channel) for instant decorrelated width.</p>
+        <a class="lesson-link" href="lessons/concept-signals.html">Open the lesson →</a>
       </div>
       <div class="concept"><span class="num">1.2</span>
         <h4>±1 is the world · pitch is 0.1 per octave</h4>
         <p>Signals nominally span −1…+1 (envelopes and phase run 0…1). Pitch is calibrated:
         <strong>0.1 = one octave</strong>, centered near middle C. That's why a ±0.01 wobble summed into a
         pitch cable drifts you ±1.2 semitones.</p>
+        <a class="lesson-link" href="lessons/concept-pitch-calibration.html">Open the lesson →</a>
       </div>
       <div class="concept"><span class="num">1.3</span>
         <h4>Phase is time</h4>
         <p>Ramps from 0→1 act as read heads. Warp the ramp (Ø Bend, Ø Formant, Ø Mirror) and you warp
         time and timbre; point it at a <strong>Data</strong> table and you have a sequencer; slow it to
         minutes and you have an evolution timeline.</p>
+        <a class="lesson-link" href="lessons/concept-phase.html">Open the lesson →</a>
       </div>
       <div class="concept"><span class="num">1.4</span>
         <h4>Pre-cords: it's already wired</h4>
         <p>Faded port stubs are <strong>pre-cords</strong> — default connections. Oscillators already
         receive the played note; envelopes already receive the gate; a lone oscillator already reaches
         the output. When a patch behaves psychically, hover the port and check its pre-cord.</p>
+        <a class="lesson-link" href="lessons/concept-pre-cords.html">Open the lesson →</a>
       </div>
       <div class="concept"><span class="num">1.5</span>
         <h4>Feedback needs a Long Delay</h4>
         <p>Cycles are only legal through a <strong>Long Delay</strong> module. Inside every loop:
         <em>attenuate</em> (loop gain &lt; 1), <em>DC-block</em> (High-pass ~25 Hz), <em>limit</em>
         (Saturator as ceiling). Feedback is the heart of industrial drone — see Recipe 04 and the safety card.</p>
+        <a class="lesson-link" href="lessons/concept-feedback.html">Open the lesson →</a>
       </div>
       <div class="concept"><span class="num">+</span>
         <h4>Watch the spectrum, not the clock</h4>
         <p>Drop <strong>Spectrum</strong> and <strong>Oscilloscope</strong> modules anywhere, free.
         Drone work happens over minutes; your eyes confirm what your ears adapt to. 6.1 adds a
         <strong>Tuner</strong> module for pinning resonators to found-sound sources.</p>
+        <a class="lesson-link" href="lessons/concept-metering.html">Open the lesson →</a>
       </div>
     </div>
   </div>
@@ -305,18 +328,21 @@
         <p>Hold or latch one low note (or loop a 1-bar clip of C1) and build the entire drone inside.
         <strong>Voice stacking</strong> (inspector: 3–8 voices + the Voice Stack modulator) turns one
         voice into a detuned choir with a single knob.</p>
+        <a class="lesson-link" href="lessons/poly-grid.html">Open the lesson →</a>
       </div>
       <div class="device">
         <span class="dname">FX Grid</span>
         <span class="drole">Audio effect · processes what exists</span>
         <p>The drone <em>processor</em>: feed field recordings, machine hum, or another synth through
         comb banks, folders, and feedback networks. Natural home of resonator and furnace patches.</p>
+        <a class="lesson-link" href="lessons/fx-grid.html">Open the lesson →</a>
       </div>
       <div class="device">
         <span class="dname">Note Grid</span>
         <span class="drole">Note processor · emits notes &amp; gates</span>
         <p>The generative brain: slow random walks and probability gates driving a Poly Grid (or any
         instrument) downstream. Use it when evolution should happen in <em>notes</em>, not timbre.</p>
+        <a class="lesson-link" href="lessons/note-grid.html">Open the lesson →</a>
       </div>
     </div>
     <p class="prose" style="margin-top:22px">Practical rig: a <strong>Poly Grid</strong> driven by a looping
@@ -330,7 +356,9 @@
     <h2>Module reference for drone work</h2>
     <p class="lede">Grouped by <em>job in the patch</em>, with Bitwig's browser category on each tag.
     Version stamps mark modules newer than 5.0. Sources, filters, shapers, and movement are 90% of
-    every recipe below — learn those four groups first.</p>
+    every recipe below — learn those four groups first. <strong>Every card opens a standalone
+    lesson</strong> that starts at beginner level and works up to advanced technique — study only
+    the ones you don't already know. <a href="lessons/index.html">Browse the full lesson index →</a></p>
     <div id="moduleMount"></div>
   </div>
 </section>
@@ -840,6 +868,37 @@ var GROUPS=[
 ]}
 ];
 
+/* module name → lesson slug */
+var SLUG={'Sine':'sine','Triangle':'triangle','Sawtooth':'sawtooth','Pulse':'pulse','Sub':'sub',
+'Union':'union','Swarm':'swarm','Phase-1':'phase-1','Bite':'bite','Scrawl':'scrawl',
+'Wavetable':'wavetable','Noise':'noise',
+'Pitch In':'pitch-in','Pitch':'pitch','Transpose':'transpose','Zero Crossings':'zero-crossings',
+'Scale':'scale','Scale Steps':'scale-steps','Root Key':'root-key','Pitch Class':'pitch-class','Tuner':'tuner',
+'Phasor':'phasor','Ø Scaler':'phase-scaler','Ø Skew':'phase-skew','Ø Bend':'phase-bend',
+'Ø Mirror':'phase-mirror','Ø Reverse':'phase-reverse','Ø Wrap':'phase-wrap','Ø Formant':'phase-formant',
+'Ø Sinemod':'phase-sinemod','Ø Counter':'phase-counter','Ø Lag':'phase-lag','Step Access':'step-access',
+'Window':'window','Pitches · Steps · Gates · Triggers · Probabilities · Accents':'data-tables',
+'SVF':'svf','XP':'xp','Low-pass LD':'low-pass-ld','Low-pass MG':'low-pass-mg','Low-pass SK':'low-pass-sk',
+'Low-pass / High-pass':'one-pole-filters','Comb':'comb','All-pass':'all-pass','Fizz':'fizz','Rasp':'rasp',
+'Ripple':'ripple','Vowels':'vowels','Dome':'dome',
+'Saturator':'saturator','Distortion':'distortion','Diode':'diode','Push':'push','Heat':'heat',
+'Hard Clip':'hard-clip','Wavefolder':'wavefolder','Soar':'soar','Howl':'howl','Shred':'shred',
+'Cheby':'cheby','Rectifier':'rectifier','Quantizer':'quantizer','Bit-8':'bit-8','Transfer':'transfer',
+'LFO':'lfo','S/H LFO':'sh-lfo','Chance':'chance','Dice':'dice','ADSR':'adsr','AD / AR':'ad-ar',
+'Pluck':'pluck','Segments':'segments','Follower':'follower',
+'Delay':'delay','Mod Delay':'mod-delay','Long Delay':'long-delay','All-pass Delay':'all-pass-delay',
+'Blur':'blur','Chorus+':'chorus-plus','Flanger+':'flanger-plus','Pitch Shift':'pitch-shift',
+'Freq Shift+':'freq-shift-plus',
+'Blend':'blend','Mixer':'mixer','Select / Toggle':'select-toggle','LR Mix':'lr-mix',
+'Stereo Split / Stereo Merge':'stereo-split-merge','Crossover-2 / Crossover-3':'crossover',
+'Value':'value','Attenuate':'attenuate','Bias':'bias','Amplify':'amplify','Bend / Pinch':'bend-pinch',
+'Shift Register':'shift-register','Sum / Product':'sum-product',
+'Sample / Hold · Latch · gates':'logic-family',
+'Audio In':'audio-in','Audio Out':'audio-out','Gate In / Gate Out':'gate-in-out',
+'Modulator Out':'modulator-out','CV In · CV Out · CV Pitch In [5.3] · CV Pitch Out':'cv-io',
+'Oscilloscope · Spectrum · Meter':'scopes'};
+var LBASE=window.LESSON_BASE||'lessons/', LEXT=(window.LESSON_EXT===undefined)?'.html':window.LESSON_EXT;
+
 function modCards(){
   var mount=document.getElementById('moduleMount'); if(!mount) return;
   var h='';
@@ -848,10 +907,13 @@ function modCards(){
     h+='<p class="blurb">'+g.blurb+'</p><div class="modules">';
     g.mods.forEach(function(m){
       var col=CAT[CATKEY[m[1].split(' ')[0]]||'utl']||CAT.utl;
-      h+='<div class="mod" style="--mc:'+col+'"><div class="mhead"><span class="mname">'+m[0]+'</span>'
+      var slug=SLUG[m[0]];
+      var open=slug?('<a class="mod" href="'+LBASE+slug+LEXT+'"'):'<div class="mod"';
+      h+=open+' style="--mc:'+col+'"><div class="mhead"><span class="mname">'+m[0]+'</span>'
         +'<span class="mcat">'+m[1]+'</span>'
         +(m[2]?'<span class="mver">'+m[2]+'</span>':'')
-        +'</div><p class="mdesc">'+m[3]+'</p><p class="mtip"><b>Drone use</b> — '+m[4]+'</p></div>';
+        +'</div><p class="mdesc">'+m[3]+'</p><p class="mtip"><b>Drone use</b> — '+m[4]+'</p>'
+        +(slug?'<p class="mopen">Open the lesson →</p></a>':'</div>');
     });
     h+='</div></div>';
   });

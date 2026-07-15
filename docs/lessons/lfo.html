@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LFO — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on LFO in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>LFO</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The low-frequency oscillator is the hand that turns your knobs while you’re not there. In drone work you rarely use one — you use three to five, running so slowly their cycles take minutes, and that lattice of slow motion is what makes a patch feel alive.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>An LFO (low-frequency oscillator) is an oscillator running below the range of hearing — not a sound, but a <em>gesture generator</em>. Where an audio oscillator’s wave becomes tone, an LFO’s wave becomes movement: a sine shape sweeps a value smoothly up and down; a ramp shape sweeps and snaps back; a square flips between two states. Think of it as a slow, tireless machine operator, endlessly and precisely riding one fader according to a shape you chose.</p>
+  <p>The Grid’s <code>LFO</code> module is the full-featured version: selectable/morphable shape, phase and polarity control, tempo sync, a fade-in option, several reset behaviors, and per-voice (polyphonic) or shared (monophonic) operation.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Audio Out</code> in a <code>Poly Grid</code>; hold a note.</li>
+    <li>Add <code>LFO</code>, set it very slow — around 0.05 Hz, one cycle every 20 seconds.</li>
+    <li>Cable LFO → <a href="attenuate.html"><code>Attenuate</code></a> (set ~15%) → the filter’s cutoff.</li>
+    <li>Hold the note for a full minute. Nothing “happens”, and yet the sound is never the same twice — that is the entire aesthetic of drone modulation, in one cable.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Since every Grid signal is stereo and audio-rate, the LFO is just an oscillator with a very low frequency knob and quality-of-life features. The controls that matter:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Rate</td><td>Cycle speed, free (Hz) or tempo-synced</td><td>0.005–0.1 Hz, free-running</td></tr>
+    <tr><td>Shape</td><td>The gesture: sine, triangle, ramp, square, morphs</td><td>Sine/triangle for breathing</td></tr>
+    <tr><td>Phase / polarity</td><td>Where in the cycle it starts; bipolar vs unipolar</td><td>Offset copies for stereo width</td></tr>
+    <tr><td>Reset mode</td><td>Whether notes restart the cycle</td><td>Free-running — never restart a drone’s weather</td></tr>
+    <tr><td>Mono / poly</td><td>One LFO for all voices, or one per voice</td><td>Poly + voice stacking = shimmer</td></tr>
+  </table>
+  <p>Depth does not live on the LFO — it lives on the cable. Route every LFO through an <a href="attenuate.html">Attenuate</a> (and a <a href="bias.html">Bias</a> if the target needs an offset range). This is the habit that separates controlled evolution from wobble soup.</p>
+  <p>Sub-audio and audio rate are one continuum: push the rate above ~20 Hz and your “modulation” becomes tremolo, then AM sidebands, then ring-mod-like timbre. The border is a speed, not a kind.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s core prescription is the <b>slow-LFO lattice</b>: three to five LFOs at mutually unrelated rates — 0.05, 0.031, 0.013, 0.008 Hz — each attenuated small, each touching two to four destinations. Because the rates share no common factor, the combined state takes astronomically long to repeat: technically periodic, perceptually endless. Foundry Bed is the minimal demonstration (two LFOs and one <a href="sh-lfo.html">S/H LFO</a>); every other recipe assumes it.</p>
+  <p>Prefer <em>many shallow</em> modulations over one deep one. A cutoff moving ±40% announces itself as an effect; five parameters each moving ±5% reads as a living instrument. Reserve the single dramatic mover for a hand-drawn <a href="segments.html">Segments</a> arc.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Phase-offset stereo.</b> Duplicate an LFO cable through <a href="phase-wrap.html">Ø Wrap</a> (or a second LFO at the same rate, phase-shifted) and modulate left-ish and right-ish targets separately — the two channels of your drone drift apart and rejoin on a tide.</p>
+  <p><b>LFO-on-LFO.</b> A 0.008 Hz LFO modulating a 0.1 Hz LFO’s <em>rate</em> produces motion that accelerates and relaxes organically — machinery under varying load.</p>
+  <p><b>Audio-rate abuse.</b> Cable the LFO at 30–200 Hz into a filter cutoff or <a href="amplify.html">Amplify</a> gain for rough AM/filter-FM textures; the shape control then acts as a crude spectrum designer.</p>
+  <p><b>When not to use it.</b> Perfectly periodic motion eventually reads as mechanical in the wrong way. If a destination should <em>wander</em> rather than <em>cycle</em>, hand it to the slewed <a href="sh-lfo.html">S/H LFO</a> instead.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — LFO module (modulation source)</li>
+    <li><b>Key controls</b> — rate, shape, reset mode, mono/poly</li>
+    <li><b>Sounds like</b> — Nothing; it is the invisible hand on the fader</li>
+    <li><b>Pairs with</b> — <a href="attenuate.html">Attenuate</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="segments.html">Segments</a>, <a href="low-pass-mg.html">Low-pass MG</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev"></a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext"></a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

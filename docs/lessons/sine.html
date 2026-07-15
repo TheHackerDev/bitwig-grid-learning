@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sine — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Sine in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Sine</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The purest tone there is: one frequency, no overtones. Useless-sounding on paper, and yet two of them in the wrong ratio is the fastest route to transformer hum, bell metal, and industrial menace in The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Sine</code> module generates a sine wave — the sound of a single frequency with nothing above it. Strike a tuning fork, or stand near a large electrical transformer with everything else silent: that smooth, round, slightly unreal tone is a sine. Every other waveform (saw, square, anything) can be described as a stack of sines; this module gives you the raw ingredient by itself.</p>
+  <p>Because it has no overtones of its own, a sine is a <em>probe</em> and a <em>building block</em>: filters barely change it, but shapers, ring modulation, and FM transform it completely — and you hear exactly what those processes add, because anything you hear above the fundamental was put there by your patch.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>. It opens with a default oscillator patch — replace the oscillator with <code>Sine</code>, cabled to <code>Audio Out</code>.</li>
+    <li>Hold a low note (C2 or so). That is the whole show: one partial.</li>
+    <li>Add a <code>Spectrum</code> module after the Sine. One spike. Now insert a <a href="wavefolder.html"><code>Wavefolder</code></a> between Sine and out and slowly raise its fold amount while watching: harmonics sprout one by one. This before/after is the clearest waveshaping demonstration The Grid can give you.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Wavefolder","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.03 Hz","c":"mov","to":1,"port":"fold","label":"slow swell"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Like every Grid oscillator, Sine is a phase ramp feeding a waveform lookup — here the lookup is the sine function itself (see <a href="concept-phase.html">Phase is time</a>). Its pitch input is pre-corded to the note you play; a frequency offset in Hz lets you detune it absolutely rather than musically, which matters more than it sounds: two sines 3 Hz apart <em>beat</em> at 3 Hz regardless of pitch, a mechanical throb that reads as machinery rather than chorus.</p>
+  <p>The phase and sync inputs are the advanced doors. Feeding audio into the phase input is phase modulation — the DX7 method — and the modulator-to-carrier frequency ratio decides the character: whole-number ratios (2:1, 3:1) give harmonic, brassy spectra; awkward ratios (1:1.41, 1:2.76) give clangorous, bell-like inharmonic spectra. Sync restarts the cycle from an external edge, adding buzzy resonance-like overtones.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Pitch input</td><td>Musical tuning (pre-corded to the note)</td><td>Root, or fixed via <a href="pitch.html">Pitch</a></td></tr>
+    <tr><td>Frequency offset (Hz)</td><td>Absolute detune, pitch-independent</td><td>±0.5–5 Hz for slow beating</td></tr>
+    <tr><td>Phase input</td><td>External read position — PM territory</td><td>Audio-rate for metal, LFO for wow</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Sine plays three roles in the manual’s pipeline. As <b>foundation</b>: a sine one or two octaves under the stack is weight without mud, since it adds exactly one partial (the Machine Room recipe pins one at ~50 Hz for mains hum, then uses <a href="rectifier.html">Rectifier</a> to grow the transformer harmonics). As <b>trouble layer</b>: the Rust Choir recipe multiplies two sines at a 1:2.76 ratio through <a href="sum-product.html">Product</a> — ring modulation — producing sum and difference partials no scale contains. As <b>probe</b>: when a feedback loop or shaper chain behaves mysteriously, swap the input for a lone sine and the mystery usually confesses.</p>
+  <p>A sine drone with <em>nothing but amplitude movement</em> is also a legitimate texture — cable a slow <a href="lfo.html">LFO</a> into an <a href="amplify.html">Amplify</a> and you have the throb that sits under everything else.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Stacked-sine additive.</b> Several Sines through <a href="transpose.html">Transpose</a> at harmonic intervals, each with its own slow level LFO, is a hand-built additive organ — the drawbar drone, with per-partial evolution no sawtooth can offer.</p>
+  <p><b>PM feedback.</b> A Sine phase-modulating itself through a short loop (via <a href="long-delay.html">Long Delay</a>, attenuated) slides from pure tone through growl into noise as loop gain rises — a one-oscillator intensity macro, used sparingly in Feedback Furnace territory.</p>
+  <p><b>Sub-audio sines are LFOs.</b> Below ~20 Hz the module is a premium LFO with pitch tracking — a vibrato that speeds up as you play higher, for free.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (audio source)</li>
+    <li><b>Key controls</b> — pitch input, Hz offset, phase input, sync</li>
+    <li><b>Sounds like</b> — A tuning fork; two of them slightly apart sound like a power station</li>
+    <li><b>Pairs with</b> — <a href="sum-product.html">Product</a>, <a href="wavefolder.html">Wavefolder</a>, <a href="rectifier.html">Rectifier</a>, <a href="sub.html">Sub</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev"></a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext"></a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>
