@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Module reference and patch recipes for industrial, evolving drone patches in Bitwig Studio’s Grid (up to 6.1).">
+<title>Industrial Drones in The Grid — Bitwig 6.1 Reference</title>
+<style>
+  /* ============ MACHINE-PANEL MANUAL — single committed dark theme ============
+     Deliberate single-theme: the page mirrors Bitwig's dark Grid canvas.       */
+  :root{
+    --bg:#131110; --panel:#1b1815; --raised:#232019; --inset:#0d0c0a;
+    --line:#332c24; --line-soft:#262119;
+    --ink:#eae2d3; --dim:#a49889; --faint:#6f665a;
+    --rust:#d97e3d; --rust-hi:#f0a468; --rust-dim:#8a5527;
+    --audio:#5fb3bf; --pitch:#d4a44e; --phase:#ab90d9; --gate:#93ad62;
+    --slate:#7e96c4; --red:#c8503c; --mauve:#c77b9b; --grey:#8d8577;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --maxw:1120px; --prose:72ch;
+  }
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--serif); font-size:17px; line-height:1.68;
+    margin:0; -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--rust-dim);color:var(--ink)}
+  a{color:var(--rust-hi);text-decoration-color:var(--rust-dim);text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:2px solid var(--rust);outline-offset:2px;border-radius:2px}
+  code,kbd{font-family:var(--mono);font-size:.82em;background:var(--raised);border:1px solid var(--line-soft);
+    border-radius:3px;padding:.08em .38em;color:var(--rust-hi);white-space:nowrap}
+  strong{color:var(--ink)}
+  p,li{color:var(--dim)}
+  p strong, li strong{color:var(--ink)}
+
+  /* ---------- shell ---------- */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  section{scroll-margin-top:24px;padding:72px 0 8px}
+  .prose{max-width:var(--prose)}
+
+  /* ---------- type system ---------- */
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--rust);display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--rust-dim),transparent)}
+  h1,h2,h3{text-wrap:balance;font-weight:700}
+  h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+  h3{font-size:20px;margin:34px 0 10px}
+  .lede{font-size:18px;color:var(--dim);max-width:var(--prose)}
+
+  /* ---------- header / hero ---------- */
+  header.hero{border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+    background:
+      radial-gradient(1100px 420px at 78% -10%, rgba(217,126,61,.10), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgba(234,226,211,.05) 1px, transparent 1.6px);
+    background-size:auto,22px 22px;}
+  .hero-inner{padding:64px 0 0}
+  .stamp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+  .stamp{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    border:1px solid var(--line);color:var(--dim);padding:5px 10px;border-radius:2px;background:rgba(13,12,10,.55)}
+  .stamp.hot{border-color:var(--rust-dim);color:var(--rust-hi)}
+  h1.title{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 18px;letter-spacing:-.015em}
+  h1 .thin{display:block;font-style:italic;font-weight:400;color:var(--dim);font-size:.52em;letter-spacing:0;margin-top:10px}
+  .hero-sub{max-width:62ch;color:var(--dim);font-size:18px;margin:0 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px}
+  button.audio-btn{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+    color:var(--ink);background:var(--raised);border:1px solid var(--rust-dim);border-radius:3px;padding:11px 18px;
+    display:inline-flex;gap:10px;align-items:center;transition:background .15s,border-color .15s}
+  button.audio-btn:hover{background:#2b2620;border-color:var(--rust)}
+  button.audio-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--rust);box-shadow:0 0 8px var(--rust)}
+  button.audio-btn.playing .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+  .audio-note{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.05em}
+  .scope-band{display:block;width:100%;height:170px;margin-top:6px;border-top:1px solid var(--line-soft)}
+
+  /* ---------- cable legend ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:10px 26px;padding:16px 0 20px;border-bottom:1px solid var(--line)}
+  .legend .li{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .legend .swatch{width:26px;height:3px;border-radius:2px}
+  .legend .lk{color:var(--faint);letter-spacing:.1em;text-transform:none}
+
+  /* ---------- nav rail ---------- */
+  nav.rail{display:none}
+  @media(min-width:1360px){
+    nav.rail{display:block;position:fixed;top:0;left:0;bottom:0;width:212px;padding:34px 0 34px 26px;
+      border-right:1px solid var(--line-soft);overflow-y:auto;background:linear-gradient(180deg,#151210,#131110)}
+    nav.rail .nav-h{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--faint);
+      text-transform:uppercase;margin:0 0 14px}
+    nav.rail a{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--dim);
+      text-decoration:none;padding:6px 14px 6px 0;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+    nav.rail a:hover{color:var(--rust-hi);border-left-color:var(--rust-dim)}
+    nav.rail .idx{color:var(--rust);margin-right:8px}
+    main.shifted{margin-left:212px}
+  }
+
+  /* ---------- concept cards ---------- */
+  .card-grid{display:grid;gap:14px;margin-top:28px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .concept{background:var(--panel);border:1px solid var(--line-soft);border-radius:4px;padding:20px 22px}
+  .concept .num{font-family:var(--mono);font-size:11px;color:var(--rust);letter-spacing:.2em}
+  .concept h4{margin:8px 0 8px;font-size:17px;color:var(--ink)}
+  .concept p{margin:0;font-size:14.5px;line-height:1.6}
+
+  /* ---------- device table ---------- */
+  .device{background:var(--panel);border:1px solid var(--line-soft);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .device .dname{font-family:var(--mono);font-size:14px;letter-spacing:.1em;color:var(--ink);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px}
+  .device .dname::before{content:"";width:10px;height:10px;border:2px solid var(--rust);border-radius:2px}
+  .device .drole{font-size:13px;color:var(--faint);font-family:var(--mono);letter-spacing:.04em}
+  .device p{margin:0;font-size:14.5px}
+  .pick{border-color:var(--rust-dim)}
+  .pick .tag-default{font-family:var(--mono);font-size:10px;color:var(--rust-hi);letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- module reference ---------- */
+  .modgroup{margin-top:44px}
+  .modgroup-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .modgroup-head h3{margin:0;font-size:21px}
+  .modgroup-head .count{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.1em}
+  .modgroup .blurb{font-size:15px;color:var(--dim);max-width:var(--prose);margin:12px 0 0}
+  .modules{display:grid;gap:12px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .mod{background:var(--panel);border:1px solid var(--line-soft);border-left:3px solid var(--mc,var(--grey));
+    border-radius:3px;padding:14px 16px 13px;display:flex;flex-direction:column;gap:7px}
+  .mod .mhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .mod .mname{font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:.03em;color:var(--ink)}
+  .mod .mcat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mc,var(--grey));
+    border:1px solid color-mix(in srgb,var(--mc,var(--grey)) 45%,transparent);padding:2px 7px;border-radius:2px}
+  .mod .mver{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--bg);background:var(--rust);
+    padding:2px 6px;border-radius:2px;font-weight:700}
+  .mod .mdesc{font-size:13.5px;line-height:1.55;color:var(--dim);margin:0}
+  .mod .mtip{font-size:12.5px;line-height:1.5;color:var(--faint);margin:0;padding-top:7px;border-top:1px dashed var(--line-soft)}
+  .mod .mtip b{color:var(--rust-hi);font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+
+  /* ---------- diagrams ---------- */
+  .diagram{background:var(--inset);border:1px solid var(--line);border-radius:5px;margin:26px 0 8px;overflow-x:auto}
+  .diagram .dg-head{display:flex;justify-content:space-between;gap:14px;align-items:center;
+    padding:10px 16px;border-bottom:1px solid var(--line-soft);position:sticky;left:0}
+  .diagram .dg-title{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .diagram .dg-note{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em}
+  .diagram svg{display:block}
+  .dg-caption{font-size:13px;color:var(--faint);margin:10px 2px 0;max-width:var(--prose)}
+
+  /* ---------- recipes ---------- */
+  .recipe{border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,var(--panel),var(--bg));
+    padding:30px 30px 26px;margin-top:34px}
+  .recipe-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+  .recipe-head .rnum{font-family:var(--mono);color:var(--rust);font-size:13px;letter-spacing:.2em}
+  .recipe-head h3{margin:0;font-size:26px;letter-spacing:.01em}
+  .recipe-head .rmeta{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .recipe .rteach{font-size:15px;color:var(--dim);font-style:italic;margin:10px 0 0;max-width:var(--prose)}
+  .rcols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:20px}
+  .rcol h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);margin:0 0 10px}
+  .rcol ul{margin:0;padding-left:18px;font-size:14px;line-height:1.62}
+  .rcol li{margin-bottom:6px}
+  .rcol li::marker{color:var(--rust-dim)}
+  .why{border-left:3px solid var(--rust-dim);padding:2px 0 2px 16px;margin-top:22px;max-width:var(--prose)}
+  .why p{margin:0;font-size:14.5px}
+  .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);display:block;margin-bottom:6px}
+  .settings{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .settings th{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);text-align:left;
+    padding:6px 10px;border-bottom:1px solid var(--line)}
+  .settings td{padding:7px 10px;border-bottom:1px solid var(--line-soft);color:var(--dim)}
+  .settings td:first-child{color:var(--ink)}
+  .settings td:last-child{color:var(--rust-hi)}
+
+  /* ---------- toolbox / misc ---------- */
+  .tool{background:var(--panel);border:1px solid var(--line-soft);border-radius:4px;padding:18px 20px}
+  .tool h4{margin:0 0 8px;font-size:16px;display:flex;gap:10px;align-items:baseline}
+  .tool h4 .tnum{font-family:var(--mono);font-size:10.5px;color:var(--rust);letter-spacing:.15em}
+  .tool p{margin:0;font-size:13.5px;line-height:1.6}
+
+  .hazard{border:1px solid var(--red);border-radius:5px;margin-top:30px;overflow:hidden}
+  .hazard-head{background:repeating-linear-gradient(-45deg,rgba(200,80,60,.28) 0 12px,rgba(13,12,10,.7) 12px 24px);
+    padding:12px 20px;font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);
+    border-bottom:1px solid var(--red)}
+  .hazard ol{margin:16px 24px 20px;padding-left:18px;font-size:14.5px;line-height:1.7}
+  .hazard li::marker{color:var(--red);font-family:var(--mono)}
+
+  .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+  .chain .cnode{font-family:var(--mono);font-size:12px;background:var(--raised);border:1px solid var(--line);
+    border-radius:3px;padding:7px 12px;color:var(--ink)}
+  .chain .carrow{color:var(--rust);font-family:var(--mono);font-size:13px}
+
+  footer{border-top:1px solid var(--line);margin-top:88px;padding:36px 0 60px}
+  footer p{font-size:13px;color:var(--faint);font-family:var(--mono);letter-spacing:.04em;max-width:none}
+  .verkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+  table.plain{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}
+  table.plain th{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+    text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+  table.plain td{padding:9px 12px;border-bottom:1px solid var(--line-soft);color:var(--dim);vertical-align:top}
+  .tablewrap{overflow-x:auto}
+  noscript p{color:var(--red);font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+
+
+<nav class="rail" aria-label="Sections">
+  <p class="nav-h">Patchbay index</p>
+  <a href="#top"><span class="idx">00</span>Overview</a>
+  <a href="#thinks"><span class="idx">01</span>How the Grid thinks</a>
+  <a href="#device"><span class="idx">02</span>Pick your Grid</a>
+  <a href="#modules"><span class="idx">03</span>Module reference</a>
+  <a href="#approach"><span class="idx">04</span>The drone pipeline</a>
+  <a href="#recipes"><span class="idx">05</span>Patch recipes</a>
+  <a href="#evolve"><span class="idx">06</span>Evolution toolbox</a>
+  <a href="#outside"><span class="idx">07</span>Outside the Grid</a>
+  <a href="#appendix"><span class="idx">08</span>Kit &amp; safety</a>
+</nav>
+
+<main class="shifted" id="top">
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="stamp-row">
+      <span class="stamp hot">Bitwig Studio · up to 6.1</span>
+      <span class="stamp">Poly Grid / FX Grid / Note Grid</span>
+      <span class="stamp">Field manual № 001</span>
+    </div>
+    <h1 class="title">INDUSTRIAL DRONES<br>IN THE GRID
+      <span class="thin">a module reference &amp; patch design manual for evolving machine-music</span>
+    </h1>
+    <p class="hero-sub">
+      Every module that matters for slow, heavy, self-evolving drones — what it does, why you'd
+      patch it, and six reference designs you can rebuild from scratch. Written for Bitwig Studio
+      through <strong>6.1</strong>, with version stamps on everything newer than 5.0.
+    </p>
+    <div class="hero-actions">
+      <button class="audio-btn" id="audioBtn" type="button"><span class="dot"></span><span id="audioLabel">Hear the architecture — live Web Audio drone</span></button>
+      <span class="audio-note">2 detuned saws → folder → swept band-pass → slow LFO lattice. The exact pipeline this manual teaches.</span>
+    </div>
+  </div>
+  <canvas class="scope-band" id="scope" aria-hidden="true"></canvas>
+</header>
+
+<div class="wrap">
+  <div class="legend" role="img" aria-label="Cable color legend for the patch diagrams">
+    <span class="li lk">Diagram cable key —</span>
+    <span class="li"><span class="swatch" style="background:var(--audio)"></span>Audio</span>
+    <span class="li"><span class="swatch" style="background:var(--pitch)"></span>Pitch</span>
+    <span class="li"><span class="swatch" style="background:var(--phase)"></span>Phase</span>
+    <span class="li"><span class="swatch" style="background:var(--gate)"></span>Gate / Trigger</span>
+    <span class="li"><span class="swatch" style="background:var(--rust)"></span>Modulation — <em style="letter-spacing:0;text-transform:none">the hero of this manual</em></span>
+  </div>
+  <noscript><p>Diagrams and the module cards on this page are drawn by JavaScript — enable it to see the full manual. The same content lives in the repo as <code>industrial-drone-grid-reference.md</code>.</p></noscript>
+</div>
+
+<section id="thinks">
+  <div class="wrap">
+    <p class="eyebrow">01 · Foundations</p>
+    <h2>How The Grid thinks</h2>
+    <p class="lede">Five ideas explain nearly everything that feels like magic in The Grid.
+      Internalize these and the rest of this manual is just picking modules.</p>
+    <div class="card-grid g2">
+      <div class="concept"><span class="num">1.1</span>
+        <h4>Everything is a stereo signal at audio rate</h4>
+        <p>No audio/CV divide: every cable — audio, pitch, gate, phase — is a full-bandwidth <em>stereo pair</em>.
+        Any LFO can become an oscillator; any oscillator can modulate a cutoff. Level utilities offer a
+        <strong>Stereo-ize</strong> inspector option (inverts the right channel) for instant decorrelated width.</p>
+      </div>
+      <div class="concept"><span class="num">1.2</span>
+        <h4>±1 is the world · pitch is 0.1 per octave</h4>
+        <p>Signals nominally span −1…+1 (envelopes and phase run 0…1). Pitch is calibrated:
+        <strong>0.1 = one octave</strong>, centered near middle C. That's why a ±0.01 wobble summed into a
+        pitch cable drifts you ±1.2 semitones.</p>
+      </div>
+      <div class="concept"><span class="num">1.3</span>
+        <h4>Phase is time</h4>
+        <p>Ramps from 0→1 act as read heads. Warp the ramp (Ø Bend, Ø Formant, Ø Mirror) and you warp
+        time and timbre; point it at a <strong>Data</strong> table and you have a sequencer; slow it to
+        minutes and you have an evolution timeline.</p>
+      </div>
+      <div class="concept"><span class="num">1.4</span>
+        <h4>Pre-cords: it's already wired</h4>
+        <p>Faded port stubs are <strong>pre-cords</strong> — default connections. Oscillators already
+        receive the played note; envelopes already receive the gate; a lone oscillator already reaches
+        the output. When a patch behaves psychically, hover the port and check its pre-cord.</p>
+      </div>
+      <div class="concept"><span class="num">1.5</span>
+        <h4>Feedback needs a Long Delay</h4>
+        <p>Cycles are only legal through a <strong>Long Delay</strong> module. Inside every loop:
+        <em>attenuate</em> (loop gain &lt; 1), <em>DC-block</em> (High-pass ~25 Hz), <em>limit</em>
+        (Saturator as ceiling). Feedback is the heart of industrial drone — see Recipe 04 and the safety card.</p>
+      </div>
+      <div class="concept"><span class="num">+</span>
+        <h4>Watch the spectrum, not the clock</h4>
+        <p>Drop <strong>Spectrum</strong> and <strong>Oscilloscope</strong> modules anywhere, free.
+        Drone work happens over minutes; your eyes confirm what your ears adapt to. 6.1 adds a
+        <strong>Tuner</strong> module for pinning resonators to found-sound sources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="device">
+  <div class="wrap">
+    <p class="eyebrow">02 · Chassis</p>
+    <h2>Pick your Grid device</h2>
+    <div class="card-grid g3">
+      <div class="device pick">
+        <span class="dname">Poly Grid</span><span class="tag-default">← default for drones</span>
+        <span class="drole">Instrument · builds voices from nothing</span>
+        <p>Hold or latch one low note (or loop a 1-bar clip of C1) and build the entire drone inside.
+        <strong>Voice stacking</strong> (inspector: 3–8 voices + the Voice Stack modulator) turns one
+        voice into a detuned choir with a single knob.</p>
+      </div>
+      <div class="device">
+        <span class="dname">FX Grid</span>
+        <span class="drole">Audio effect · processes what exists</span>
+        <p>The drone <em>processor</em>: feed field recordings, machine hum, or another synth through
+        comb banks, folders, and feedback networks. Natural home of resonator and furnace patches.</p>
+      </div>
+      <div class="device">
+        <span class="dname">Note Grid</span>
+        <span class="drole">Note processor · emits notes &amp; gates</span>
+        <p>The generative brain: slow random walks and probability gates driving a Poly Grid (or any
+        instrument) downstream. Use it when evolution should happen in <em>notes</em>, not timbre.</p>
+      </div>
+    </div>
+    <p class="prose" style="margin-top:22px">Practical rig: a <strong>Poly Grid</strong> driven by a looping
+    clip holding one note, a <strong>Peak Limiter</strong> on the master while you experiment, and the
+    project tempo slow (drones don't care, but synced LFO divisions get longer). Save every accident as a preset.</p>
+  </div>
+</section>
+<section id="modules">
+  <div class="wrap">
+    <p class="eyebrow">03 · Component stock</p>
+    <h2>Module reference for drone work</h2>
+    <p class="lede">Grouped by <em>job in the patch</em>, with Bitwig's browser category on each tag.
+    Version stamps mark modules newer than 5.0. Sources, filters, shapers, and movement are 90% of
+    every recipe below — learn those four groups first.</p>
+    <div id="moduleMount"></div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <p class="eyebrow">04 · Architecture</p>
+    <h2>The drone pipeline</h2>
+    <p class="lede">Nearly every drone patch — including all six recipes — is one five-stage audio
+    pipeline with a modulation <strong>brain</strong> hovering above it. Build the pipeline left to
+    right, then wire the brain into everything.</p>
+    <div class="diagram" id="dgPipeline"></div>
+    <p class="dg-caption">The brain's rust-colored cables are the whole game: 3–5 slow modulators,
+    each attenuated, each touching 2–4 destinations.</p>
+    <div class="card-grid g2" style="margin-top:26px">
+      <div class="concept"><span class="num">STAGE 1</span><h4>Sources — 2 to 4 layers</h4>
+        <p>A foundation (Sub or Sine an octave down), a body (Swarm / Union / Wavetable at the root), and a
+        <em>trouble layer</em> that carries the industrial character: a ring-mod pair, a noise-fed comb,
+        or a folded sine. Detune layers by cents; tune trouble layers to inharmonic intervals.</p></div>
+      <div class="concept"><span class="num">STAGE 2</span><h4>Color — filters &amp; resonators</h4>
+        <p>One musical filter on the body (Low-pass MG/SK, SVF) + one character filter on the trouble layer
+        (Comb, Rasp, Ripple, Vowels). Key-track combs so the metal follows the note.</p></div>
+      <div class="concept"><span class="num">STAGE 3</span><h4>Grit — shapers</h4>
+        <p>One shaper where it matters, usually after body+trouble are mixed: Wavefolder for clang,
+        Heat/Diode for warmth, Bit-8 for decay. Drive <em>into</em> it through an Amplify so the brain
+        can push intensity over time.</p></div>
+      <div class="concept"><span class="num">STAGE 4</span><h4>Space — width &amp; diffusion</h4>
+        <p>Blur and 2–3 All-pass Delays for diffusion, Chorus+ for ensemble width, Mod Delay for slow smear.
+        Split with Crossover-2 first: the sub layer skips this stage and stays solid.</p></div>
+      <div class="concept"><span class="num">STAGE 5</span><h4>Output — glue &amp; seatbelt</h4>
+        <p>Mixer → gentle Saturator → Audio Out. The Saturator is both glue and safety ceiling.
+        Keep a Peak Limiter after the device while designing.</p></div>
+      <div class="concept"><span class="num">BRAIN</span><h4>The evolution layer</h4>
+        <p>Slow LFOs at unrelated rates, an S/H LFO for drift, a looping Segments for the long arc,
+        a very slow Phasor reading Data tables as a score. Everything audible should move slightly;
+        one or two things should move <em>a lot</em> over minutes.</p></div>
+    </div>
+    <div class="why" style="margin-top:26px"><span class="wl">Tuning for “industrial”</span>
+      <p>Consonant foundation (root, fifth, octaves) with inharmonic trouble on top — ratios like 1 : 2.76,
+      fixed-Hz offsets, frequency-shifted partials. The tension between the two reads as <em>machine</em>.
+      Fully harmonic reads as synth pad; fully inharmonic reads as noise. Industrial lives in between.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recipes">
+  <div class="wrap">
+    <p class="eyebrow">05 · Reference designs</p>
+    <h2>Six patch recipes</h2>
+    <p class="lede">In build order — each teaches techniques the next one assumes. Settings are starting
+    points, not law. Rebuild them from the diagrams; that's the point.</p>
+
+    <!-- ═══════════ RECIPE 1 ═══════════ -->
+    <article class="recipe">
+      <div class="recipe-head"><span class="rnum">RECIPE 01</span><h3>FOUNDRY BED</h3>
+        <span class="rmeta">first drone · ~10 modules · difficulty ▮▯▯▯</span></div>
+      <p class="rteach">A massive detuned bed with slow filter breathing.
+      Teaches: layering, pre-cords, the slow-LFO lattice.</p>
+      <div class="diagram" id="dg1"></div>
+      <div class="rcols">
+        <div class="rcol"><h5>Signal path</h5>
+          <ul>
+            <li><code>Swarm</code> (8 voices, detune ≈30%) and <code>Pulse</code> (+7 st via <code>Transpose</code>, width ≈0.3) → <code>Low-pass MG</code> → <code>Mixer</code>. The quiet fifth adds size without chords.</li>
+            <li><code>Sub</code> (−1 oct) → <code>Mixer</code> directly — lows bypass the filter and stay solid.</li>
+            <li><code>Mixer</code> → <code>Amplify</code> (gain from <code>ADSR</code>: A 4 s / S full / R 10 s) → <code>Saturator</code> (low drive) → <code>Audio Out</code>.</li>
+          </ul>
+        </div>
+        <div class="rcol"><h5>The brain</h5>
+          <div class="tablewrap"><table class="settings">
+            <tr><th>Source</th><th>Rate</th><th>→ Destination</th><th>Depth</th></tr>
+            <tr><td>LFO A · sine</td><td>0.05 Hz</td><td>MG cutoff</td><td>≈15%</td></tr>
+            <tr><td>LFO B · triangle</td><td>0.013 Hz</td><td>Swarm detune</td><td>≈10%</td></tr>
+            <tr><td>S/H LFO · slewed</td><td>0.2 Hz</td><td>Pulse width</td><td>≈3%</td></tr>
+          </table></div>
+          <p style="font-size:13px;color:var(--faint);margin-top:10px">Cutoff base ≈400 Hz, resonance ≈15%.
+          Every mod cable passes through an <code>Attenuate</code> — depth control <em>is</em> patch design.</p>
+        </div>
+      </div>
+      <div class="why"><span class="wl">Why it works</span>
+        <p>Three octave-spread layers + one breathing filter is the minimum viable drone. The LFO rates are
+        mutually unrelated, so the combined state never lines up twice — technically periodic, perceptually endless.</p></div>
+      <div class="why"><span class="wl">Evolve it</span>
+        <p>Voice stacking ×4 with the Voice Stack modulator spreading detune and pan. Swap Swarm → Union for
+        vintage drift. Add Chorus+ before the output. Latch the gate and it drones forever without a keyboard.</p></div>
+    </article>
+
+    <!-- ═══════════ RECIPE 2 ═══════════ -->
+    <article class="recipe">
+      <div class="recipe-head"><span class="rnum">RECIPE 02</span><h3>RUST CHOIR</h3>
+        <span class="rmeta">ring-mod metal · ~14 modules · difficulty ▮▮▯▯</span></div>
+      <p class="rteach">Inharmonic bell-metal sustained by ring modulation and formant morphs.
+      Teaches: Product-as-ring-mod, inharmonic tuning, Vowels.</p>
+      <div class="diagram" id="dg2"></div>
+      <div class="rcols">
+        <div class="rcol"><h5>Signal path</h5>
+          <ul>
+            <li><code>Sine A</code> (root) × <code>Sine B</code> (root × ≈2.76 — Transpose +17.6 st, or detune until it hurts nicely) through <code>Product</code> = ring-mod metal.</li>
+            <li><code>Product</code> → <code>Vowels</code> (slow morph) → <code>Mixer</code>.</li>
+            <li><code>Sawtooth</code> (−12) → <code>Low-pass SK</code> (dark, ≈250 Hz) → <code>Mixer</code> — the body under the metal.</li>
+            <li><code>Mixer</code> → <code>Wavefolder</code> (fold ≈20%) → <code>Blur</code> (subtle) → <code>Audio Out</code>.</li>
+          </ul>
+        </div>
+        <div class="rcol"><h5>The brain</h5>
+          <div class="tablewrap"><table class="settings">
+            <tr><th>Source</th><th>Rate</th><th>→ Destination</th><th>Depth</th></tr>
+            <tr><td>LFO · sine</td><td>0.02 Hz</td><td>Vowels morph</td><td>wide</td></tr>
+            <tr><td>S/H LFO · slewed</td><td>0.1 Hz</td><td>Sine B pitch</td><td>±3 cents</td></tr>
+            <tr><td>Segments · looping</td><td>90 s</td><td>Wavefolder drive (via Amplify)</td><td>0→60%</td></tr>
+          </table></div>
+        </div>
+      </div>
+      <div class="why"><span class="wl">Why it works</span>
+        <p>Ring modulation of inharmonic partners produces sum &amp; difference partials no scale contains —
+        instant foundry. Vowels imposes vocal formants on the clangor (the haunted-PA effect), and the fold
+        drive rides a 90-second drawn curve, giving intensity a long arc.</p></div>
+      <div class="why"><span class="wl">Evolve it</span>
+        <p>Patch <code>Follower</code> (on the saw body) → Sine B's pitch attenuator: the drone's own swells
+        re-tune the metal. Borrow Recipe 03's Chance-gated clank branch for occasional struck-metal events.</p></div>
+    </article>
+
+    <!-- ═══════════ RECIPE 3 ═══════════ -->
+    <article class="recipe">
+      <div class="recipe-head"><span class="rnum">RECIPE 03</span><h3>MACHINE ROOM</h3>
+        <span class="rmeta">electro-mechanical hum · ~16 modules · difficulty ▮▮▯▯</span></div>
+      <p class="rteach">Mains-hum transformer drone, steam, and intermittent metallic clanks.
+      Teaches: Rectifier harmonics, noise-excited Comb, probability events, multiple time scales.</p>
+      <div class="diagram" id="dg3"></div>
+      <div class="rcols">
+        <div class="rcol"><h5>Three branches</h5>
+          <ul>
+            <li><strong>Hum:</strong> <code>Sine</code> pinned to ≈50 Hz by a <code>Pitch</code> module → <code>Rectifier</code> (full-wave, adds the 100 Hz transformer harmonic) → <code>Low-pass</code> ≈800 Hz → <code>Amplify</code> throbbing at 0.3 Hz → <code>Mixer</code>. <code>Sub</code> underneath.</li>
+            <li><strong>Air:</strong> <code>Noise</code> (dark) → <code>Comb</code> (key-tracked, feedback ≈85%) → <code>Mixer</code> — the room's pipework singing.</li>
+            <li><strong>Clanks:</strong> <code>Phasor</code> (¼ note) → <code>Triggers</code> (sparse) → <code>Chance</code> (25%) → <code>Pluck</code> gating noise via <code>Amplify</code> → <code>Ripple</code> (Fire mode, high res) → <code>Mixer</code>.</li>
+            <li>Master: <code>Mixer</code> → <code>Bit-8</code> (mild) → <code>Saturator</code> → <code>Audio Out</code>.</li>
+          </ul>
+        </div>
+        <div class="rcol"><h5>The brain — three time scales</h5>
+          <div class="tablewrap"><table class="settings">
+            <tr><th>Source</th><th>Rate</th><th>→ Destination</th><th>Feel</th></tr>
+            <tr><td>LFO · sine</td><td>0.3 Hz</td><td>Hum level (Amplify)</td><td>load throb</td></tr>
+            <tr><td>S/H LFO · slewed</td><td>0.05 Hz</td><td>Comb feedback 85→95%</td><td>drift</td></tr>
+            <tr><td>LFO · sine</td><td>0.008 Hz</td><td>Hum low-pass cutoff</td><td>2-min tide</td></tr>
+          </table></div>
+          <p style="font-size:13px;color:var(--faint);margin-top:10px">Three unrelated time scales is what
+          reads as <em>alive</em> — throb, drift, tide.</p>
+        </div>
+      </div>
+      <div class="why"><span class="wl">Why it works</span>
+        <p>A rectified sine has a motor/transformer spectrum; noise through a resonant comb is metal singing;
+        probability-gated pings are a machine <em>doing things</em> rather than a loop repeating.</p></div>
+      <div class="why"><span class="wl">Evolve it</span>
+        <p>Replace the fixed <code>Pitch</code> with <code>Root Key</code> <b style="color:var(--rust-hi)">[6.0]</b> so the hum follows your project key.
+        Send the clank branch through a <code>Long Delay</code> (dotted-8th, ≈40% feedback) for factory echo.</p></div>
+    </article>
+
+    <!-- ═══════════ RECIPE 4 ═══════════ -->
+    <article class="recipe">
+      <div class="recipe-head"><span class="rnum">RECIPE 04</span><h3>FEEDBACK FURNACE</h3>
+        <span class="rmeta">self-evolving loop · ~15 modules · difficulty ▮▮▮▯ · ⚠ limiter on</span></div>
+      <p class="rteach">A drone that plays itself: a Long Delay feedback loop with folding, frequency-shifting
+      and drift inside. Teaches: feedback discipline, Freq Shift+ smear.</p>
+      <div class="diagram" id="dg4"></div>
+      <div class="rcols">
+        <div class="rcol"><h5>The loop</h5>
+          <ul>
+            <li>Seed: <code>Union</code>, quiet, into <code>Sum</code> (the loop's mixing point).</li>
+            <li><code>Sum</code> → <code>Long Delay</code> ≈350 ms → <code>High-pass</code> 25 Hz (DC block) → <code>Freq Shift+</code> +0.7 Hz → <code>Wavefolder</code> (gentle) → <code>SVF</code> (BP, key-tracked, res ≈30%) → <code>Attenuate</code> <strong>0.80 — the loop gain, your master risk knob</strong> → back into <code>Sum</code>.</li>
+            <li>Tap after the SVF → <code>Saturator</code> (ceiling) → <code>Blur</code> → <code>Audio Out</code>.</li>
+          </ul>
+        </div>
+        <div class="rcol"><h5>The brain</h5>
+          <div class="tablewrap"><table class="settings">
+            <tr><th>Source</th><th>Rate</th><th>→ Destination</th><th>Depth</th></tr>
+            <tr><td>S/H LFO · slewed</td><td>0.03 Hz</td><td>Delay time</td><td>±20 ms smear</td></tr>
+            <tr><td>LFO · sine</td><td>0.01 Hz</td><td>SVF cutoff</td><td>moderate</td></tr>
+            <tr><td>Segments · looping</td><td>3 min</td><td>Loop gain 0.72→0.88</td><td>decay↔bloom</td></tr>
+          </table></div>
+        </div>
+      </div>
+      <div class="why"><span class="wl">Why it works</span>
+        <p>Every pass through the loop gets folded (new harmonics), frequency-shifted (+0.7 Hz — partials spiral
+        upward inharmonically, never settling), filtered (focus) and attenuated (stability). The patch continuously
+        <em>becomes</em> rather than <em>is</em>. Freq Shift inside feedback is the single most “evolving industrial”
+        trick in this manual.</p></div>
+      <div class="why"><span class="wl">Evolve it</span>
+        <p>Sweep the shift through zero (−1…+1 Hz): the spiral reverses. Feed <code>Audio In</code> — a field
+        recording — into <code>Sum</code> instead of Union: the furnace eats your recordings. Loop gain past 1.0
+        only with the Saturator engaged and monitors low: controlled runaway is glorious and dangerous.</p></div>
+    </article>
+
+    <!-- ═══════════ RECIPE 5 ═══════════ -->
+    <article class="recipe">
+      <div class="recipe-head"><span class="rnum">RECIPE 05</span><h3>TECTONIC DRIFT</h3>
+        <span class="rmeta">generative &amp; in key · ~15 modules · difficulty ▮▮▮▯ · uses 6.0 modules</span></div>
+      <p class="rteach">A wavetable bed whose chord voicing rewrites itself over minutes — always inside the
+      project key. Teaches: the 6.0 Scale modules, Dice generative pitch, wavetable scanning.</p>
+      <div class="diagram" id="dg5"></div>
+      <div class="rcols">
+        <div class="rcol"><h5>Signal path</h5>
+          <ul>
+            <li>One voice = <code>S/H LFO</code> (trigger) → <code>Dice</code> → <code>Attenuate</code>+<code>Bias</code> (confine to ±1 oct) → <code>Scale</code> <b style="color:var(--rust-hi)">[6.0]</b> → <code>Ø Lag</code> (slew the jump) → <code>Wavetable</code> pitch. <strong>Build it once, duplicate ×3</strong> with trigger rates 0.02 / 0.031 / 0.047 Hz.</li>
+            <li><code>Root Key</code> <b style="color:var(--rust-hi)">[6.0]</b> → <code>Transpose</code> −24 → <code>Sub</code>: the anchor voice that never moves.</li>
+            <li>All voices → <code>Mixer</code> → <code>Low-pass MG</code> → <code>Heat</code> → <code>Chorus+</code> → <code>Audio Out</code>.</li>
+          </ul>
+        </div>
+        <div class="rcol"><h5>The brain</h5>
+          <div class="tablewrap"><table class="settings">
+            <tr><th>Source</th><th>Rate</th><th>→ Destination</th><th>Depth</th></tr>
+            <tr><td>LFO · sine</td><td>0.005 Hz (3+ min)</td><td>All wavetable positions</td><td>staggered depths</td></tr>
+            <tr><td>S/H LFO · slewed</td><td>0.04 Hz</td><td>MG cutoff</td><td>≈12%</td></tr>
+          </table></div>
+          <p style="font-size:13px;color:var(--faint);margin-top:10px">Three voices re-choosing scale notes at
+          different slow intervals = an ever-shifting chord that cannot leave the key.</p>
+        </div>
+      </div>
+      <div class="why"><span class="wl">Why it works</span>
+        <p>Evolution over bedrock: the Root Key sub never moves while everything above it drifts. Anchored
+        evolution is what makes long drones listenable — and Scale makes wrong notes impossible.</p></div>
+      <div class="why"><span class="wl">Evolve it</span>
+        <p>Change the <strong>project key signature</strong> mid-piece — every voice follows; that's 6.0's whole
+        point. Swap Scale for <code>Scale Steps</code> fed by a slow <code>Steps</code> table: composed
+        voice-leading instead of chance.</p></div>
+    </article>
+
+    <!-- ═══════════ RECIPE 6 ═══════════ -->
+    <article class="recipe">
+      <div class="recipe-head"><span class="rnum">RECIPE 06</span><h3>GRAIN STATIC</h3>
+        <span class="rmeta">pseudo-granular cloud · ~18 modules · difficulty ▮▮▮▮</span></div>
+      <p class="rteach">A granular-style shimmer cloud with no sampler: windowed micro-reads of a wavetable at
+      drifting inharmonic rates. Teaches: phase-domain thinking, Window, stereo decorrelation.</p>
+      <div class="diagram" id="dg6"></div>
+      <div class="rcols">
+        <div class="rcol"><h5>One grain voice (duplicate ×4)</h5>
+          <ul>
+            <li><code>Phasor</code> ≈8 Hz (grain rate) → <code>Ø Skew</code> → splits two ways:
+              → <code>Window</code> (raised cosine) → <code>Amplify</code> <em>control</em> (grain envelope), and
+              → <code>Ø Scaler</code> ×0.5 → <code>Wavetable</code> <em>phase</em> (the read head).</li>
+            <li><code>Wavetable</code> audio → <code>Amplify</code> → <code>Mixer</code>. Duplicate with rates 7.1 / 9.3 / 11.7 Hz, <code>Ø Wrap</code> phase offsets, per-voice <code>LR Mix</code> panning, Stereo-ize on the rate attenuators.</li>
+            <li><code>Mixer</code> → <code>Pitch Shift</code> +12 (mix ≈25%) → <code>Blur</code> → <code>All-pass Delay</code> ×2 → <code>Saturator</code> → <code>Audio Out</code>.</li>
+          </ul>
+        </div>
+        <div class="rcol"><h5>The brain</h5>
+          <div class="tablewrap"><table class="settings">
+            <tr><th>Source</th><th>Rate</th><th>→ Destination</th><th>Depth</th></tr>
+            <tr><td>S/H LFO · slewed</td><td>0.03 Hz</td><td>Grain rates (all Phasors)</td><td>small</td></tr>
+            <tr><td>LFO · sine</td><td>0.006 Hz</td><td>Shared wavetable position</td><td>the long journey</td></tr>
+            <tr><td>Segments · looping</td><td>2 min</td><td>Pitch Shift mix</td><td>shimmer swells</td></tr>
+          </table></div>
+        </div>
+      </div>
+      <div class="why"><span class="wl">Why it works</span>
+        <p>Window × oscillator = a grain; several at inharmonic 7–12 Hz rates = a cloud that reads as texture,
+        not rhythm. Then everything drifts. This is granular thinking rebuilt from phase primitives.</p></div>
+      <div class="why"><span class="wl">Evolve it</span>
+        <p>Rebuild in <strong>FX Grid</strong> with <code>Audio In</code> → <code>Mod Delay</code> micro-reads to
+        granulate real recordings. Or go industrial-strength: Bitwig 6.1's <strong>Sampler Fragments mode</strong>
+        (up to 256 grains per voice) granulates upstream — then feed it to Recipe 04's furnace.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="evolve">
+  <div class="wrap">
+    <p class="eyebrow">06 · Perpetual motion</p>
+    <h2>The evolution toolbox</h2>
+    <p class="lede">Techniques that make a drone move on its own. Mix any of these into any recipe.</p>
+    <div class="card-grid g2" style="margin-top:26px">
+      <div class="tool"><h4><span class="tnum">6.1</span>The slow-LFO lattice</h4>
+        <p>3–5 LFOs / S/H LFOs at unrelated slow rates — 0.05 / 0.031 / 0.013 / 0.008 Hz — each through an
+        Attenuate to 2–4 destinations at <em>different small depths</em>. The combined state has an enormous
+        repeat period. Rule: many shallow modulations beat one deep one.</p></div>
+      <div class="tool"><h4><span class="tnum">6.2</span>Drawn time — Segments &amp; the Phasor score</h4>
+        <p>Segments in Looping mode is a hand-drawn LFO: give your most dramatic parameter a 2–4 minute arc.
+        For scene changes, one very slow Phasor reading several Steps/Pitches tables is a score sequencer
+        living inside the patch.</p></div>
+      <div class="tool"><h4><span class="tnum">6.3</span>Cross-coupling with Follower</h4>
+        <p>Follower on layer A → (small) parameter of layer B: the bed's swells open the trouble layer's filter;
+        clanks duck the hum. Two cross-couplings make a patch feel <em>causal</em> — machinery with interacting
+        parts. Keep depths small; cross-coupling loves to oscillate.</p></div>
+      <div class="tool"><h4><span class="tnum">6.4</span>Feedback as memory</h4>
+        <p>Even without the full furnace, a small Long Delay loop (gain 0.6–0.75) around any resonant element
+        accumulates history — the patch's past keeps shaping its present. Always: High-pass in loop, Attenuate
+        as gain, Saturator as ceiling.</p></div>
+      <div class="tool"><h4><span class="tnum">6.5</span>Random, but civilized</h4>
+        <p>S/H LFO slewed = drift · Dice + Scale = in-key surprise · Chance = sparse events · Shift Register =
+        one decision rippling through eight destinations in time.</p></div>
+      <div class="tool"><h4><span class="tnum">6.6</span>Voice stacking as weather</h4>
+        <p>Poly Grid inspector → 4–8 voices; the Voice Stack modulator spreads detune, pan and timbre per stacked
+        voice. One held note becomes a weather system; modulate the spread slowly and the size itself breathes.</p></div>
+      <div class="tool"><h4><span class="tnum">6.7</span>Stereo strategy</h4>
+        <p>Stereo-ize on level utilities (inverted right channel) · Ø Wrap phase offsets per side · Stereo Split →
+        process mid dark and sides hissy → Stereo Merge. Keep the sub mono; let everything above ≈300 Hz drift apart.</p></div>
+      <div class="tool"><h4><span class="tnum">6.8</span>Watch it, then trim it</h4>
+        <p>Leave Spectrum running. If two layers' partials sit on each other for minutes, retune one by a few
+        cents — slow beating is free motion. If the low end wanders, tighten the sub and let the mids do the moving.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="outside">
+  <div class="wrap">
+    <p class="eyebrow">07 · Beyond the panel</p>
+    <h2>Finishing outside The Grid</h2>
+    <div class="prose">
+      <h3>Second modulation layer, zero clutter</h3>
+      <p>Device-panel <strong>modulators</strong> (Random, LFO, the MSEG family — Curves, Segments, Slopes,
+      Scrawl — Steps, ParSeq-8) can drive any Grid parameter you exposed as a remote control. Conversely, the
+      <code>Modulator Out</code> module sends Grid signals <em>outward</em>: your in-patch evolution brain can
+      steer the FX chain after the device.</p>
+      <h3>The industrial drone FX chain</h3>
+    </div>
+    <div class="chain" role="img" aria-label="Suggested effects chain after the Grid device">
+      <span class="cnode">Grid device</span><span class="carrow">→</span>
+      <span class="cnode">Filter+ / Sweep</span><span class="carrow">→</span>
+      <span class="cnode">Delay+</span><span class="carrow">→</span>
+      <span class="cnode">Convolution</span><span class="carrow">→</span>
+      <span class="cnode">EQ+</span><span class="carrow">→</span>
+      <span class="cnode">Peak Limiter</span>
+    </div>
+    <div class="prose">
+      <p>Filter+ and Sweep host the same 5.1 filters and shapers as The Grid for animated post-color.
+      <strong>Convolution is your reverb</strong>: load unusual impulse responses — stairwells, pipes, water
+      tanks — and the space itself turns industrial. EQ+ carves the 300 Hz mud and tames 2–4 kHz harshness
+      that folded drones accumulate.</p>
+      <h3>Resample ruthlessly</h3>
+      <p>Bounce 2–5 minute passes, then slice and stretch in the 6.1 <strong>Sampler</strong> — Spectral mode for
+      extreme time-stretches, Fragments for granular re-clouds — and feed favorites back through an FX Grid.
+      Industrial texture work is iterative by nature.</p>
+      <h3>Arrangement</h3>
+      <p>Drones read as music when <em>something</em> changes every 30–60 seconds. Automate one macro per section
+      (loop gain, fold drive, vowel morph); change the project key <strong>[6.0]</strong> for tectonic shifts —
+      every Scale/Root Key patch follows instantly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="appendix">
+  <div class="wrap">
+    <p class="eyebrow">08 · Appendix</p>
+    <h2>Core kit &amp; safety card</h2>
+    <div class="tablewrap"><table class="plain">
+      <tr><th>Job</th><th>The core kit — learn these first</th></tr>
+      <tr><td style="font-family:var(--mono);font-size:12px;color:var(--audio)">SOURCES</td><td><code>Swarm</code> <code>Sub</code> <code>Union</code> <code>Sine</code> <code>Noise</code> <code>Wavetable</code></td></tr>
+      <tr><td style="font-family:var(--mono);font-size:12px;color:var(--slate)">COLOR</td><td><code>Low-pass MG</code> <code>SVF</code> <code>Comb</code> <code>Vowels</code> <code>Ripple</code> <code>High-pass</code></td></tr>
+      <tr><td style="font-family:var(--mono);font-size:12px;color:var(--red)">GRIT</td><td><code>Wavefolder</code> <code>Saturator</code> <code>Heat</code> <code>Bit-8</code></td></tr>
+      <tr><td style="font-family:var(--mono);font-size:12px;color:var(--rust)">MOVEMENT</td><td><code>LFO</code> <code>S/H LFO</code> <code>Segments</code> <code>ADSR</code></td></tr>
+      <tr><td style="font-family:var(--mono);font-size:12px;color:var(--mauve)">SPACE</td><td><code>Long Delay</code> <code>Blur</code> <code>Chorus+</code></td></tr>
+      <tr><td style="font-family:var(--mono);font-size:12px;color:var(--grey)">GLUE</td><td><code>Mixer</code> <code>Blend</code> <code>Attenuate</code> <code>Bias</code> <code>Amplify</code> <code>Value</code> <code>Product</code></td></tr>
+    </table></div>
+
+    <div class="hazard">
+      <div class="hazard-head">⚠ Feedback patch safety card</div>
+      <ol>
+        <li>Peak Limiter on the master <strong>before</strong> you patch the loop.</li>
+        <li>Loop gain lives on a dedicated <code>Attenuate</code> — label it, map it to a remote control.</li>
+        <li><code>High-pass</code> (≥20 Hz) inside every loop. DC kills speakers quietly.</li>
+        <li><code>Saturator</code> or <code>Hard Clip</code> inside the loop as the ceiling.</li>
+        <li>Start monitors low. Feedback jumps; ears don't grow back.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>INDUSTRIAL DRONES IN THE GRID · reference manual for Bitwig Studio through 6.1 ·
+    companion document: <code>docs/industrial-drone-grid-reference.md</code></p>
+    <div class="verkey">
+      <span class="stamp">5.1 — Fizz · Rasp · Ripple · Vowels · 6 waveshapers</span>
+      <span class="stamp">5.2 — All-pass · Shift Register · Crossover-2/3</span>
+      <span class="stamp">5.3 — Dome · Step Access · Accents · Freq Shift+ · Pitch Shift · CV Pitch In</span>
+      <span class="stamp hot">6.0 — Scale · Scale Steps · Root Key · Pitch Class</span>
+      <span class="stamp hot">6.1 — Tuner · Sampler Spectral &amp; Fragments</span>
+    </div>
+  </div>
+</footer>
+</main>
+<script>
+(function(){
+"use strict";
+/* ═══════════════ shared palette ═══════════════ */
+var CAT={osc:'#5fb3bf',fil:'#7e96c4',shp:'#c8503c',dly:'#c77b9b',mov:'#d97e3d',phs:'#ab90d9',pit:'#d4a44e',utl:'#8d8577'};
+var CATKEY={'Oscillator':'osc','Random':'mov','Filter':'fil','Shaper':'shp','Delay/FX':'dly','LFO':'mov','Envelope':'mov','Phase':'phs','Data':'phs','Pitch':'pit','Mix':'utl','Level':'utl','Math':'utl','Logic':'utl','I/O':'utl','Display':'utl'};
+var CABLE={audio:'#5fb3bf',pitch:'#d4a44e',phase:'#ab90d9',gate:'#93ad62',mod:'#d97e3d'};
+
+/* ═══════════════ module reference data ═══════════════
+   entry: [name, category, version, description, drone tip] */
+var GROUPS=[
+{title:'Sources — where the tone comes from',blurb:'Layer a foundation, a body, and a “trouble” source that carries the industrial character. Note: The Grid has no sample-playback module (as of 6.1) — drone-ify recordings via FX Grid + Audio In, or granulate upstream with the 6.1 Sampler.',mods:[
+['Sine','Oscillator','','Pure tone with phase and sync inputs.','Two sines multiplied or FM’d at an inharmonic ratio = instant transformer hum. See Recipe 02.'],
+['Triangle','Oscillator','','Soft and hollow.','A warm hum layer under harsher content.'],
+['Sawtooth','Oscillator','','Full harmonic series — the classic pad bed.','Feed it to Low-pass MG and it loves you back.'],
+['Pulse','Oscillator','','Square with a pulse-width input.','Slow PWM is the cheapest drone motion in existence.'],
+['Sub','Oscillator','','Companion sub: six waveforms + octave offset, pre-corded to the note.','Park it −1/−2 octaves under the stack. Keep it out of the space stage.'],
+['Union','Oscillator','','DC-drifting analog-style blend of pulse + saw + triangle, per-wave levels.','Its inherent drift is free “aged machine” instability — a superb main source.'],
+['Swarm','Oscillator','','A unison swarm of detuned voices in one module.','Instant thick bed; modulate detune slowly for size that breathes.'],
+['Phase-1','Oscillator','','Phase-distortion oscillator (CZ style).','Sweep the distortion amount over minutes: mellow → snarling resonance.'],
+['Bite','Oscillator','','Bright, aggressive character oscillator.','The harsher choice when Union and Swarm are too polite.'],
+['Scrawl','Oscillator','','You draw the waveform in a curve editor.','Draw something jagged and asymmetric: a signature tone no preset has.'],
+['Wavetable','Oscillator','','Wavetable playback: unison modes, per-channel stereo table reads, fundamental/DC removal.','Table position is the king of slow evolution — sweep it over minutes (Recipes 05–06).'],
+['Noise','Random','','Noise in colors from dark rumble to white hiss.','Air, steam — and the exciter for comb/resonator “metal sheet” tones.']
+]},
+{title:'Pitch & the key-signature modules',blurb:'Bitwig 6.0 wired The Grid into the project key signature — generative drones now stay musical by construction.',mods:[
+['Pitch In','I/O','','The played note as an explicit signal (usually implicit via pre-cords).','Patch it when pitch needs processing before the oscillators.'],
+['Pitch','Pitch','','A constant pitch value — a note picker.','Hard-set drone roots independent of the keyboard (Recipe 03’s 50 Hz hum).'],
+['Transpose','Pitch','','Shifts a pitch signal by semitones/octaves.','One pitch cable → root, +7, +12, −12 interval stack.'],
+['Zero Crossings','Pitch','','Estimates pitch from audio.','Track a machine recording, tune your combs to it.'],
+['Scale','Pitch','6.0','Quantizes any pitch signal to the project scale.','Random drift stays in key; change the project key and every patch follows. Recipe 05.'],
+['Scale Steps','Pitch','6.0','Addresses the project scale by step index.','Walk the scale degree-by-degree with slow integers — composed voice-leading.'],
+['Root Key','Pitch','6.0','Outputs the project root as a pitch signal.','The always-in-tune anchor voice under generative drift.'],
+['Pitch Class','Pitch','6.0','Free pitch selection as a note-class signal.','Building block for harmonic logic.'],
+['Tuner','Display','6.1','Pitch-detection readout inside the patch.','Pin resonators to found-sound sources by eye.']
+]},
+{title:'Phase & data — time-warping and lookup',blurb:'Phase ramps are read heads. Warp them and you warp time; point them at Data tables and you have sequencers and grain envelopes; slow them to minutes and you have an evolution timeline.',mods:[
+['Phasor','Phase','','Free-running 0→1 ramp at any rate: Hz, synced, or pitch-tracked.','At 0.01–0.05 Hz it is the master evolution timeline of a patch.'],
+['Ø Scaler','Phase','','Multiplies phase rate (×2, ×0.5, ×1.5…).','One Phasor → several related read heads.'],
+['Ø Skew','Phase','','Warps the ramp midpoint — accelerating/decelerating time.','Grain-shape asymmetry in Recipe 06.'],
+['Ø Bend','Phase','','Curves the ramp continuously.','Subtler cousin of Skew.'],
+['Ø Mirror','Phase','','Folds the ramp into a triangle — forward-then-back reads.','Ping-pong scanning of tables and wavetables.'],
+['Ø Reverse','Phase','','Reads backward.','Reverse-scan a Data score.'],
+['Ø Wrap','Phase','','Offsets phase and wraps into 0–1.','Per-side offsets = stereo decorrelation for free.'],
+['Ø Formant','Phase','','Compresses the ramp so the wave repeats inside each cycle — formant shifting.','Slow formant sweeps on a static oscillator = industrial moan.'],
+['Ø Sinemod','Phase','','Adds sinusoidal wiggle to a ramp — phase-modulation timbres.','FM-ish snarl without a second oscillator.'],
+['Ø Counter','Phase','','Counts cycles into stepped phase staircases.','Sectional evolution: every N cycles, the patch changes state.'],
+['Ø Lag','Phase','','Slews/smooths a phase or control signal.','Softens Dice jumps into glides (Recipe 05).'],
+['Step Access','Phase','5.3','Jumps a read head to arbitrary steps.','Sequencer-style access into any Data table.'],
+['Window','Data','','Reads a ramp, outputs an amplitude window (fade shapes).','The grain envelope of Recipe 06; a click-free gate for anything periodic.'],
+['Pitches · Steps · Gates · Triggers · Probabilities · Accents','Data','5.3*','Lookup tables read by phase: values, notes, gates, per-step chance and emphasis (Accents is the 5.3 addition).','Driven by a minutes-long Phasor they become evolution scores living inside the patch.']
+]},
+{title:'Filters & resonators — where “industrial” lives',blurb:'One musical filter for the body, one character filter for the trouble layer. Key-track combs so the metal follows the note.',mods:[
+['SVF','Filter','','State-variable, morphable LP/BP/HP.','The dependable workhorse; BP mode focuses feedback loops (Recipe 04).'],
+['XP','Filter','','Multimode with many pole configurations.','From 6 dB shading to 24 dB carving.'],
+['Low-pass LD','Filter','','Ladder-style low-pass.','Screams musically at high resonance.'],
+['Low-pass MG','Filter','','Classic Moog-flavored ladder — thick, compressing lows.','The “big warm drone” filter. Recipe 01.'],
+['Low-pass SK','Filter','','Sallen-Key (MS-20 flavor); bites and distorts when pushed.','The industrial favorite for dark bodies.'],
+['Low-pass / High-pass','Filter','','Simple one-pole utilities.','High-pass at 20–30 Hz is the mandatory DC-blocker in every feedback loop.'],
+['Comb','Filter','','Short tuned delay with feedback — the metallic resonator.','Key-track it, excite with noise or clicks: struck girders, singing pipes. Negative feedback = hollow tones.'],
+['All-pass','Filter','5.2','Passes all frequencies, smears phase; adjustable slope.','Chain several in a feedback loop = DIY diffusion/reverb inside The Grid.'],
+['Fizz','Filter','5.1','Resonant character filter with a second cutoff inside its feedback circuit.','Shimmering corrosion; sparkle that moves.'],
+['Rasp','Filter','5.1','Adds brightness and resonant nodes around cutoff; nasal → throaty.','Turns a dull bed into a snarl.'],
+['Ripple','Filter','5.1','Hyper-resonant; three modes (Earth / Wind / Fire); happily self-destructs.','Ping it with sparse triggers for alarm-like clangs (Recipe 03).'],
+['Vowels','Filter','5.1','Morphing formant filter with vocal models and pitch/freq offsets.','Slow vowel morphs = the haunted-PA drone (Recipe 02).'],
+['Dome','Filter','5.3','Hilbert transform: real/imaginary parts, magnitude & phase of any signal.','The advanced door to frequency-shifting and re-synthesis tricks in-Grid.']
+]},
+{title:'Shapers & distortion — the grit section',blurb:'One shaper where it matters beats five everywhere. Drive into it through an Amplify so the brain can push intensity over time. All of these also live in the Filter+ / Sweep devices for post-Grid color.',mods:[
+['Saturator','Shaper','','Waveshaper with loud/quiet drive and bipolar skews.','Default “make it angrier” stage and the safety ceiling inside feedback loops.'],
+['Distortion','Shaper','','Gentle, musical drive.','First grit that never gets ugly.'],
+['Diode','Shaper','5.1','Classic diode-clipper circuit model.','Warm vintage-console growl.'],
+['Push','Shaper','5.1','Soft clipper with a detailed curve.','Shaping without fizz.'],
+['Heat','Shaper','5.1','S-shaped clipper: starts soft, drives hard.','The all-purpose industrial warmth-to-aggression knob.'],
+['Hard Clip','Shaper','','Brutal flat-top clipping.','Digital hostility; also a hard limiter of last resort.'],
+['Wavefolder','Shaper','','Folds peaks back on themselves; harmonics move with input level.','THE industrial shaper. Feed it a swelling sine and it evolves by itself.'],
+['Soar','Shaper','5.1','Soft folder that lifts the quietest parts into focus.','Reveals ghost detail in quiet drones.'],
+['Howl','Shaper','5.1','Folder that shoves signal regions into loud focus.','Unstable, vocal, feral.'],
+['Shred','Shaper','5.1','Non-linear folder for complex mangling.','When Wavefolder is too polite.'],
+['Cheby','Shaper','','Chebyshev shaper — target specific harmonics.','Surgical overtone design for bell/metal tones.'],
+['Rectifier','Shaper','','Independent positive/negative attenuation (half/full-wave).','Rectified sine = motor & transformer spectrum (Recipe 03).'],
+['Quantizer','Shaper','','Reduces amplitude resolution into steps.','Digital decay.'],
+['Bit-8','Shaper','','The dedicated bit-crusher.','Grainy broadcast-from-the-ruins texture.'],
+['Transfer','Shaper','','Freely drawable transfer curve.','Draw your own distortion law.']
+]},
+{title:'Movement — LFOs, envelopes, random',blurb:'The brain. Run several slow modulators at unrelated rates and attenuate every cable — many shallow modulations beat one deep one.',mods:[
+['LFO','LFO','','Full-featured: shape morph, phase, polarity, sync, fade-in, reset modes, mono/poly.','Run 3–5 of them at 0.05 / 0.031 / 0.013 / 0.008 Hz. That lattice is §6.1.'],
+['S/H LFO','Random','','Clocked random: stepped or slewed, unipolar/bipolar, syncable.','Slewed + slow = organic drift that never repeats. In every recipe.'],
+['Chance','Random','','Probability gate — passes triggers by dice roll.','Sparse random events: intermittent clanks, occasional pings.'],
+['Dice','Random','','New random value on each trigger.','With Scale [6.0]: random-but-in-key pitch selection (Recipe 05).'],
+['ADSR','Envelope','','Four stages, three models (Analog/Relative/Digital), plus a Bias Out centered around zero at sustain.','Drone settings: A 2–8 s, S full, R 4–20 s. Bias Out is a free bipolar mod source.'],
+['AD / AR','Envelope','','Minimal two-stage envelopes.','Grain and ping shapes.'],
+['Pluck','Envelope','','Plucked-string decay envelope with built-in amplifier.','Ping a Comb or Ripple through it: instant struck metal.'],
+['Segments','Envelope','','Freely drawable multi-segment envelope; One-shot / Hold / Looping / Ping-Pong.','Looping mode = an arbitrary hand-drawn LFO. Draw a 3-minute arc for your most dramatic parameter.'],
+['Follower','Envelope','','Envelope follower (with normalled amplifier).','Cross-couple layers: the bed’s swells open the trouble layer’s filter (§6.3).']
+]},
+{title:'Delay & texture — time-based FX in the Grid',blurb:'There is no reverb module — build space from Blur, All-pass Delays and feedback, or finish outside with Convolution.',mods:[
+['Delay','Delay/FX','','Simple delay line.','Echoes and short slapback texture.'],
+['Mod Delay','Delay/FX','','Delay with a modulation-friendly time input.','Wiggle time slowly: chorus, tape-warble, pitch smear.'],
+['Long Delay','Delay/FX','','Long buffer — and the module that legalizes feedback cycles.','Every feedback recipe routes through one. §1.5, Recipe 04.'],
+['All-pass Delay','Delay/FX','','All-pass in delay form.','Stack 2–3 in series inside a loop for diffusion wash.'],
+['Blur','Delay/FX','','A bank of stereo comb filters (two per channel).','Instant width and metallic ambience — the closest thing to in-Grid reverb.'],
+['Chorus+','Delay/FX','','The Chorus+ device as a module.','Ensemble width for the final bed.'],
+['Flanger+','Delay/FX','','Flanger with four character modes.','Slow, deep flanging over a static drone is a whole genre.'],
+['Pitch Shift','Delay/FX','5.3','Pitch shifter with phase control (phase-modulatable).','Parallel +7/+12 shimmer; ±10 cent micro-shift for width.'],
+['Freq Shift+','Delay/FX','5.3','Frequency shifter — moves all partials by fixed Hz (inharmonic), signal-rate control.','0.1–5 Hz inside a feedback loop = endless barber-pole smear. The evolving-industrial trick.']
+]},
+{title:'Mix, level & logic — structure and glue',blurb:'Unglamorous, decisive. Every modulation cable deserves an Attenuate; every layer meets in a Mixer; every macro is a Value.',mods:[
+['Blend','Mix','','Two-input crossfader.','Morph calm ↔ aggro branches with one slow modulator — the simplest macro-evolution.'],
+['Mixer','Mix','','Multi-input mixer with per-channel level.','The patch’s mix bus.'],
+['Select / Toggle','Mix','','Switch inputs by signal / flip on triggers.','Sectional changes driven by Ø Counter.'],
+['LR Mix','Mix','','Left-right balance.','Per-voice panning in grain clouds.'],
+['Stereo Split / Stereo Merge','Mix','','Break stereo into L/R or M/S and rebuild.','Dark mid, hissy sides → huge drones. Keep the sub mono.'],
+['Crossover-2 / Crossover-3','Mix','5.2','Two-/three-band frequency splits.','Lows stay clean, mids get folded, highs get shredded.'],
+['Value','Level','','A constant.','Offsets, thresholds, hand-built macro knobs on remote controls.'],
+['Attenuate','Level','','Scales (and inverts) a signal.','Depth control is patch design. One per mod cable.'],
+['Bias','Level','','Adds an offset.','With Attenuate: map any modulator range to any target range.'],
+['Amplify','Level','','VCA — signal × control.','Tremolo, gating, in-patch ducking; the driver in front of shapers.'],
+['Bend / Pinch','Level','','Response-curve shapers for control signals.','Make an LFO linger low and spike high.'],
+['Shift Register','Level','5.2','Serial sampler, 8 taps; values shuffle down each clock.','One random stream echoed across 8 destinations in time.'],
+['Sum / Product','Math','','Add / multiply signals.','Product of two oscillators = ring modulation (Recipe 02). Sum is a feedback loop’s injection point.'],
+['Sample / Hold · Latch · gates','Random · Logic','','Freeze values on trigger; hold gates; AND/OR/XOR combinations.','“Clank only when slow-clock AND chance agree.”']
+]},
+{title:'I/O & meters',blurb:'Doors and gauges.',mods:[
+['Audio In','I/O','','Outside audio into the patch (FX Grid track input; Poly Grid can pull audio too).','Feed The Grid your machine-room recordings (Recipe 04 variant).'],
+['Audio Out','I/O','','The device output.','Final Saturator sits right before it.'],
+['Gate In / Gate Out','I/O','','Note gates in / gates out (Note Grid).','Latch a Gate In and a drone holds forever.'],
+['Modulator Out','I/O','','Exposes any Grid signal as a modulation source on the device.','Your in-patch brain steers post-FX: cutoffs, sends, anything.'],
+['CV In · CV Out · CV Pitch In [5.3] · CV Pitch Out','I/O','5.3*','DC-coupled hardware I/O (CV Pitch In adds octave range, root key, smoothing).','The Grid as brain of a hardware modular drone rig.'],
+['Oscilloscope · Spectrum · Meter','Display','','Scope, analyzer, level meter — free, unlimited.','Leave Spectrum open: watch partials collide and beat over minutes.']
+]}
+];
+
+function modCards(){
+  var mount=document.getElementById('moduleMount'); if(!mount) return;
+  var h='';
+  GROUPS.forEach(function(g){
+    h+='<div class="modgroup"><div class="modgroup-head"><h3>'+g.title+'</h3><span class="count">'+g.mods.length+' entries</span></div>';
+    h+='<p class="blurb">'+g.blurb+'</p><div class="modules">';
+    g.mods.forEach(function(m){
+      var col=CAT[CATKEY[m[1].split(' ')[0]]||'utl']||CAT.utl;
+      h+='<div class="mod" style="--mc:'+col+'"><div class="mhead"><span class="mname">'+m[0]+'</span>'
+        +'<span class="mcat">'+m[1]+'</span>'
+        +(m[2]?'<span class="mver">'+m[2]+'</span>':'')
+        +'</div><p class="mdesc">'+m[3]+'</p><p class="mtip"><b>Drone use</b> — '+m[4]+'</p></div>';
+    });
+    h+='</div></div>';
+  });
+  mount.innerHTML=h;
+}
+
+/* ═══════════════ patch diagram renderer ═══════════════ */
+var W=120, HH=24, RH=14;
+function mh(m){return HH+Math.max(m.ins.length,m.outs.length,1)*RH+8;}
+function py(m,i){return m.y+HH+i*RH+7;}
+function hexA(hx,a){var r=parseInt(hx.slice(1,3),16),g=parseInt(hx.slice(3,5),16),b=parseInt(hx.slice(5,7),16);return 'rgba('+r+','+g+','+b+','+a+')';}
+function chip(x,y,txt,col){
+  var w=txt.length*5.7+12;
+  return '<rect x="'+(x-w/2)+'" y="'+(y-7.5)+'" width="'+w+'" height="15" rx="3" fill="#0d0c0a" stroke="'+hexA(col,.55)+'" stroke-width="1"/>'
+    +'<text x="'+x+'" y="'+(y+3.4)+'" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.6" fill="'+col+'">'+txt+'</text>';
+}
+function renderPatch(spec,mountId){
+  var el=document.getElementById(mountId); if(!el)return;
+  var byId={}; spec.mods.forEach(function(m){byId[m.id]=m;});
+  var s='', chips='';
+  (spec.frames||[]).forEach(function(f){
+    s+='<rect x="'+f.x+'" y="'+f.y+'" width="'+f.w+'" height="'+f.h+'" rx="6" fill="none" stroke="#4a4136" stroke-dasharray="5 5" stroke-width="1.2"/>'
+      +'<text x="'+(f.x+10)+'" y="'+(f.y+f.h-8)+'" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="1.5" fill="#6f665a">'+f.label+'</text>';
+  });
+  spec.cables.forEach(function(c){
+    var f=byId[c.f],t=byId[c.t];
+    var ox=f.x+W, oy=py(f,c.fo||0), ix=t.x, iy=py(t,c.ti||0);
+    var col=CABLE[c.k]||CABLE.mod, d, lx, ly;
+    if(ix>=ox-6){
+      var dx=Math.max(34,(ix-ox)*0.5);
+      d='M'+ox+','+oy+' C'+(ox+dx)+','+oy+' '+(ix-dx)+','+iy+' '+ix+','+iy;
+      lx=(ox+ix)/2; ly=(oy+iy)/2;
+      if(Math.abs(ix-ox)<70&&Math.abs(iy-oy)<24) ly-=14;
+    }else{
+      var vy=c.vy||spec.h-18, k=44;
+      d='M'+ox+','+oy+' C'+(ox+k)+','+oy+' '+(ox+k)+','+vy+' '+(ox+k-26)+','+vy
+       +' L'+(ix-k+26)+','+vy
+       +' C'+(ix-k)+','+vy+' '+(ix-k)+','+iy+' '+ix+','+iy;
+      lx=(ox+ix)/2; ly=vy;
+    }
+    if(c.lx!==undefined)lx=c.lx; if(c.ly!==undefined)ly=c.ly;
+    s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7" opacity="0.85"/>'
+      +'<circle cx="'+ox+'" cy="'+oy+'" r="2.6" fill="'+col+'"/><circle cx="'+ix+'" cy="'+iy+'" r="2.6" fill="'+col+'"/>';
+    if(c.label) chips+=chip(lx,ly,c.label,col);
+  });
+  spec.mods.forEach(function(m){
+    var H=mh(m), col=CAT[m.cat]||CAT.utl;
+    s+='<g><rect x="'+m.x+'" y="'+m.y+'" width="'+W+'" height="'+H+'" rx="4" fill="#1d1a16" stroke="#3a3229" stroke-width="1"/>'
+      +'<rect x="'+m.x+'" y="'+m.y+'" width="'+W+'" height="'+HH+'" rx="4" fill="'+hexA(col,.16)+'"/>'
+      +'<rect x="'+m.x+'" y="'+(m.y+HH-1)+'" width="'+W+'" height="1" fill="'+hexA(col,.5)+'"/>'
+      +'<text x="'+(m.x+8)+'" y="'+(m.y+15.5)+'" font-family="ui-monospace,Menlo,monospace" font-size="9.6" font-weight="700" fill="'+col+'">'+m.name+'</text>';
+    m.ins.forEach(function(p,i){var yy=py(m,i);
+      s+='<circle cx="'+m.x+'" cy="'+yy+'" r="2.4" fill="#131110" stroke="#8d8577" stroke-width="1.1"/>'
+        +'<text x="'+(m.x+7)+'" y="'+(yy+2.8)+'" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#a49889">'+p+'</text>';});
+    m.outs.forEach(function(p,i){var yy=py(m,i);
+      s+='<circle cx="'+(m.x+W)+'" cy="'+yy+'" r="2.4" fill="#131110" stroke="#8d8577" stroke-width="1.1"/>'
+        +'<text x="'+(m.x+W-7)+'" y="'+(yy+2.8)+'" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#a49889">'+p+'</text>';});
+    s+='</g>';
+  });
+  s+=chips;
+  (spec.notes||[]).forEach(function(n){
+    s+='<text x="'+n.x+'" y="'+n.y+'" font-family="ui-monospace,Menlo,monospace" font-size="9.4" letter-spacing="1.2" fill="#6f665a">'+n.t+'</text>';
+  });
+  var pid='dots_'+mountId;
+  el.innerHTML='<div class="dg-head"><span class="dg-title">'+spec.title+'</span><span class="dg-note">'+(spec.note||'')+'</span></div>'
+    +'<svg viewBox="0 0 '+spec.w+' '+spec.h+'" width="'+spec.w+'" height="'+spec.h+'" role="img" aria-label="'+spec.title+' patch diagram">'
+    +'<defs><pattern id="'+pid+'" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="rgba(234,226,211,0.055)"/></pattern></defs>'
+    +'<rect width="'+spec.w+'" height="'+spec.h+'" fill="url(#'+pid+')"/>'+s+'</svg>';
+}
+
+/* column x positions, 150 px pitch */
+var c1=24,c2=174,c3=324,c4=474,c5=624,c6=774,c7=924,c8=1074,c9=1224;
+function M(id,x,y,name,cat,ins,outs){return {id:id,x:x,y:y,name:name,cat:cat,ins:ins,outs:outs};}
+
+/* ── pipeline overview ── */
+renderPatch({title:'THE DRONE PIPELINE — every recipe is a variation of this',note:'scroll →',w:920,h:230,mods:[
+  M('brain',c1,140,'THE BRAIN','mov',[],['mod']),
+  M('src',c2,24,'SOURCES ×2–4','osc',['mod'],['out']),
+  M('col',c3,24,'COLOR · filters','fil',['in','mod'],['out']),
+  M('grit',c4,24,'GRIT · shapers','shp',['in','mod'],['out']),
+  M('spc',c5,24,'SPACE · delay/width','dly',['in','mod'],['out']),
+  M('out',c6,24,'OUTPUT · sat + out','utl',['in'],[])
+],cables:[
+  {f:'src',t:'col',k:'audio'},{f:'col',t:'grit',k:'audio'},{f:'grit',t:'spc',k:'audio'},{f:'spc',t:'out',k:'audio'},
+  {f:'brain',t:'src',ti:0,k:'mod',label:'slow LFOs'},{f:'brain',t:'col',ti:1,k:'mod',label:'S/H drift'},
+  {f:'brain',t:'grit',ti:1,k:'mod',label:'Segments arc'},{f:'brain',t:'spc',ti:1,k:'mod',label:'Phasor score'}
+],notes:[{x:c1,y:215,t:'3–5 SLOW MODULATORS · UNRELATED RATES · EVERY CABLE ATTENUATED'}]},'dgPipeline');
+
+/* ── recipe 1: foundry bed ── */
+renderPatch({title:'RECIPE 01 · FOUNDRY BED',note:'pitch arrives via pre-cords (played note) · scroll →',w:1070,h:312,mods:[
+  M('lfoa',c1,24,'LFO A · 0.05 Hz','mov',[],['out']),
+  M('lfob',c1,88,'LFO B · 0.013 Hz','mov',[],['out']),
+  M('shl',c1,152,'S/H LFO · slew','mov',[],['out']),
+  M('adsr',c1,216,'ADSR 4s/full/10s','mov',['gate'],['out']),
+  M('swarm',c2,24,'Swarm ×8','osc',['pitch','detune'],['out']),
+  M('pulse',c2,112,'Pulse +7 st','osc',['pitch','width'],['out']),
+  M('sub',c2,200,'Sub −1 oct','osc',['pitch'],['out']),
+  M('mg',c3,60,'Low-pass MG','fil',['in','cutoff'],['out']),
+  M('mix',c4,120,'Mixer','utl',['1','2'],['out']),
+  M('amp',c5,120,'Amplify','utl',['in','gain'],['out']),
+  M('sat',c6,124,'Saturator · low','shp',['in'],['out']),
+  M('out',c7,124,'Audio Out','utl',['in'],[])
+],cables:[
+  {f:'swarm',t:'mg',ti:0,k:'audio'},{f:'pulse',t:'mg',ti:0,k:'audio'},
+  {f:'mg',t:'mix',ti:0,k:'audio'},{f:'sub',t:'mix',ti:1,k:'audio'},
+  {f:'mix',t:'amp',ti:0,k:'audio'},{f:'amp',t:'sat',k:'audio'},{f:'sat',t:'out',k:'audio'},
+  {f:'lfoa',t:'mg',ti:1,k:'mod',label:'x0.15',lx:299,ly:124},
+  {f:'lfob',t:'swarm',ti:1,k:'mod',label:'x0.10'},
+  {f:'shl',t:'pulse',ti:1,k:'mod',label:'x0.03'},
+  {f:'adsr',t:'amp',ti:1,k:'mod'}
+]},'dg1');
+
+/* ── recipe 2: rust choir ── */
+renderPatch({title:'RECIPE 02 · RUST CHOIR',note:'ring mod = Product of two inharmonic sines · scroll →',w:1220,h:280,mods:[
+  M('lfo',c1,24,'LFO · 0.02 Hz','mov',[],['out']),
+  M('shl',c1,88,'S/H LFO · slew','mov',[],['out']),
+  M('seg',c1,152,'Segments · 90 s','mov',[],['out']),
+  M('sina',c2,24,'Sine A · root','osc',['pitch'],['out']),
+  M('sinb',c2,96,'Sine B · ×2.76','osc',['pitch'],['out']),
+  M('saw',c2,168,'Sawtooth −12','osc',['pitch'],['out']),
+  M('prod',c3,48,'Product (ring)','utl',['a','b'],['out']),
+  M('sk',c3,168,'Low-pass SK 250','fil',['in','cutoff'],['out']),
+  M('vow',c4,48,'Vowels','fil',['in','morph'],['out']),
+  M('mix',c5,110,'Mixer','utl',['1','2'],['out']),
+  M('fold',c6,110,'Wavefolder','shp',['in','fold'],['out']),
+  M('blur',c7,114,'Blur · subtle','dly',['in'],['out']),
+  M('out',c8,114,'Audio Out','utl',['in'],[])
+],cables:[
+  {f:'sina',t:'prod',ti:0,k:'audio'},{f:'sinb',t:'prod',ti:1,k:'audio'},
+  {f:'prod',t:'vow',ti:0,k:'audio'},{f:'vow',t:'mix',ti:0,k:'audio'},
+  {f:'saw',t:'sk',ti:0,k:'audio'},{f:'sk',t:'mix',ti:1,k:'audio'},
+  {f:'mix',t:'fold',ti:0,k:'audio'},{f:'fold',t:'blur',k:'audio'},{f:'blur',t:'out',k:'audio'},
+  {f:'lfo',t:'vow',ti:1,k:'mod',label:'morph',lx:250,ly:80},
+  {f:'shl',t:'sinb',ti:0,k:'mod',label:'±3 cents',lx:108,ly:143},
+  {f:'seg',t:'fold',ti:1,k:'mod',label:'0→60%',lx:560,ly:172}
+]},'dg2');
+
+/* ── recipe 3: machine room ── */
+renderPatch({title:'RECIPE 03 · MACHINE ROOM',note:'three branches, three time scales · scroll →',w:1370,h:368,mods:[
+  M('pit',c1,24,'Pitch · ≈50 Hz','pit',[],['out']),
+  M('sin',c2,24,'Sine','osc',['pitch'],['out']),
+  M('rec',c3,24,'Rectifier · full','shp',['in'],['out']),
+  M('lp',c4,24,'Low-pass · 800','fil',['in','cutoff'],['out']),
+  M('amph',c5,24,'Amplify · throb','utl',['in','gain'],['out']),
+  M('lfot',c4,112,'LFO · 0.3 Hz','mov',[],['out']),
+  M('noi',c1,96,'Noise · dark','mov',[],['out']),
+  M('comb',c2,96,'Comb · keytrack','fil',['in','pitch','feedback'],['out']),
+  M('sub',c3,110,'Sub','osc',['pitch'],['out']),
+  M('pha',c1,210,'Phasor · 1/4','phs',[],['out']),
+  M('trg',c2,210,'Triggers · sparse','phs',['phase'],['out']),
+  M('chn',c3,210,'Chance · 25%','mov',['in'],['out']),
+  M('plk',c4,210,'Pluck','mov',['trigger'],['out']),
+  M('ampn',c5,210,'Amplify · gate','utl',['in','gain'],['out']),
+  M('rip',c6,210,'Ripple · Fire','fil',['in'],['out']),
+  M('mix',c7,60,'Mixer','utl',['1','2','3','4'],['out']),
+  M('bit',c8,76,'Bit-8 · Saturator','shp',['in'],['out']),
+  M('out',c9,76,'Audio Out','utl',['in'],[]),
+  M('shl',c1,294,'S/H LFO · 0.05','mov',[],['out']),
+  M('tide',c3,294,'LFO · 0.008 Hz','mov',[],['out'])
+],cables:[
+  {f:'pit',t:'sin',ti:0,k:'pitch'},{f:'pit',t:'sub',ti:0,k:'pitch',label:'−1 oct',lx:240,ly:84},
+  {f:'sin',t:'rec',k:'audio'},{f:'rec',t:'lp',ti:0,k:'audio'},
+  {f:'lp',t:'amph',ti:0,k:'audio'},{f:'amph',t:'mix',ti:0,k:'audio'},
+  {f:'lfot',t:'amph',ti:1,k:'mod',label:'throb'},
+  {f:'noi',t:'comb',ti:0,k:'audio'},{f:'comb',t:'mix',ti:1,k:'audio'},{f:'sub',t:'mix',ti:2,k:'audio'},
+  {f:'pha',t:'trg',ti:0,k:'phase'},{f:'trg',t:'chn',ti:0,k:'gate'},{f:'chn',t:'plk',ti:0,k:'gate'},
+  {f:'noi',t:'ampn',ti:0,k:'audio'},{f:'plk',t:'ampn',ti:1,k:'mod',label:'ping'},
+  {f:'ampn',t:'rip',ti:0,k:'audio'},{f:'rip',t:'mix',ti:3,k:'audio'},
+  {f:'mix',t:'bit',k:'audio'},{f:'bit',t:'out',k:'audio'},
+  {f:'shl',t:'comb',ti:2,k:'mod'},
+  {f:'tide',t:'lp',ti:1,k:'mod',label:'2-min tide'}
+]},'dg3');
+
+/* ── recipe 4: feedback furnace ── */
+renderPatch({title:'RECIPE 04 · FEEDBACK FURNACE',note:'⚠ limiter on · the loop must pass a Long Delay · scroll →',w:1220,h:400,mods:[
+  M('uni',c1,24,'Union · seed','osc',['pitch'],['out']),
+  M('sum',c2,24,'Sum · loop in','utl',['a','b'],['out']),
+  M('ld',c3,24,'Long Delay · 350ms','dly',['in','time'],['out']),
+  M('hp',c4,24,'High-pass · 25 Hz','fil',['in'],['out']),
+  M('fs',c5,24,'Freq Shift+ · +0.7','dly',['in','shift'],['out']),
+  M('fold',c6,24,'Wavefolder','shp',['in'],['out']),
+  M('svf',c7,24,'SVF · BP keytrk','fil',['in','cutoff'],['out']),
+  M('att',c8,24,'Attenuate ×0.80','utl',['in','gain'],['out']),
+  M('sat',c5,210,'Saturator · ceiling','shp',['in'],['out']),
+  M('blur',c6,210,'Blur','dly',['in'],['out']),
+  M('out',c7,210,'Audio Out','utl',['in'],[]),
+  M('shl',c1,300,'S/H LFO · 0.03','mov',[],['out']),
+  M('lfo',c2,300,'LFO · 0.01 Hz','mov',[],['out']),
+  M('seg',c3,300,'Segments · 3 min','mov',[],['out'])
+],cables:[
+  {f:'uni',t:'sum',ti:0,k:'audio'},{f:'sum',t:'ld',ti:0,k:'audio'},{f:'ld',t:'hp',ti:0,k:'audio'},
+  {f:'hp',t:'fs',ti:0,k:'audio'},{f:'fs',t:'fold',ti:0,k:'audio'},{f:'fold',t:'svf',ti:0,k:'audio'},
+  {f:'svf',t:'att',ti:0,k:'audio'},
+  {f:'att',t:'sum',ti:1,k:'audio',vy:150,label:'FEEDBACK · LOOP GAIN 0.80'},
+  {f:'svf',t:'sat',ti:0,k:'audio',vy:180,label:'tap'},
+  {f:'sat',t:'blur',k:'audio'},{f:'blur',t:'out',k:'audio'},
+  {f:'shl',t:'ld',ti:1,k:'mod',label:'±20 ms'},
+  {f:'lfo',t:'svf',ti:1,k:'mod'},
+  {f:'seg',t:'att',ti:1,k:'mod',label:'0.72→0.88'}
+],notes:[{x:c1,y:384,t:'EVERY PASS: FOLDED → SHIFTED → FILTERED → ATTENUATED. THE PATCH BECOMES, NEVER IS.'}]},'dg4');
+
+/* ── recipe 5: tectonic drift ── */
+renderPatch({title:'RECIPE 05 · TECTONIC DRIFT',note:'uses 6.0 Scale + Root Key · scroll →',w:1370,h:262,mods:[
+  M('shl',c1,28,'S/H LFO · trig','mov',[],['out']),
+  M('dice',c2,28,'Dice','mov',['trigger'],['out']),
+  M('ab',c3,28,'Atten + Bias ±1oct','utl',['in'],['out']),
+  M('scl',c4,28,'Scale [6.0]','pit',['pitch'],['out']),
+  M('lag',c5,28,'Ø Lag · slew','phs',['phase'],['out']),
+  M('wt',c6,28,'Wavetable','osc',['pitch','position'],['out']),
+  M('rk',c1,160,'Root Key [6.0]','pit',[],['out']),
+  M('sub',c2,160,'Sub · anchor','osc',['pitch'],['out']),
+  M('lfop',c4,160,'LFO · 0.005 Hz','mov',[],['out']),
+  M('shlc',c5,160,'S/H LFO · slew','mov',[],['out']),
+  M('mix',c7,110,'Mixer','utl',['voices','anchor'],['out']),
+  M('mg',c8,120,'Low-pass MG','fil',['in','cutoff'],['out']),
+  M('hc',c9,124,'Heat · Chorus+','shp',['in'],['out'])
+],cables:[
+  {f:'shl',t:'dice',ti:0,k:'gate'},{f:'dice',t:'ab',ti:0,k:'mod'},{f:'ab',t:'scl',ti:0,k:'pitch'},
+  {f:'scl',t:'lag',ti:0,k:'pitch'},{f:'lag',t:'wt',ti:0,k:'pitch'},
+  {f:'wt',t:'mix',ti:0,k:'audio'},
+  {f:'rk',t:'sub',ti:0,k:'pitch',label:'−24 st'},
+  {f:'sub',t:'mix',ti:1,k:'audio'},
+  {f:'lfop',t:'wt',ti:1,k:'mod',label:'table journey'},
+  {f:'shlc',t:'mg',ti:1,k:'mod'},
+  {f:'mix',t:'mg',ti:0,k:'audio'},{f:'mg',t:'hc',ti:0,k:'audio'}
+],frames:[{x:14,y:12,w:892,h:110,label:'VOICE ×3 — TRIGGER RATES 0.02 / 0.031 / 0.047 HZ'}],
+notes:[{x:c9,y:200,t:'→ AUDIO OUT'},{x:c1,y:246,t:'THREE VOICES RE-CHOOSE SCALE NOTES AT DIFFERENT SLOW INTERVALS — THE CHORD DRIFTS, THE KEY HOLDS.'}]},'dg5');
+
+/* ── recipe 6: grain static ── */
+renderPatch({title:'RECIPE 06 · GRAIN STATIC',note:'granular thinking from phase primitives · scroll →',w:1370,h:266,mods:[
+  M('shl',c1,24,'S/H LFO · slew','mov',[],['out']),
+  M('lfop',c1,96,'LFO · 0.006 Hz','mov',[],['out']),
+  M('seg',c1,168,'Segments · loop','mov',[],['out']),
+  M('pha',c2,24,'Phasor · ≈8 Hz','phs',['rate'],['out']),
+  M('skw',c3,24,'Ø Skew','phs',['phase'],['out']),
+  M('win',c4,24,'Window · cosine','phs',['phase'],['out']),
+  M('scl',c4,110,'Ø Scaler ×0.5','phs',['phase'],['out']),
+  M('wt',c5,96,'Wavetable','osc',['phase','position'],['out']),
+  M('amp',c6,60,'Amplify · grain','utl',['in','gain'],['out']),
+  M('mix',c7,70,'Mixer','utl',['1–4'],['out']),
+  M('ps',c8,70,'Pitch Shift +12','dly',['in','mix'],['out']),
+  M('ba',c9,74,'Blur · All-pass ×2','dly',['in'],['out'])
+],cables:[
+  {f:'shl',t:'pha',ti:0,k:'mod',label:'rates breathe',lx:122,ly:85},
+  {f:'pha',t:'skw',ti:0,k:'phase'},
+  {f:'skw',t:'win',ti:0,k:'phase'},{f:'skw',t:'scl',ti:0,k:'phase'},
+  {f:'win',t:'amp',ti:1,k:'mod',label:'grain env'},
+  {f:'scl',t:'wt',ti:0,k:'phase'},
+  {f:'wt',t:'amp',ti:0,k:'audio'},
+  {f:'amp',t:'mix',ti:0,k:'audio'},
+  {f:'lfop',t:'wt',ti:1,k:'mod',label:'table journey'},
+  {f:'seg',t:'ps',ti:1,k:'mod',label:'shimmer swell',lx:295,ly:190},
+  {f:'mix',t:'ps',ti:0,k:'audio'},{f:'ps',t:'ba',ti:0,k:'audio'}
+],frames:[{x:164,y:12,w:748,h:158,label:'GRAIN VOICE ×4 · RATES 7.1 / 9.3 / 11.7 / 8.0 HZ'}],
+notes:[{x:c9,y:150,t:'→ SATURATOR → AUDIO OUT'},{x:164,y:250,t:'Ø WRAP PHASE OFFSETS PER VOICE · PANNED VIA LR MIX · STEREO-IZE THE RATE ATTENUATES FOR L/R DRIFT'}]},'dg6');
+
+modCards();
+
+/* ═══════════════ hero scope + web audio drone ═══════════════ */
+var cv=document.getElementById('scope'), c2d=cv?cv.getContext('2d'):null;
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var AC=null, master=null, analyser=null, playing=false, raf=0, t0=0;
+function sizeScope(){ if(!cv)return; var d=window.devicePixelRatio||1;
+  cv.width=cv.clientWidth*d; cv.height=cv.clientHeight*d; }
+function trace(ts){
+  if(!c2d)return;
+  var w=cv.width,h=cv.height,mid=h/2,d=window.devicePixelRatio||1;
+  c2d.clearRect(0,0,w,h);
+  c2d.lineWidth=1.4*d;
+  c2d.strokeStyle='rgba(95,179,191,0.92)';
+  c2d.shadowColor='rgba(217,126,61,0.5)'; c2d.shadowBlur=7*d;
+  c2d.beginPath();
+  if(playing&&analyser){
+    var buf=new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(buf);
+    for(var i=0;i<buf.length;i++){ var x=i/(buf.length-1)*w, y=mid+(buf[i]-128)/128*(h*0.42);
+      i?c2d.lineTo(x,y):c2d.moveTo(x,y); }
+  }else{
+    var t=ts*0.001;
+    for(var px=0;px<=w;px+=2*d){ var u=px/d;
+      var y2=mid+(Math.sin(u*0.012+t*0.7)*0.34+Math.sin(u*0.021-t*0.43)*0.22+Math.sin(u*0.047+t*1.1)*0.09)*(h*0.36);
+      px?c2d.lineTo(px,y2):c2d.moveTo(px,y2); }
+  }
+  c2d.stroke(); c2d.shadowBlur=0;
+}
+function loop(ts){ trace(ts); raf=requestAnimationFrame(loop); }
+if(cv){ sizeScope(); window.addEventListener('resize',function(){sizeScope(); if(reduced&&!playing)trace(400);});
+  if(reduced){ trace(400); } else { raf=requestAnimationFrame(loop); } }
+
+var btn=document.getElementById('audioBtn'), lbl=document.getElementById('audioLabel');
+var nodes=[];
+function startDrone(){
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  var now=AC.currentTime;
+  master=AC.createGain(); master.gain.setValueAtTime(0,now);
+  master.gain.linearRampToValueAtTime(0.16,now+3);
+  var comp=AC.createDynamicsCompressor();
+  comp.threshold.value=-20; comp.ratio.value=10;
+  analyser=AC.createAnalyser(); analyser.fftSize=2048;
+  master.connect(comp); comp.connect(analyser); analyser.connect(AC.destination);
+  var shaper=AC.createWaveShaper(); var curve=new Float32Array(512);
+  for(var i=0;i<512;i++){ var x=i/255.5-1; curve[i]=Math.tanh(2.6*x); }
+  shaper.curve=curve;
+  var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=520; bp.Q.value=0.9;
+  var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2600;
+  shaper.connect(bp); bp.connect(lp); lp.connect(master);
+  function osc(type,f,det,g){ var o=AC.createOscillator(),gn=AC.createGain();
+    o.type=type;o.frequency.value=f;o.detune.value=det;gn.gain.value=g;
+    o.connect(gn);gn.connect(shaper);o.start();nodes.push(o);return o; }
+  var s1=osc('sawtooth',65.41,0,0.30), s2=osc('sawtooth',65.41,7,0.30);
+  var sb=AC.createOscillator(),sbg=AC.createGain(); sb.type='sine';sb.frequency.value=32.7;sbg.gain.value=0.5;
+  sb.connect(sbg);sbg.connect(master);sb.start();nodes.push(sb);
+  var nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),ch=nb.getChannelData(0);
+  for(var j=0;j<ch.length;j++)ch[j]=Math.random()*2-1;
+  var ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;
+  var nf=AC.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1380;nf.Q.value=14;
+  var ng=AC.createGain();ng.gain.value=0.05;
+  ns.connect(nf);nf.connect(ng);ng.connect(master);ns.start();nodes.push(ns);
+  function lfo(rate,depth,target,base){ var o=AC.createOscillator(),g=AC.createGain();
+    o.frequency.value=rate;g.gain.value=depth;target.value=base;
+    o.connect(g);g.connect(target);o.start();nodes.push(o); }
+  lfo(0.045,260,bp.frequency,520);
+  lfo(0.012,9,s2.detune,7);
+  lfo(0.09,0.035,ng.gain,0.05);
+  lfo(0.021,900,lp.frequency,2600);
+  playing=true;
+  if(reduced&&!raf) raf=requestAnimationFrame(loop);
+}
+function stopDrone(){
+  if(!AC)return;
+  var now=AC.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setValueAtTime(master.gain.value,now);
+  master.gain.linearRampToValueAtTime(0,now+1.2);
+  var ac=AC; setTimeout(function(){ try{ac.close();}catch(e){} },1500);
+  nodes=[];AC=null;playing=false;
+  if(reduced){ cancelAnimationFrame(raf); raf=0; trace(400); }
+}
+if(btn) btn.addEventListener('click',function(){
+  if(!playing){ startDrone(); btn.classList.add('playing'); btn.setAttribute('aria-pressed','true');
+    lbl.textContent='Stop the drone'; }
+  else{ stopDrone(); btn.classList.remove('playing'); btn.setAttribute('aria-pressed','false');
+    lbl.textContent='Hear the architecture — live Web Audio drone'; }
+});
+})();
+</script>
+
+</body>
+</html>
