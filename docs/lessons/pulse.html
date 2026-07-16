@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pulse in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Pulse</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Two levels and one decision: how long to stay high. That decision is the pulse width, and moving it slowly — pulse-width modulation — is the cheapest motion a drone can own.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Pulse</code> module generates a square or rectangular wave: the signal sits at its high level, drops to its low level, and repeats — a relay switching on and off at audio speed. The tone is decided by the on/off ratio, called the <b>duty cycle</b> or <b>width</b>. At 50% the wave is a perfect square; push the width off-center and the character changes completely, from hollow to nasal to needle-thin.</p>
+  <p>What earns Pulse its place in drone work is the dedicated <b>pulse-width input</b>: the width is not just a knob but a modulation target, and a slow signal patched there animates the tone from inside the oscillator itself.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Pulse</code> → <code>Audio Out</code> and hold a low note: the hollow, insistent square.</li>
+    <li>Move the width control slowly away from 50%. The hollowness fills in, turns reedy, then thins toward a nasal buzz near the extremes.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at ~0.1 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (small depth) into the pulse-width input.</li>
+    <li>Listen: the tone swirls like a chorus — though nothing is detuned and no effect exists in the patch.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Pulse","c":"osc"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.1 Hz","c":"mov","to":0,"port":"width","label":"±10%"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>At 50%, odd harmonics only.</b> A square’s second half-cycle is an inverted mirror of its first, and that symmetry cancels the even harmonics — the same hollow, odd-only family as <a href="triangle.html">Triangle</a>, but with harmonics falling only in simple proportion (one-third, one-fifth), so it buzzes where the triangle hums.</p>
+  <p><b>Off 50%, the spectrum grows teeth and gaps.</b> Breaking the symmetry lets even harmonics back in, and a regular pattern of dips appears: at 25% width every 4th harmonic vanishes, at 33% every 3rd. The narrower the pulse, the more evenly energy spreads across many harmonics — thin, present, intercom-like.</p>
+  <p><b>Why PWM sounds like movement.</b> A pulse is secretly two <a href="sawtooth.html">sawtooths</a>: one upright, one inverted, offset from each other by the width. Modulating the width slides one saw against the other — which is exactly what two detuned saws do to each other as they drift. The ear draws the same conclusion: ensemble, chorus, motion. One oscillator, no effects, and the null pattern sweeping through the harmonics adds a phaser-like sheen on top.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Pitch input</td><td>Musical tuning (pre-corded to the note)</td><td>Root, or +7 via <a href="transpose.html">Transpose</a></td></tr>
+    <tr><td>Pulse-width input</td><td>Duty cycle — the tone’s whole character</td><td>Base ~0.3, modulated a few percent, slowly</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Slow PWM is the cheapest drone motion in existence: one modulator, one cable, and a static layer starts breathing without touching pitch, filter, or level. Foundry Bed uses the full pattern — <code>Pulse</code> transposed +7 semitones (a quiet fifth that adds size), width ~0.3, with a slewed <a href="sh-lfo.html">S/H LFO</a> at 0.2 Hz and ~3% depth on the width input. Shallow and slow is the recipe: the layer should never sound modulated, only alive.</p>
+  <p><a href="union.html">Union</a> carries a pulse among its three blended waves; reach for the dedicated module when you want the width itself under your own modulation. Narrow widths also make a fine trouble-adjacent layer — thin and buzzy into a <a href="vowels.html">Vowels</a> or <a href="comb.html">Comb</a> reads as tannoy and pipework.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Stereo-ize the width.</b> Pass the width modulation through an <a href="attenuate.html">Attenuate</a> with its Stereo-ize option on (it inverts the right channel): the left pulse narrows while the right widens. Counter-moving widths from one LFO is instant ensemble width — see <a href="concept-signals.html">Signals &amp; stereo</a>.</p>
+  <p><b>Audio-rate PWM.</b> Drive the width from an oscillator instead of an LFO and the smooth chorus illusion shatters into sidebands — ring-mod-adjacent hash that suits a trouble layer. Keep depth low and the fader lower.</p>
+  <div class="gotcha"><b>Gotcha</b> — the extremes are dead zones. As width approaches 0% or 100% the pulse narrows toward silence, so a deep, slow PWM will make the layer breathe out entirely; keep depth modest, or recenter the range with <a href="attenuate.html">Attenuate</a> plus <a href="bias.html">Bias</a>. Off-center widths also carry a DC-like offset — if your meters wobble at sub-audio rates, a High-pass at 20–30 Hz after the mix cleans it up.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (audio source)</li>
+    <li><b>Key controls</b> — pitch input, pulse-width input</li>
+    <li><b>Sounds like</b> — An intercom hum that keeps changing its mind</li>
+    <li><b>Pairs with</b> — <a href="lfo.html">LFO</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="transpose.html">Transpose</a>, <a href="sawtooth.html">Sawtooth</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="sawtooth.html">← Sawtooth</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="sub.html">Sub →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

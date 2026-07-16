@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawtooth — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Sawtooth in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Sawtooth</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Every harmonic in the series, stacked and ready. The sawtooth is raw spectral material — the classic pad and drone bed, and the waveform subtractive synthesis was invented for.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Sawtooth</code> module generates a ramp wave: the signal climbs steadily through each cycle, then snaps back and climbs again. That snap is the loudest event a single waveform can contain, and it fills the spectrum — a raw saw sounds bright, brassy, and slightly rude.</p>
+  <p>Think of it as a quarry slab. Nobody exhibits raw granite; you carve it. The saw exists to be filtered, and nearly every synthesizer pad you have ever heard is some version of “sawtooth into a low-pass filter, slowly moved.” In The Grid you get to build that sentence yourself, one module per word.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Sawtooth</code> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Audio Out</code>.</li>
+    <li>Open the filter fully and hold a low note: the raw saw, bright and buzzing.</li>
+    <li>Sweep the cutoff down slowly by hand. That darkening vowel is the founding gesture of subtractive synthesis.</li>
+    <li>Set resonance ~30%, then cable an <a href="lfo.html"><code>LFO</code></a> at 0.05 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (~15%) into cutoff — the Foundry Bed breathing motion.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Low-pass MG","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.05 Hz","c":"mov","to":1,"port":"cutoff","label":"x0.15"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Harmonics are whole-number multiples of the fundamental frequency, and the sawtooth has <em>all</em> of them — odd and even — each at a level in simple proportion to its number: the 2nd harmonic at half the fundamental’s strength, the 3rd at a third, and so on. That dense, complete series is why it reads as full and brassy, and why it is the reference “rich source.”</p>
+  <p><b>Subtractive synthesis 101 lives here.</b> A filter cannot add anything; it can only cut or emphasize what already exists. On a <a href="sine.html">Sine</a> there is nothing to cut. On a saw there is everything — so a filter becomes an instrument. The pattern to internalize: the source sets the ceiling of what is possible, the filter draws the actual shape, and modulation moves that shape over time. Bright source, dark filter, slow motion: that is most of drone synthesis.</p>
+  <table class="knob-table">
+    <tr><th>Filter on a saw bed</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td><a href="low-pass-mg.html">Low-pass MG</a></td><td>Thick, warm, gently compressing</td><td>Cutoff 300–800 Hz, breathing slowly</td></tr>
+    <tr><td><a href="low-pass-sk.html">Low-pass SK</a></td><td>Bites and distorts when pushed</td><td>Dark (~250 Hz) for a menacing body</td></tr>
+    <tr><td><a href="svf.html">SVF</a></td><td>Clean, dependable, morphable response</td><td>Band-pass for a focused mid layer</td></tr>
+  </table>
+  <p>Detune two saws by a few cents and every harmonic pair beats at its own rate — the fundamental throbs slowly while the 10th harmonic flickers ten times faster. That per-harmonic shimmer is the “alive” ensemble sound, and it is the whole premise of <a href="swarm.html">Swarm</a>.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The saw is the pipeline’s default <b>body layer</b>. Rust Choir uses it straight: <code>Sawtooth</code> at the root, an octave down, into a dark <a href="low-pass-sk.html">Low-pass SK</a> — the mass under the ring-mod metal, supplying weight while the filter keeps it from glaring. Foundry Bed’s main layer is <a href="swarm.html">Swarm</a>, which is this same wave as a detuned crowd; its breathing MG cutoff is subtractive 101 slowed to drone tempo.</p>
+  <p>Layer discipline: one filtered saw per register. Stacked unfiltered saws sum toward undifferentiated mush — give each its own filter and its own band, and keep the <a href="sub.html">Sub</a> outside the filter path entirely.</p>
+  <div class="tip"><b>Tip</b> — saturation flavors a saw well; wavefolding mostly doesn’t. A <a href="saturator.html">Saturator</a> thickens the existing series, but a <a href="wavefolder.html">Wavefolder</a> shines on bare spectra like <a href="sine.html">Sine</a> and <a href="triangle.html">Triangle</a> — on a full series it tends to add hash.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Interval stacks from one cable.</b> Run the note’s pitch through <a href="transpose.html">Transpose</a> modules (+7, +12, −12) into further Sawtooths and filter the stack as one — an industrial pipe-organ bed with a single cutoff to automate.</p>
+  <p><b>The saw as modulator.</b> At audio rate into a <a href="sine.html">Sine</a>’s phase input it gives buzzy, brassy phase modulation; into a filter cutoff it gives snarling filter FM. Rich modulators produce rich sidebands.</p>
+  <p><b>Sub-audio saw.</b> Below ~20 Hz it is a bipolar ramp LFO — effectively a <a href="phasor.html">Phasor</a> in audio clothing, with pitch tracking. One cable and you have a free scanning motion (see <a href="concept-phase.html">Phase is time</a>).</p>
+  <p><b>Gotcha.</b> The full series plus high resonance plus drive is a whistle-scream risk; on dense beds keep resonance moderate, or treat the scream as a deliberate trouble layer and mix it like one.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (audio source)</li>
+    <li><b>Key controls</b> — pitch input (pre-corded to the note)</li>
+    <li><b>Sounds like</b> — An angle grinder’s spray of sparks, tuned</li>
+    <li><b>Pairs with</b> — <a href="low-pass-mg.html">Low-pass MG</a>, <a href="low-pass-sk.html">Low-pass SK</a>, <a href="swarm.html">Swarm</a>, <a href="union.html">Union</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="triangle.html">← Triangle</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="pulse.html">Pulse →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

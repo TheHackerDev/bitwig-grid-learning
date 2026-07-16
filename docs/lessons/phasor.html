@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phasor — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Phasor in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Phasor</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Every patch in The Grid has a clock somewhere, and Phasor is the purest form of one: a ramp that climbs from 0 to 1 and starts over, at any speed from once per song to thousands of times per second. One rate control decides whether it is a timeline, a grain engine, or an oscillator.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Phasor</code> generates the raw material of <a href="concept-phase.html">Phase is time</a>: a free-running ramp from 0 to 1 that wraps and climbs again, forever. Its rate can be dialed in Hz, locked to the host tempo, or tracked to the played note — three ways of answering the only question the module asks, which is “how long is one cycle?”</p>
+  <p>Think of a camshaft. The shaft does no work itself; it just turns at a set speed, and every valve riding it opens and closes on its schedule. A Phasor is the camshaft: silent, regular, and the reason everything downstream happens when it does. What the patch actually <em>does</em> is decided by the readers — oscillators, <a href="window.html">Window</a>, the <a href="data-tables.html">Data tables</a>, the whole Ø warp family.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>, delete the default oscillator, and cable a <code>Phasor</code> straight into <code>Audio Out</code>. Hold a note.</li>
+    <li>Set the rate around 110 Hz. You hear a bright buzz — a raw ramp heard as audio is a sawtooth.</li>
+    <li>Add an <code>Oscilloscope</code> on the same cable and watch the ramp climb and wrap.</li>
+    <li>Slow the rate to 2 Hz. The tone collapses into one soft tick per wrap — pitch has become rhythm.</li>
+    <li>Slow it to 0.02 Hz. Now there is nothing to hear and everything to schedule: a 50-second climb, repeating forever. Cable it through an <a href="attenuate.html">Attenuate</a> into any filter cutoff and you have a slow sweep no automation lane is writing.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The interface is essentially one control — the rate — and the rate has three personalities:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Rate, Hz mode</td><td>Free-running cycles per second, ignoring tempo and pitch</td><td>0.01–0.05 Hz for evolution timelines; 7–12 Hz for grain clocks</td></tr>
+    <tr><td>Rate, tempo-synced</td><td>Locks the cycle length to the transport (notes, bars)</td><td>1/4 note for event clocks; 4–16 bars for drawn scores</td></tr>
+    <tr><td>Rate, pitch-tracked</td><td>Follows the played note, like an oscillator’s pitch input</td><td>Audio rate — the ramp becomes an oscillator core</td></tr>
+  </table>
+  <p>The output is unipolar, 0 to 1, which means a raw ramp carries a DC offset (its average is 0.5). Fine for a quick listen; if a raw ramp joins your mix for real, follow it with a high-pass around 20–30 Hz — the same DC-blocking habit the manual demands inside feedback loops.</p>
+  <p>And the ramp is a <em>position</em>, not just a wiggle. An <a href="lfo.html">LFO</a> in ramp shape can stand in for a slow Phasor, but Phasor is what the phase ecosystem is built around: <a href="phase-scaler.html">Ø Scaler</a> gears one ramp into locked octaves and polyrhythms, <a href="phase-wrap.html">Ø Wrap</a> deals out time-shifted copies, <a href="phase-counter.html">Ø Counter</a> divides it into stair-steps, and every <a href="data-tables.html">Data table</a> treats it as a read head.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The recipes use Phasor in three distinct time zones. <b>Minutes:</b> at 0.01–0.05 Hz it is the master evolution timeline — the brain of the Phasor+Data score pattern, where one very slow ramp reads several drawn tables and the whole patch follows a composed, looping arc. Tectonic Drift derives its slow re-choose clocks from a single eight-bar Phasor; Machine Room clocks its clank branch from a quarter-note Phasor reading a sparse Triggers pattern. <b>Texture:</b> at 7–12 Hz it is Grain Static’s grain clock — each cycle is one grain, shaped by <a href="window.html">Window</a>, with per-voice rates like 7.1, 9.3, and 11.7 Hz so the cloud never pulses in step. <b>Audio:</b> pitch-tracked, it is an oscillator core — cable it into a <a href="sine.html">Sine</a>’s phase input or a <a href="wavetable.html">Wavetable</a> read and build the waveform yourself.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 0.02 Hz","c":"phs"},{"n":"Steps","c":"phs","k":"phase"},{"n":"Attenuate","c":"utl","k":"mod"},{"n":"SVF","c":"fil","k":"mod"}]'></div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>One camshaft or several.</b> Heads derived through Ø Scaler and Ø Wrap stay locked forever — choose that when relationships must hold (octaves, canons, grain reads). Choose several free Phasors at mutually prime slow rates when you want the lattice effect instead: a combined state that never quite repeats.</p>
+  <p><b>Modulate the rate.</b> Grain Static lets a slewed <a href="sh-lfo.html">S/H LFO</a> breathe its grain rates by a few percent. At audio rate the same move is pitch drift, and heavy audio-rate wobble of the rate is FM by another name.</p>
+  <p><b>Mind the seam.</b> Everything downstream inherits the wrap. A warped ramp that no longer lands exactly on 1 clicks when it reads a waveform — soften the seam with <a href="phase-lag.html">Ø Lag</a> or gate that moment with a Window.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module; the ramp generator and master clock</li>
+    <li><b>Key controls</b> — rate, in one of three modes: Hz, tempo-synced, pitch-tracked</li>
+    <li><b>Sounds like</b> — Nothing, until something reads it; heard raw, a buzzing saw</li>
+    <li><b>Pairs with</b> — <a href="data-tables.html">Data tables</a>, <a href="window.html">Window</a>, <a href="phase-scaler.html">Ø Scaler</a>, <a href="wavetable.html">Wavetable</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="tuner.html">← Tuner</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-scaler.html">Ø Scaler →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

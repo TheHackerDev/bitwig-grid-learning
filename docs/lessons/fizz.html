@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizz — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Fizz in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span><span class="kver">5.1</span></p>
+    <h1>Fizz</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A resonant character filter with a second cutoff hidden inside its own feedback path. Fizz sparkles, shimmers like a phaser, and vocalizes like a formant filter — shimmering corrosion, on tap.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Fizz</code>, added in Bitwig 5.1 as one of that release’s four character filters (with <a href="rasp.html">Rasp</a>, <a href="ripple.html">Ripple</a>, and <a href="vowels.html">Vowels</a>), is a resonant filter whose feedback circuit contains a filter of its own. It has <b>two cutoffs</b>: the main one, which decides where the filter acts, and a second one inside the feedback path, which decides what its resonance is made of.</p>
+  <p>The physical analogy is a PA microphone feeding back through a room. The howl’s character depends not just on the microphone but on what the room lets travel back to it — put a tone control between speaker and mic and you choose <em>how</em> it howls. Fizz ships with that tone control built in.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> into <code>Fizz</code> into <code>Audio Out</code>, and hold a note.</li>
+    <li>Sweep the main cutoff with some resonance up — a sweep with more personality than <a href="svf.html">SVF</a> would give you.</li>
+    <li>Now hold the main cutoff still and sweep the second, feedback-circuit cutoff: the <em>character</em> changes — sparkle, phaser-ish shimmer, vocal honk — while the filter stays in one place.</li>
+    <li>Cable two slow <a href="lfo.html">LFOs</a> at unrelated rates (0.02 and 0.031 Hz) through <a href="attenuate.html">Attenuates</a>, one to each cutoff, and let them disagree.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Resonance is feedback: every resonant filter routes part of its output back to its input, and the recirculating energy piles up into an emphasis peak. In an ordinary filter that feedback path is neutral — whatever the filter emphasizes comes back around unchanged, and you get one clean peak at the cutoff.</p>
+  <p>Fizz filters the feedback itself: its second cutoff decides which frequencies may recirculate, so the resonance stops being a single fixed-color peak and becomes something you voice. Feedback cutoff low, and the lows regenerate — the emphasis turns throaty, vocal. High, and the upper content regenerates — sparkle, a shimmer like a phaser caught mid-sweep. The two cutoffs are therefore two different questions: the main cutoff asks <em>where</em> the filter works; the feedback cutoff asks <em>what the resonance is made of</em>.</p>
+  <p>The distance between them is the real character control: sweeping the main cutoff with the feedback cutoff fixed sounds entirely different from sweeping both together, and modulating them at unrelated slow rates makes the character itself drift — shimmer that never sits still.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Main cutoff</td><td>Where the filter acts on the signal</td><td>300 Hz–2 kHz, moving slowly</td></tr>
+    <tr><td>Feedback-circuit cutoff</td><td>Which frequencies may regenerate — the color of the resonance</td><td>Offset from the main; drift it independently</td></tr>
+    <tr><td>Resonance</td><td>How much of that colored feedback you hear</td><td>Generous — it is the point of the module</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Fizz is stage-two color for the trouble layer, and its specialty is the manual’s phrase: shimmering corrosion. Park a dark bed — Foundry Bed’s Swarm through <a href="low-pass-mg.html">Low-pass MG</a> works — and run a Fizz branch above it, both cutoffs drifting on the slow-LFO lattice: a glinting top layer. It also covers phaser duties without reaching for <a href="flanger-plus.html">Flanger+</a>.</p>
+  <p>Its vocal register is the industrial alternative to Vowels: feedback cutoff low, main cutoff in the mids, and the emphasis moans rather than speaks — swapped into Rust Choir, the haunted PA becomes arcing electricity. For cross-coupling, a <a href="follower.html">Follower</a> on the bed into the feedback cutoff (small depth) lets the drone’s swells re-color their own shimmer.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate color.</b> An oscillator at audio rate into either cutoff generates sidebands with the module’s character baked in — literal fizz. Tiny depths; it saturates into hash quickly.</p>
+  <p><b>Play the feedback cutoff only.</b> Automating just the feedback-circuit cutoff between sections changes the resonance’s whole personality with no filter-sweep cliché — timbre arcs that are hard to place, in the best way.</p>
+  <p><b>In loops, count to three.</b> Inside a <a href="long-delay.html">Long Delay</a> loop, Fizz’s colored resonance compounds every pass and can ring away on its own. Run lower loop gain than with SVF, and keep the full loop kit (<a href="concept-feedback.html">feedback discipline</a>).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (resonant character filter)</li>
+    <li><b>Key controls</b> — main cutoff, feedback-circuit cutoff, resonance</li>
+    <li><b>Sounds like</b> — Light glinting off corroded metal; a feedback howl with a tone control</li>
+    <li><b>Pairs with</b> — <a href="rasp.html">Rasp</a>, <a href="vowels.html">Vowels</a>, <a href="svf.html">SVF</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="all-pass.html">← All-pass</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="rasp.html">Rasp →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

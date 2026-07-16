@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Swarm in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Swarm</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A crowd of detuned sawtooths in a single module. Swarm is the instant thick drone bed — and its detune control, which decides how wide the crowd stands, is one of the best slow-modulation targets in this manual.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Swarm</code> is a unison oscillator: it plays several sawtooth voices at once, spread around the played pitch by a <b>detune</b> control. One saw is a line; Swarm is a chorus of them, every voice slightly off from its neighbors.</p>
+  <p>Picture the difference between one motor and a machine hall: a dozen nominally identical motors, none running at exactly the same speed, and the hall filled with slow interference patterns no single motor makes. That interference — not loudness — is what “big” sounds like. Swarm delivers it in one module, without duplicating your patch through voice stacking.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Swarm</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>With detune at minimum it is barely more than a single <a href="sawtooth.html">saw</a>. Raise the detune slowly toward ~30%: the line becomes a field — wide, shimmering, alive.</li>
+    <li>Insert a <a href="low-pass-mg.html"><code>Low-pass MG</code></a> before the output, cutoff around 400 Hz, resonance ~15% — the Foundry Bed core.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.013 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (~10%) into detune. Over the next 80 seconds the crowd gathers and disperses on its own.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Swarm","c":"osc"},{"n":"Low-pass MG","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.013 Hz","c":"mov","to":0,"port":"detune","label":"x0.1"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The physics is beating, and it is worth learning with small numbers. Play two tones at 100 Hz and 102 Hz: their sum swells and fades 2 times per second — the 2 Hz difference is audible as a slow loudness wave. Nothing is applying tremolo; the interference <em>is</em> the tremolo.</p>
+  <p>Detune is measured in <b>cents</b> — hundredths of a semitone — and here register matters: a fixed detune in cents means a difference in Hz that grows as you play higher. Ten cents apart at 55 Hz beats about once every three seconds; the same ten cents at 880 Hz shimmers about five times a second. One setting, two behaviors: low drones throb, high layers sparkle.</p>
+  <p>Saws multiply the effect. Every harmonic of one voice beats against the matching harmonic of the next, at a rate proportional to the harmonic number — fundamentals swell slowly while the 10th harmonics flicker ten times faster. Add more voices and every <em>pair</em> of voices contributes its own beat rate. A handful of detuned saws therefore produces dozens of concurrent, unsynchronized swells with no common period: texture that never repeats. That is the entire secret of “huge” synth beds, and Swarm packages it behind two decisions — how many voices, how far apart.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Detune</td><td>How far the voices spread — the crowd’s width</td><td>~30% base, modulated slowly and shallowly</td></tr>
+    <tr><td>Voices</td><td>How many saws in the crowd</td><td>Foundry Bed runs 8</td></tr>
+    <tr><td>Pitch input</td><td>Pre-corded to the played note</td><td>Root; let detune supply all the spread</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Swarm is the <b>main layer of Foundry Bed</b>: 8 voices, detune ~30%, into a breathing Low-pass MG. Two unrelated slow motions ride the layer — cutoff at 0.05 Hz, detune at 0.013 Hz — so filter and width drift in and out of step and the combined state never quite recurs (the slow-LFO lattice idea). Detune is the prime evolution target because it is dramatic yet safe: no pitch-center change, no level jump, just the crowd gathering itself and relaxing over minutes.</p>
+  <p>Against its siblings: Poly Grid <b>voice stacking</b> duplicates the entire patch per voice and costs CPU accordingly; Swarm thickens one module. Use Swarm for the bed and save stacking for when every module deserves per-voice treatment — or combine them and turn one held note into weather. Versus <a href="union.html">Union</a>: Swarm is size through multiplicity, Union is life through instability; Foundry Bed’s evolve step trades one for the other, and large patches use both. Keep the <a href="sub.html">Sub</a> under it, unfiltered and undetuned.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Collapse as an event.</b> Map the detune’s Attenuate to a looping <a href="segments.html">Segments</a> arc that occasionally approaches zero: the field narrows to a single voice, holds, then blooms again — sectional drama from one cable.</p>
+  <p><b>Respect the low end.</b> Wide detune on a very low root pushes beat rates below 1 Hz right at the fundamental, which reads as pitch instability against the Sub. Park Swarm at the root, let Sub own the floor, and narrow the detune as the register falls.</p>
+  <p><b>Don’t double-chorus.</b> A Swarm bed is already an ensemble; <a href="chorus-plus.html">Chorus+</a> on top mostly blurs it. Spend the space stage on <a href="blur.html">Blur</a> or all-pass diffusion instead.</p>
+  <p><b>Keep stack drift tiny.</b> Detune spread plus fast pitch wobble is seasick. If you add drift à la Rust Choir, keep it within a few cents and slew it.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (unison swarm)</li>
+    <li><b>Key controls</b> — detune, voices, pitch input</li>
+    <li><b>Sounds like</b> — A hall of nominally identical motors, none exact</li>
+    <li><b>Pairs with</b> — <a href="low-pass-mg.html">Low-pass MG</a>, <a href="union.html">Union</a>, <a href="lfo.html">LFO</a>, <a href="poly-grid.html">Poly Grid</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="union.html">← Union</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-1.html">Phase-1 →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

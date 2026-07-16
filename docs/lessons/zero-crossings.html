@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Crossings — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Zero Crossings in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span></p>
+    <h1>Zero Crossings</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A pitch follower: feed it audio and it emits its best guess at the pitch, as a signal you can patch. Point it at a machine recording and the rest of the patch can tune itself to the machine.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Zero Crossings</code> estimates the pitch of an audio signal and outputs the estimate as a pitch signal. The name is the method: it watches the waveform cross the zero line and times those crossings — a technician clocking a flywheel by counting how often the chalk mark comes around.</p>
+  <p>It is the bridge between found sound and synthesis. Recordings come in through <a href="audio-in.html">Audio In</a>, a pitch cable comes out, and suddenly oscillators and resonators can agree with material that was never sequenced.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Put an <a href="fx-grid.html"><code>FX Grid</code></a> on a track holding a sustained, tonal recording — a machine hum, an appliance, a bowed anything.</li>
+    <li>Patch <code>Audio In</code> → <code>Zero Crossings</code>.</li>
+    <li>Cable the estimate into a <a href="sine.html"><code>Sine</code></a>’s pitch input, and the Sine to <code>Audio Out</code>, mixed beside the dry signal.</li>
+    <li>Play the track. The sine shadows the recording’s fundamental — a synthesized double of the machine.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Audio In","c":"utl"},{"n":"Zero Crossings","c":"pit"},{"n":"Sine","c":"osc","k":"pitch"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A periodic wave repeating <em>f</em> times per second crosses zero on a fixed schedule — twice per cycle for a simple tone. Measure the time between crossings and you have the period; invert it and you have the frequency; express that on the 0.1-per-octave convention (<a href="concept-pitch-calibration.html">Pitch calibration</a>) and you have a pitch signal any module can read.</p>
+  <p>The method’s character follows from its simplicity. <b>It favors simple, monophonic material.</b> Strong harmonics and noise add extra crossings that a counter cannot tell from the fundamental’s, so bright or dirty signals read high or stutter, and two simultaneous notes have no single period to find at all. Dark, sustained, one-note material is the honest diet.</p>
+  <p><b>Speed trades against steadiness.</b> Answering crossing-to-crossing is nearly instant but jittery — every cycle gets a vote. A steadier answer needs more history, which means lag. And low notes are slow to measure by nature: one cycle at 50 Hz takes 20 milliseconds to happen even once. Every pitch follower lives somewhere on this tradeoff; expect some jitter and design for it rather than hoping it away.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p><b>Tune the patch to the recording.</b> The classic move: field recording into an FX Grid, Zero Crossings on the input, the estimate fanned to <a href="comb.html">Comb</a> tunings and oscillator roots. The resonators now ring sympathetically with the recording’s fundamental instead of fighting it — the fastest way to make synthesis and found sound read as one object.</p>
+  <p><b>Freeze the measurement.</b> Patch the estimate through a <code>Sample / Hold</code> and trigger it once: the patch measures the machine, then stays pinned while the recording wanders on. Measuring once and committing is often more musical than tracking continuously.</p>
+  <p><b>Civilize the tracking.</b> Slew the estimate (the recipes use Ø Lag on pitch cables) so jitter becomes drift, or quantize it through <a href="scale.html">Scale</a> so a wandering hum becomes an in-key line. Pair it with <a href="follower.html">Follower</a> — pitch from one, loudness contour from the other — and the recording effectively plays your synthesizer.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Pre-filter the evidence.</b> A dark low-pass in front of Zero Crossings strips the harmonics that cause miscounts. Track the filtered copy while listening to the full-range one — the follower never needs to hear what you hear.</p>
+  <p><b>Octave jumps are the classic failure.</b> When a second harmonic gets strong enough, crossings double and the estimate leaps up an octave — the signature error of zero-crossing detection. If a layer must never leap: slew hard, quantize, or freeze.</p>
+  <p><b>Verify by eye.</b> The <a href="tuner.html">Tuner</a> reads pitch as a display; tap it on the source and on your tuned resonator and compare, keeping Zero Crossings for the cable that must react. Measurement for the machine, readout for you.</p>
+  <p><b>Or keep the warble.</b> An un-slewed, slightly confused estimate driving an oscillator has a seasick, degraded-machinery quality that is entirely on-theme. Jitter is only a flaw if you asked for stability.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch module (audio-to-pitch follower)</li>
+    <li><b>Key controls</b> — what you feed it matters more than any setting; keep the input simple and tonal</li>
+    <li><b>Sounds like</b> — nothing itself; downstream, a machine humming along with a machine</li>
+    <li><b>Pairs with</b> — <a href="audio-in.html">Audio In</a>, <a href="comb.html">Comb</a>, <a href="tuner.html">Tuner</a>, <a href="scale.html">Scale</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="transpose.html">← Transpose</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="scale.html">Scale →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

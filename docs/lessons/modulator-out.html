@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulator Out — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Modulator Out in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">I/O &amp; meters</span></p>
+    <h1>Modulator Out</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The module that lets a patch reach outside itself: cable any Grid signal into Modulator Out and it becomes a modulation source on the device — assignable to parameters elsewhere in the chain. The drone’s own brain, automating the track.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Modulator Out</code> is an I/O module for control rather than sound. Whatever signal you cable into it is exposed as a <b>modulation source on the Grid device</b>, and from there it can drive parameters the way any Bitwig modulator does — the device’s own controls, and devices later in the chain: post-FX cutoffs, delay feedback, send levels.</p>
+  <p>Think of the plant’s own sensors wired out to the building’s switchboard. The machine does not just run; it operates the room around it.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Start from a drone with a working brain — Foundry Bed’s slewed <a href="sh-lfo.html"><code>S/H LFO</code></a> is ideal.</li>
+    <li>Cable a copy of that S/H LFO through an <a href="attenuate.html"><code>Attenuate</code></a> into a <code>Modulator Out</code> module.</li>
+    <li>After the Grid device, add the manual’s standard color stage — a Filter+ or Sweep.</li>
+    <li>On the device, take the exported source and assign it to the Filter+ cutoff, the way you would map any modulator, at a small amount.</li>
+    <li>The same drift that breathes the patch now breathes the post-FX. One brain, whole chain.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"S/H LFO · slewed","c":"mov"},{"n":"Attenuate","c":"utl","k":"mod"},{"n":"Modulator Out","c":"utl","k":"mod"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Direction is the whole story. Bitwig’s device-panel modulators — Random, LFO, the MSEG family, Steps — drive Grid parameters from outside <em>in</em>: a second modulation layer with zero patch clutter. Modulator Out is the reverse, inside <em>out</em>. The distinction matters because the patch knows things the device panel cannot: its evolution logic can be derived from the sound itself — a <a href="follower.html">Follower</a> riding the drone’s own swells, an <a href="phase-counter.html">Ø Counter</a> stepping through its own timeline — and then exported.</p>
+  <p>Condition the signal before it leaves. What you cable in is what arrives, so shape it inside the patch — <a href="attenuate.html">Attenuate</a> for span, <a href="bias.html">Bias</a> for center, the standard range-mapping pair — and keep the outside assignment amounts simple. A patch can export more than one signal; give each its own Modulator Out and a name you will still recognize in three months.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s classic post-Grid chain — Filter+ or Sweep, then Delay+, Convolution, EQ+, Peak Limiter — is meant to be animated, and Modulator Out lets the drone animate it itself. Export the master evolution timeline (the 0.01 Hz <a href="phasor.html">Phasor</a> or a looping <a href="segments.html">Segments</a> arc) and let it open the Convolution mix as the piece builds. Export a Follower on the clank branch and let each strike duck the Delay+ feedback — space that flinches when the machine hits.</p>
+  <p>The arrangement rule from the manual — something should change every 30–60 seconds — usually means automating one macro per section. A patch that exports its own timeline does this for you, and it never forgets to.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>The drone conducts the mix.</b> Follower → Modulator Out → gain or tone of later devices: the drone rides its own faders. If a modulated device changes what comes back <em>into</em> the patch — a return path, an <a href="audio-in.html">Audio In</a> listening nearby — you have built a feedback loop of decisions, and the usual rules apply: small depths, one labeled gain (<a href="concept-feedback.html">Feedback needs a Long Delay</a>).</p>
+  <p><b>Scene switching.</b> Export an <a href="phase-counter.html">Ø Counter</a> staircase and let post-FX settings snap section by section — sectional evolution with no automation lane anywhere.</p>
+  <p><b>Few and labeled.</b> Three well-named exports beat ten mysteries. The mappings outlive your memory of the patch; name accordingly.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — I/O module (modulation export)</li>
+    <li><b>Key controls</b> — whatever you cable into it; Attenuate and Bias as conditioning</li>
+    <li><b>Sounds like</b> — Nothing; it is why the rest of the chain moves</li>
+    <li><b>Pairs with</b> — <a href="follower.html">Follower</a>, <a href="segments.html">Segments</a>, <a href="phasor.html">Phasor</a>, <a href="attenuate.html">Attenuate</a>, <a href="audio-out.html">Audio Out</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="gate-in-out.html">← Gate In / Gate Out</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="cv-io.html">CV In · CV Out · CV Pitch In · CV Pitch Out →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

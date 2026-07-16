@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Grid — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on FX Grid in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Grid devices</span></p>
+    <h1>FX Grid</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid as an audio effect: the same modules, but the raw material arrives from outside. For industrial work this is the processor — the device that turns field recordings, machine noise, and other synths into drones.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>FX Grid</code> is one of three devices that host Grid patches, alongside <a href="poly-grid.html">Poly Grid</a> and <a href="note-grid.html">Note Grid</a>. It sits in a track’s device chain as an audio effect: the track’s signal enters the patch on an <a href="audio-in.html">Audio In</a> module, and whatever reaches <a href="audio-out.html">Audio Out</a> continues down the chain. It can optionally be voiced per note — send it notes and the patch runs per-note copies, like an instrument — but its default life is simpler: audio in, mangled audio out.</p>
+  <p>It is the same machine shop as Poly Grid; the difference is the conveyor through the wall. A Poly Grid forges its own stock from oscillators. An FX Grid processes material delivered from outside the building.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Put a loop of real-world texture on an audio track — a machine-room recording, rain on a roof, tape hiss.</li>
+    <li>Add an <code>FX Grid</code> after it. The track’s signal is waiting on the <code>Audio In</code> module.</li>
+    <li>Cable Audio In → <a href="comb.html"><code>Comb</code></a> (feedback around 85%) → <code>Audio Out</code>, and tune the Comb with a <a href="pitch.html"><code>Pitch</code></a> module. The recording now rings at the note you picked.</li>
+    <li>Drift the Comb’s tuning with a slewed <a href="sh-lfo.html"><code>S/H LFO</code></a> through an <a href="attenuate.html"><code>Attenuate</code></a>, and add <a href="blur.html"><code>Blur</code></a> before the output. The room starts singing to itself.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Audio In","c":"utl"},{"n":"Comb","c":"fil"},{"n":"Blur","c":"dly"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"S/H LFO · slewed","c":"mov","to":1,"port":"pitch","label":"×0.02"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>All three Grid devices run the identical module set — only the doors differ. What FX Grid changes is context: unless you send it notes, there is no held note for pitch and gate <a href="concept-pre-cords.html">pre-cords</a> to follow. Set roots explicitly with <a href="pitch.html">Pitch</a> or <a href="value.html">Value</a>, or anchor to the project key with <a href="root-key.html">Root Key</a>. Time still exists — Phasors, LFOs, and the transport run as always — so the evolution brain works unchanged.</p>
+  <p>Per-note voicing is the sleeper feature. Send the device notes and each one spawns a voice of the whole patch with real pitch and gate context. The classic use is a <b>keyed resonator bank</b>: each held note tunes its own Comb, and all of them are excited by the same track audio — a recording played like a chord.</p>
+  <p>Remember that no sample-playback module exists inside The Grid (as of 6.1). FX Grid is how recordings get in. For heavier preparation, granulate upstream with the 6.1 Sampler’s Fragments mode and let the FX Grid process the result.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Two recipe variants live here by name. <b>Feedback Furnace, FX-Grid edition</b>: replace the Union seed with Audio In feeding the loop’s Sum — the furnace eats your recordings, folding, shifting, and filtering the room a little further from the literal on every lap (<a href="concept-feedback.html">feedback discipline</a> applies in full). <b>Grain Static, FX-Grid edition</b>: swap the Wavetable for Audio In and take micro-reads with <a href="mod-delay.html">Mod Delay</a> — windowed slices of live audio instead of table scans, a granular cloud made of whatever the track carries.</p>
+  <p>Then the loop of loops: resample ruthlessly. Bounce long passes, keep the good minutes, and feed favorites back through the same FX Grid. Industrial texture work is iterative by nature.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Multiband mangling.</b> <a href="crossover.html">Crossover-2/3</a> inside the patch: keep the lows clean, fold the mids, shred the highs, sum back together. Recordings need this more than oscillators do — real material carries real rumble.</p>
+  <p><b>Feedback discipline doubles.</b> With unpredictable input, a loop tuned safe for one recording can run away on the next. Limiter first, loop gain on one labeled Attenuate, high-pass in the loop — the safety card is not optional here.</p>
+  <p><b>The recording as brain.</b> A <a href="follower.html">Follower</a> on Audio In turns the material’s own dynamics into a modulation source: the room’s clanks open your filters. Cross-coupling with the outside world.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Grid device (audio-effect chassis)</li>
+    <li><b>Key controls</b> — Audio In as the track input; optional per-note voicing</li>
+    <li><b>Sounds like</b> — Whatever you feed it, after the factory</li>
+    <li><b>Pairs with</b> — <a href="poly-grid.html">Poly Grid</a>, <a href="note-grid.html">Note Grid</a>, <a href="audio-in.html">Audio In</a>, <a href="comb.html">Comb</a>, <a href="mod-delay.html">Mod Delay</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="poly-grid.html">← Poly Grid</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="note-grid.html">Note Grid →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

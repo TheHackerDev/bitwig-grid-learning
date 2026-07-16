@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD / AR — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on AD / AR in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>AD / AR</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">AD and AR strip the envelope down to two stages: up, then down. For pings, grains, and soft-edged gates — the workhorse events of an industrial patch — two stages are not a compromise; they are the right size of tool.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>Two minimal envelope modules, named for their stages. <code>AD</code> (attack–decay) is trigger-shaped: an event fires it, it rises for the attack time, falls for the decay time, done — how long you hold the note is irrelevant. <code>AR</code> (attack–release) is gate-shaped: it rises when the gate opens, holds at full for as long as the gate stays, and falls when it closes.</p>
+  <p>The choice is one question: does this event have a duration? A strike doesn’t — hammer meets girder, contact over — so use AD. A valve does — open exactly as long as your hand is on it — so use AR.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Patch <code>Noise</code> → <a href="amplify.html"><code>Amplify</code></a> → key-tracked <a href="comb.html"><code>Comb</code></a> → <code>Audio Out</code>; hold a note. Steady hiss, ringing faintly through the comb.</li>
+    <li>Add <code>AD</code> with a fast attack and roughly 80 ms of decay; cable it to the Amplify’s control. The note gate fires it via pre-cord — each note now shoves one burst of noise into the comb, which answers like struck pipework.</li>
+    <li>Lengthen the decay toward a second: strikes become steam puffs. Shorten it to 10 ms: ticks, with the comb doing all the singing.</li>
+    <li>Swap the AD for an <code>AR</code> and hold the note: the hiss now sustains with soft edges. Same patch, opposite philosophy.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>You could build both from an <a href="adsr.html">ADSR</a> — sustain at zero approximates AD; instant decay with full sustain approximates AR — so the two-stage modules earn their place by being unmistakable. Fewer stages means fewer settings to get wrong, and in a patch with a dozen event branches, legibility is an engineering property.</p>
+  <p><b>AD is transient design.</b> The attack sets the contact — near-instant keeps the click, ten milliseconds softens the blow — and the decay sets the event’s size: 10 ms is a tick, 100 ms a mallet, a second a scrape. In exciter–resonator patches the envelope <em>is</em> the mallet; <a href="pluck.html">Pluck</a> is the same idea packaged with its own amplifier.</p>
+  <p><b>AD is also a grain envelope.</b> Ten to forty milliseconds of rise-and-fall is the classic grain shape. Trigger-driven grains use AD where the phase-driven grains of Grain Static use <a href="window.html">Window</a> — same curve, different clock.</p>
+  <p><b>AR is smoothing.</b> Raw gates are square, and square edges click when they hit an Amplify. An AR at 50 ms each way is the cheapest de-clicker in The Grid. Stretched to seconds each way, it stops being hygiene and becomes form: a mask that fades whole layers in and out.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Ripple","c":"fil"},{"n":"Mixer","c":"utl"}]'
+    data-mod='{"n":"AD · 80 ms","c":"mov","to":1,"port":"gain","label":"ping"}'></div>
+  <p>Event branches first: <a href="chance.html">Chance</a>-thinned triggers → AD → Amplify, gating <code>Noise</code> into <a href="ripple.html">Ripple</a> or Comb — Machine Room’s clank logic with the envelope out in the open. Ripple especially rewards trigger pings: alarm-like clangs over the bed, never on a predictable grid.</p>
+  <p>Then duty cycles: a slow, sparse gate stream into an AR (attack 2 s, release 6 s) on a layer’s Amplify switches whole sections of the machine on and off, softly — the trouble layer runs for a while, then rests. One AR is an arrangement move; the manual asks for something to change every 30 to 60 seconds, and this is a cheap way to deliver it.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Weighted strikes.</b> Scale the AD’s output per event — an Amplify driven by <a href="dice.html">Dice</a>, or an Accents data table — so no two hits land equally hard. Mechanical, not metronomic.</p>
+  <p><b>Retrigger density.</b> Fire an AD faster than its decay can close and the events fuse; a dense Chance stream pushes a ping branch toward a granular roar. Audition how retriggers pick up before relying on it.</p>
+  <p><b>Audio-rate abuse.</b> Trigger an AD in the audible range and it stops being an envelope: the rise-and-fall becomes a waveform — a crude, aliased oscillator, very much in genre.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Envelope modules (two-stage: trigger-shaped and gate-shaped)</li>
+    <li><b>Key controls</b> — attack; decay (AD) or release (AR)</li>
+    <li><b>Sounds like</b> — Every strike, puff, and soft switch in the patch</li>
+    <li><b>Pairs with</b> — <a href="pluck.html">Pluck</a>, <a href="chance.html">Chance</a>, <a href="comb.html">Comb</a>, <a href="window.html">Window</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="adsr.html">← ADSR</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="pluck.html">Pluck →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

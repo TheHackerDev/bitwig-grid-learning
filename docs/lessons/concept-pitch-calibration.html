@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>±1 and 0.1 per octave: The Grid’s units — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on ±1 and 0.1 per octave: The Grid’s units in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Foundations</span></p>
+    <h1>±1 and 0.1 per octave: The Grid’s units</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Grid signals nominally run from −1 to +1, envelopes and phase from 0 to 1, and pitch rides the same wires at 0.1 per octave, centered near middle C. Two numbers to memorize — and every cross-patching move in this manual becomes plain arithmetic.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>These are The Grid’s units — its answer to the machine-shop problem of standardization. In a shop where every thread follows one standard, any bolt fits any hole and nobody mills adapters. The Grid standardizes its signals the same way: because every cable agrees on what full scale means and what an octave is worth, any signal can be plugged into any input with a predictable result.</p>
+  <p>Audio and bipolar modulation span −1 to +1. Unipolar shapes — envelopes, phase ramps — run 0 to 1. Pitch is a calibrated signal: <b>0.1 means one octave</b>, centered so that 0 lands near middle C (C3, MIDI note 60). A pitch cable is not a special cable; it is an ordinary signal whose numbers are read against that scale — see <a href="concept-signals.html">Everything is a stereo signal</a>.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>. Add a <a href="value.html"><code>Value</code></a> and cable it into the Sine’s <b>pitch input</b> — the keyboard <a href="concept-pre-cords.html">pre-cord</a> is now replaced, and the Value is the tuning.</li>
+    <li>At 0, you hear roughly middle C. Set +0.1: exactly one octave up. Set −0.2: two octaves down. You are reading the calibration directly.</li>
+    <li>Swap the Value for an <a href="lfo.html"><code>LFO</code></a> through an <a href="attenuate.html"><code>Attenuate</code></a> at 1%. A ±0.01 wobble is ±1.2 semitones — seasick.</li>
+    <li>Drop the Attenuate to 0.1%. Now the wobble is about ±12 cents: machine drift instead of seasickness. Depth in this manual is always a number like this.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.1 Hz","c":"mov","to":0,"port":"pitch","label":"×0.01"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The pitch scale is linear in the signal and exponential in frequency: every additional 0.1 doubles the frequency, and a semitone is 0.1 ÷ 12 ≈ 0.0083. That is why ±0.01 reads as ±1.2 semitones — and why an unattenuated ±1 modulator aimed at a pitch input sweeps ±10 octaves. Comedy first, then a support ticket.</p>
+  <table class="knob-table">
+    <tr><th>Value on a pitch cable</th><th>Interval</th><th>Typical use</th></tr>
+    <tr><td>±0.1</td><td>One octave</td><td>Octave layers, sub anchors</td></tr>
+    <tr><td>±0.0083</td><td>One semitone</td><td>Interval offsets (or use <a href="transpose.html">Transpose</a>)</td></tr>
+    <tr><td>±0.001</td><td>±12 cents</td><td>Beating, drift, detune depth</td></tr>
+    <tr><td>±1</td><td>±10 octaves</td><td>Never raw — always through an Attenuate</td></tr>
+  </table>
+  <p>You rarely do the arithmetic yourself, because the pitch-family modules speak music on your behalf: <a href="pitch.html">Pitch</a> is a note picker, <a href="transpose.html">Transpose</a> shifts in semitones and octaves, and oscillator pitch inputs are pre-corded to the played note. The calibration matters the moment you treat pitch <em>as a signal</em> — which is exactly what drone patches do. Any signal can become a pitch: a slewed random walk, a looping envelope, a <a href="follower.html">Follower</a>’s loudness curve. And any pitch can be processed as a signal: attenuated, inverted, summed, quantized.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Depth stated in real units is what keeps industrial patches controlled. Rust Choir drifts its second sine by ±3 cents — an <a href="sh-lfo.html">S/H LFO</a> through an Attenuate — so partials beat instead of wobbling. Tectonic Drift confines <a href="dice.html">Dice</a> output to ±1 octave with Attenuate plus <a href="bias.html">Bias</a> before <a href="scale.html">Scale</a> quantizes it into the project key. Both are the same gesture: scale the signal until its span means what you intend.</p>
+  <p>The other axis is Hz. A Sine’s frequency offset detunes absolutely rather than musically: two sines 3 Hz apart beat at 3 Hz in any register — a fixed mechanical throb. Choose pitch-cable drift when you want musical spread, and Hz offsets when you want machine-rate beating that ignores the key.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Attenuate on pitch scales intervals.</b> 50% halves every interval in a line; −100% mirrors it around the center — a rising generative walk answered by its own falling shadow, a Tectonic Drift favorite.</p>
+  <p><b>Bias on pitch is a transpose.</b> Adding a constant offsets everything by a fixed interval. <a href="transpose.html">Transpose</a> is more legible for static shifts; reach for <a href="bias.html">Bias</a> when the offset itself must be modulated.</p>
+  <p><b>Audio-rate into pitch is exponential FM.</b> Full-bandwidth signal into a pitch input frequency-modulates the oscillator on an exponential scale — snarling and register-dependent, and rising depth shifts the perceived center. Set the depth first, then retune.</p>
+  <p><b>Keep drift in key.</b> <a href="scale.html">Scale</a> quantizes any pitch signal to the project key signature, so even reckless modulation lands on legal notes.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Core concept; The Grid’s units and calibration</li>
+    <li><b>Key numbers</b> — ±1 full scale; 0…1 unipolar; 0.1 per octave, 0 ≈ middle C</li>
+    <li><b>Sounds like</b> — Nothing; it is the reason cross-patching stays in tune</li>
+    <li><b>Pairs with</b> — <a href="concept-signals.html">Everything is a stereo signal</a>, <a href="transpose.html">Transpose</a>, <a href="scale.html">Scale</a>, <a href="attenuate.html">Attenuate</a>, <a href="bias.html">Bias</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="concept-signals.html">← Everything is a stereo signal</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="concept-phase.html">Phase is time →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

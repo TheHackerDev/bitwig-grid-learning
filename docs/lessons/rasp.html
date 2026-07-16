@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasp — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Rasp in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span><span class="kver">5.1</span></p>
+    <h1>Rasp</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Most filters take away. Rasp adds — brightness, plus a cluster of resonant nodes around its cutoff, in characters that run nasal to throaty, scream to whimper. The fastest route from a dull bed to a snarl.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Rasp</code>, added in Bitwig 5.1, is a character filter that adds brightness and plants resonant emphasis nodes around its cutoff frequency, with modes and controls whose range the manual maps as nasal to throaty, scream to whimper.</p>
+  <p>It is named after the right tool. Drag a rasp across smooth metal and the surface comes away changed — a raised burr, a texture that catches light and skin. Nothing was removed, exactly; the surface was <em>roughened</em>. That is what this module does to a smooth waveform.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="union.html"><code>Union</code></a> into <code>Rasp</code> into <code>Audio Out</code>, and hold a low note — Union’s soft drift makes the before/after obvious.</li>
+    <li>Sweep the cutoff: brightness and a snarling emphasis travel with it.</li>
+    <li>Work through the character modes, from nasal — tight, up-front — to throaty, lower and chestier.</li>
+    <li>Pull the intensity back until the snarl is a whimper underneath the tone. That restraint is the usable zone for drones.</li>
+    <li>Cable a slewed <a href="sh-lfo.html"><code>S/H LFO</code></a> through an <a href="attenuate.html"><code>Attenuate</code></a> (small) into the cutoff: the snarl wanders like something alive.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A subtractive filter shapes by removal — it decides what you no longer hear. Rasp works the opposite shift: it contributes brightness and <b>resonant nodes</b>, several emphasis points clustered around the cutoff rather than one clean peak.</p>
+  <p>The cluster is why it reads as vocal, or at least animal: real resonant bodies — throats, horns, ducting — never have a single resonance, and the ear grants body-hood to any sound with grouped emphasis. One peak says “synth filter”; a cluster says “something with a shape is making this”. Rasp’s controls place and weight the cluster: modes move the implied voice from nasal to throaty, intensity from scream down to whimper.</p>
+  <p>Chain position changes the meaning: before the grit stage, the nodes are folded and saturated into the fabric of the texture; after it, they ride on top as articulation — a voice over the machine rather than inside it. Decide which story the layer tells.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Cutoff</td><td>Where the node cluster sits</td><td>Midrange; modulate at small depth</td></tr>
+    <tr><td>Character modes</td><td>Nasal to throaty — the shape of the implied body</td><td>Audition per patch; commit per section</td></tr>
+    <tr><td>Intensity</td><td>Scream to whimper</td><td>Whimper for beds, scream for events</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s one-line brief is the whole job description: Rasp turns a dull bed into a snarl. It is stage-two color, and it deploys two ways. In-line at low intensity it gives the bed teeth — Foundry Bed’s Swarm-into-<a href="low-pass-mg.html">MG</a> chain takes a Rasp after the filter and gains menace without a single new source. In parallel, it becomes the aggro branch: split the bed, drive one path through Rasp at full snarl, and ride a <a href="blend.html">Blend</a> between calm and angry with one slow modulator — the manual’s simplest macro-evolution, now with a purpose-built temper.</p>
+  <p>For causality, patch a <a href="follower.html">Follower</a> on the bed into the intensity, attenuated small: when the music leans in, the drone bares its teeth. Keep every depth modest — vocal emphasis turns to caricature faster than any other coloration in this manual.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Growl, not sweep.</b> Wobble the cutoff at 20–60 Hz at very small depth: the cluster shakes rather than travels, and the layer growls. Too much depth turns it to ring-mod buzz — sometimes also the right answer.</p>
+  <p><b>Order games with Vowels.</b> <a href="vowels.html">Vowels</a> chooses the vowel; Rasp decides how it is voiced. Vowels into Rasp is an angry speaker; Rasp into Vowels is anger being made to speak. Meaningfully different — try both.</p>
+  <p><b>Barked events.</b> Gate the intensity with <a href="pluck.html">Pluck</a> fired through <a href="chance.html">Chance</a>: sparse barks instead of a constant snarl — Machine Room’s clank logic with Rasp as the mouth instead of <a href="ripple.html">Ripple</a> as the bell.</p>
+  <p><b>In loops.</b> Like every character filter, Rasp compounds inside feedback: regeneration migrates toward its nodes and the loop snarls at itself. Lower the loop gain and keep the kit in place (<a href="concept-feedback.html">feedback discipline</a>).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (resonant character filter)</li>
+    <li><b>Key controls</b> — cutoff, character mode, intensity</li>
+    <li><b>Sounds like</b> — A smooth surface after the rasp has been across it</li>
+    <li><b>Pairs with</b> — <a href="fizz.html">Fizz</a>, <a href="vowels.html">Vowels</a>, <a href="blend.html">Blend</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="fizz.html">← Fizz</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="ripple.html">Ripple →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

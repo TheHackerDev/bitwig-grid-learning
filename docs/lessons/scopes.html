@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscilloscope · Spectrum · Meter — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Oscilloscope · Spectrum · Meter in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">I/O &amp; meters</span></p>
+    <h1>Oscilloscope · Spectrum · Meter</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Oscilloscope, Spectrum, Meter: the Display modules. They cost nothing, patch anywhere, and change no sound. In music this slow they are not luxuries — they are the instrument panel.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The Display category holds three workhorses, one job each. <code>Oscilloscope</code> draws the signal over time — the waveform. <code>Spectrum</code> draws it over frequency — the partials. <code>Meter</code> reports level. Each reads whatever cable you hand it, anywhere in a patch, and they are free and unlimited: scatter as many as you like without touching the sound. Bitwig 6.1 added a fourth Display, <a href="tuner.html">Tuner</a>, a pitch readout covered with the pitch modules.</p>
+  <p>They are inspection windows welded into the pipework. The flow does not know they are there, and you stop guessing what is inside the pipe.</p>
+  <p>This page is the module reference; the habit — where the standing watchpoints go, and why eyes outlast ears in drone work — is <a href="concept-metering.html">Watch the spectrum, not the clock</a>.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>In any drone, cable the final mix into a <code>Spectrum</code> just before <code>Audio Out</code>. The partials stand in a row; detuned layers make neighboring peaks that visibly swell and sink as they beat.</li>
+    <li>Cable a slewed <a href="sh-lfo.html"><code>S/H LFO</code></a> into an <code>Oscilloscope</code>. There is your brain, wandering. Swap in a <a href="phasor.html"><code>Phasor</code></a>: rising ramps, the patch’s clock made visible.</li>
+    <li>Cable the mix into a <code>Meter</code> and note where peaks sit before and after your final <a href="saturator.html"><code>Saturator</code></a>. That difference is what the seatbelt is doing.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <table class="knob-table">
+    <tr><th>Module</th><th>What it shows</th><th>Watch for</th></tr>
+    <tr><td>Oscilloscope</td><td>The waveform over time</td><td>Shape (folding creases it); a trace riding off center — DC; staircases and seams in control signals</td></tr>
+    <tr><td>Spectrum</td><td>Level per frequency</td><td>Evenly spaced peaks (harmonic) versus peaks between them (ring mod, <a href="freq-shift-plus.html">Freq Shift+</a>); beating; overall tilt</td></tr>
+    <tr><td>Meter</td><td>Level, plainly</td><td>Headroom into shapers and the output; creep over long sessions</td></tr>
+  </table>
+  <p>Two readings are worth spelling out. <b>DC on the Oscilloscope</b>: the trace’s resting line should be zero. Riding high or low means a constant offset is stowing away — harmless-looking, headroom-eating, speaker-hostile, and routine inside feedback loops until the in-loop <a href="one-pole-filters.html">High-pass</a> does its job (<a href="concept-feedback.html">Feedback needs a Long Delay</a>).</p>
+  <p><b>Beating on the Spectrum</b>: two partials a fraction of a hertz apart cannot be told apart by peak position, but their interference pulses at the difference frequency. Layers detuned by 0.3 Hz breathe roughly every three seconds — and you can tune that breathing by eye, watching the pulse rate instead of squinting at cents.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Rust Choir: set the inharmonic ratio visually — move the second <a href="sine.html">Sine</a> until its partials sit between the saw body’s harmonic peaks. Precisely placed wrongness. Feedback Furnace: the Spectrum shows the Freq Shift+ spiral as partials creeping upward lap by lap, while the Oscilloscope inside the loop confirms the High-pass is holding DC at bay. Machine Room: Meter the clank branch against the bed so strikes stand clear without tripping the master limiter — ears normalize the bed within minutes; the Meter never does.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>The sine probe.</b> A lone <a href="sine.html">Sine</a> into a mysterious chain, Spectrum after it: every peak above the fundamental was put there by the chain. The fastest way to learn what a shaper — or a whole feedback network — actually does.</p>
+  <p><b>Scope the seams.</b> A warped phase ramp that no longer lands exactly on 1.0 shows as a spike on the Oscilloscope — you will see the click before you diagnose it by ear (<a href="concept-phase.html">Phase is time</a>).</p>
+  <p><b>Close the loop on found sound.</b> The 6.1 <a href="tuner.html">Tuner</a> reads a recording’s fundamental at <a href="audio-in.html">Audio In</a>; pin <a href="comb.html">Combs</a> and oscillators to it and the resonators agree with the room.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Display modules (visual feedback)</li>
+    <li><b>Key controls</b> — none that matter; where you patch them is the control</li>
+    <li><b>Sounds like</b> — Nothing, ever; that is the point</li>
+    <li><b>Pairs with</b> — <a href="concept-metering.html">Watch the spectrum, not the clock</a>, <a href="tuner.html">Tuner</a>, <a href="sine.html">Sine</a>, <a href="concept-feedback.html">Feedback needs a Long Delay</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="cv-io.html">← CV In · CV Out · CV Pitch In · CV Pitch Out</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext"></a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

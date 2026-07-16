@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-pass / High-pass (one-pole) — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Low-pass / High-pass (one-pole) in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>Low-pass / High-pass (one-pole)</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Two humble one-pole filters: a Low-pass that darkens gently and a High-pass that, set to 20–30 Hz, is the mandatory safety device inside every feedback loop in this manual. No resonance, no drama — precisely the point.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Low-pass</code> and <code>High-pass</code> modules are one-pole filters: a single filtering stage, a gentle 6 dB-per-octave slope, and no resonance control at all. One shades away highs; the other thins away lows. Neither has any character to speak of.</p>
+  <p>The High-pass in particular is the floor drain of a patch — invisible, unglamorous, the only thing between the building and a flood. Its job is blocking <b>DC offset</b>; understand why, and you will never build a feedback loop without one.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> into <a href="sum-product.html"><code>Sum</code></a> into <code>Audio Out</code>, and tap the Sum into an <a href="scopes.html"><code>Oscilloscope</code></a>. Hold a note.</li>
+    <li>Cable a <a href="value.html"><code>Value</code></a> module set near +0.3 into the Sum’s other input. The tone does not change, but the scope shows the wave riding high of center — that silent offset is DC.</li>
+    <li>Insert <code>High-pass</code> (cutoff ~25 Hz) after the Sum: the wave re-centers. Nothing audible changed — DC is a problem you see and suffer, never hear.</li>
+    <li>Now patch <a href="noise.html"><code>Noise</code></a> into <code>Low-pass</code> and sweep the cutoff down: hiss dims smoothly into rumble, no resonant sweep-sound at any point.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Sum","c":"utl"},{"n":"High-pass 25 Hz","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Value · +0.3","c":"utl","to":1,"port":"in","label":"DC"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>One pole is the simplest filter there is: the response bends smoothly past the cutoff, 6 dB more attenuation per octave — roughly half the amplitude each octave out. Nothing peaks, nothing rings; material near the cutoff is barely touched. (For steeper slopes with resonance, see <a href="xp.html">XP</a>.)</p>
+  <p><b>DC offset</b> is a signal component at 0 Hz — a constant push added to the waveform. It is inaudible (nothing vibrates) but destructive twice over: it eats headroom, since an offset waveform clips earlier on one side, and loudspeakers render it as constant cone displacement — the driver held off-center, heating and distorting. The safety card says it plainly: DC kills speakers quietly.</p>
+  <p>It comes from <a href="rectifier.html">Rectifier</a> by design, from asymmetric waveshaping (a skewed <a href="saturator.html">Saturator</a>, an off-center <a href="wavefolder.html">Wavefolder</a>) as a side effect, from <a href="union.html">Union</a> on purpose. Harmless in small doses — until a feedback loop re-amplifies the trickle, pass after pass, and pins itself against the rail. Hence the rule: a High-pass at 20–30 Hz <em>inside every loop</em> — it removes 0 Hz completely while a 40 Hz fundamental an octave up loses almost nothing.</p>
+  <p>The gentleness is the job qualification: no resonance means nothing to ring or misbehave inside a loop, and 6 dB per octave means the audible signal passes nearly unchanged. A steeper filter would protect your speakers and thin your low end at the same time.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>High-pass cutoff</td><td>Everything below fades out at 6 dB/oct</td><td>20–30 Hz inside every feedback loop</td></tr>
+    <tr><td>Low-pass cutoff</td><td>Everything above fades out at 6 dB/oct</td><td>~800 Hz for hum-darkening; by ear for control smoothing</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Loop hygiene is a trio — <a href="attenuate.html">Attenuate</a> as gain, High-pass as DC block, <a href="saturator.html">Saturator</a> as ceiling — and Feedback Furnace shows the placement: its High-pass at 25 Hz sits right after the <a href="long-delay.html">Long Delay</a>, so nothing recirculates below hearing (see <a href="concept-feedback.html">feedback discipline</a>).</p>
+  <p>The Low-pass earns its keep on sources: Machine Room runs its rectified transformer hum through one near 800 Hz, an <a href="lfo.html">LFO</a> at 0.008 Hz on the cutoff — a two-minute tide carried by the gentlest filter in the rack. Because every Grid cable is just a signal, the Low-pass also smooths <em>control</em> signals: a stepped random source comes out rounded into drift.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>High-pass after ring modulation.</b> <a href="sum-product.html">Product</a> generates difference tones, and close ratios put them near 0 Hz — two sources 3 Hz apart make a 3 Hz component, DC for all practical purposes. A High-pass after any ring-mod stage keeps the sub region for your actual <a href="sub.html">Sub</a>.</p>
+  <p><b>Symmetry before folding.</b> Off-center signals fold asymmetrically. A High-pass ahead of a Wavefolder guarantees symmetric folding; deliberate offset via <a href="bias.html">Bias</a> makes asymmetry a controlled parameter instead.</p>
+  <p><b>Sprinkle freely.</b> Computationally trivial — a High-pass in every loop and a Low-pass on every hissy branch cost nothing.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter modules (one-pole utility pair)</li>
+    <li><b>Key controls</b> — cutoff; there is nothing else</li>
+    <li><b>Sounds like</b> — Nothing, when it is doing its job: the floor drain and the felt curtain</li>
+    <li><b>Pairs with</b> — <a href="concept-feedback.html">Feedback</a>, <a href="long-delay.html">Long Delay</a>, <a href="saturator.html">Saturator</a>, <a href="rectifier.html">Rectifier</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="low-pass-sk.html">← Low-pass SK</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="comb.html">Comb →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

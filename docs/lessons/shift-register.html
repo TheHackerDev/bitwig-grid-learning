@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Register — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Shift Register in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span><span class="kver">5.2</span></p>
+    <h1>Shift Register</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A bucket brigade for values: on every clock pulse, each stored value moves one slot down the line and a new one enters at the top. <code>Shift Register</code> turns a single stream of decisions into up to eight copies of itself, staggered in time — the same idea rippling through the whole machine.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Shift Register</code>, added in Bitwig 5.2, is a serial level sampler with up to eight outputs. Picture a line of eight workers passing parts down a bench: each time the foreman claps (the clock), every worker hands their part to the next one down, and worker one takes a fresh part from the input. Output 1 always holds the newest sample; output 8 holds the sample from seven claps ago.</p>
+  <p>Modular synthesists have prized this circuit for fifty years — the analog shift register is the classic canon machine — and The Grid’s version runs happily at the crawling clock rates drone work prefers.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, set up one slow trigger stream — a <a href="phasor.html"><code>Phasor</code></a> reading a sparse <a href="data-tables.html"><code>Triggers</code></a> pattern works.</li>
+    <li>Triggers → <a href="dice.html"><code>Dice</code></a>, so each pulse draws a new random value. Cable the same triggers into <code>Shift Register</code>’s clock, and Dice into its input.</li>
+    <li>Take outputs 1, 2, and 3 through three <a href="attenuate.html"><code>Attenuates</code></a> (~0.1, for ±1 octave) into the pitch inputs of three <a href="sine.html"><code>Sines</code></a>.</li>
+    <li>Sines → <a href="mixer.html"><code>Mixer</code></a> → <code>Audio Out</code>. Hold a note: a wandering line where each voice sings what its neighbor sang one clock earlier. You have patched a canon.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Internally it behaves like a chain of <a href="logic-family.html">sample-and-hold</a> stages: stage one samples the input at the clock edge; every later stage samples its predecessor at the same instant. Between clocks, everything holds — outputs are stepped, not smoothed. Three properties follow:</p>
+  <p><b>It is memory.</b> The patch now remembers its last eight decisions. Output N is the input delayed by N−1 clock ticks — a time-quantized delay for control signals, where <a href="long-delay.html">Delay modules</a> are continuous delays for audio.</p>
+  <p><b>The copies are related, not identical.</b> Every destination fed from a different tap performs the same gesture at a different time. The ear recognizes the kinship immediately — imitation is one of the oldest musical signals there is.</p>
+  <p><b>Steps want finishing.</b> Raw stepped output is fine for pitches, abrupt for timbres. Slew a tap with <a href="phase-lag.html"><code>Ø Lag</code></a> when a destination should glide between decisions rather than jump.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s evolution toolbox files Shift Register under civilized randomness: <b>one random stream echoed across eight destinations in time — the same “decision” rippling through the machine.</b> Three concrete builds:</p>
+  <p><b>The canon.</b> As in the starter patch, taps to oscillator pitches — through <a href="scale.html">Scale</a> if you want the counterpoint confined to the project key. A Tectonic Drift variant replaces its three independent random streams with three taps of one register: instead of unrelated wandering, the voices now follow each other through the key at a stately distance.</p>
+  <p><b>The ripple.</b> Taps to non-pitch destinations, ordered down the five-stage pipeline: tap 1 to a filter cutoff, tap 2 to fold drive, tap 3 to a delay-time attenuator. Each decision visibly propagates through the factory, stage by stage, clock by clock — cause and effect you can hear.</p>
+  <p><b>The geological register.</b> Clock it once every 30 seconds. Eight sections of history, drifting through the patch over four minutes — sectional evolution with a memory, no automation lane in sight.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Mutating loops.</b> Feed a late tap back toward the input, mixed with a reduced amount of fresh randomness through a <a href="sum-product.html">Sum</a> — mostly tap 8, a little Dice — and the register plays an eight-step phrase that occasionally rewrites one of its notes: a melody eroding rather than repeating. The Grid requires any patched cycle to pass through a <a href="long-delay.html">Long Delay</a>; set it minimal and treat it as paperwork.</p>
+  <p><b>Register into logic.</b> Sample gates instead of levels and the taps become a delayed gate pattern — one rhythm answering itself across the stereo field (pair taps left and right via <a href="lr-mix.html">LR Mix</a>).</p>
+  <p><b>Audio-rate clocking.</b> Clocked in the hundreds of hertz against an audio input, the register degrades into a scrambling, aliasing sampler — broken-telephone versions of the input across eight outputs. Filthy, and on-theme; attenuate heavily.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Level utility (clocked serial sampler, up to 8 taps)</li>
+    <li><b>Key controls</b> — clock/trigger input, signal input, the taps you choose to use</li>
+    <li><b>Sounds like</b> — Nothing alone; downstream it sounds like a machine passing one idea along a line</li>
+    <li><b>Pairs with</b> — <a href="dice.html">Dice</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="scale.html">Scale</a>, <a href="phase-lag.html">Ø Lag</a>, <a href="logic-family.html">Sample / Hold</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="bend-pinch.html">← Bend / Pinch</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="sum-product.html">Sum / Product →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

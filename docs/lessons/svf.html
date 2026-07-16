@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVF — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on SVF in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>SVF</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">One filter, three personalities — low-pass, band-pass, and high-pass on a single morphable response. SVF is The Grid’s cleanest filter, and in a manual full of screaming character circuits, clean turns out to be a superpower.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>SVF</code> stands for state-variable filter, a classic circuit that produces low-pass (keep what is below the cutoff), band-pass (keep a band around the cutoff), and high-pass (keep what is above) from the same core — and in The Grid, lets you morph continuously between those responses with one control.</p>
+  <p>If the ladder filters are the plant’s heavy machinery — doors and furnaces with temperaments of their own — SVF is the control-room instrument: calibrated, linear, and exactly as boring as you need it to be. It filters the signal and adds nothing else. No thickening, no compression, no bite. In a patch where three other modules are actively misbehaving, one device that does precisely what it is told is not a compromise; it is load-bearing.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> (detune up around 30%) into <code>SVF</code> into <code>Audio Out</code>, and hold a low note.</li>
+    <li>In low-pass, sweep the cutoff — the familiar darkening gesture.</li>
+    <li>Now hold the cutoff still and sweep the response morph from low-pass through band-pass to high-pass: full body, then a nasal middle band, then thin air. Same corner frequency, three different filters.</li>
+    <li>Park on band-pass, raise resonance to about 30%, and sweep the cutoff slowly — a searchlight panning across the spectrum, everything outside the beam gone.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.02 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (~20%) into the morph. The filter’s <em>type</em> is now a modulation target.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Swarm","c":"osc"},{"n":"SVF","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.02 Hz","c":"mov","to":1,"port":"morph","label":"x0.2"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The state-variable topology computes its responses simultaneously from one core — that is why morphing between them is continuous and click-free rather than a mode switch. The classic circuit is a two-pole design, rolling off at a moderate 12 dB per octave: decisive without being surgical. <b>Resonance</b> adds an emphasis peak at the cutoff, and here the cleanliness shows again — the peak is symmetric and predictable, and it does not thin the low end the way ladder resonance does.</p>
+  <p>“Clean” has a precise meaning: the SVF’s output is the input minus the rejected band, nothing more. There is no input-level sweet spot, no saturation, no behavior that changes with how hard you drive it. Under heavy modulation this matters enormously — a cutoff sweep sounds like the same filter at every point in the sweep, and a resonance setting means the same thing at every cutoff.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Cutoff</td><td>Where the response pivots</td><td>300–800 Hz base, modulated gently</td></tr>
+    <tr><td>Resonance</td><td>Emphasis at the cutoff, without thinning lows</td><td>10–40%; ~30% inside feedback loops</td></tr>
+    <tr><td>Response morph</td><td>Low-pass through band-pass to high-pass</td><td>Slow-modulate it, or park on band-pass</td></tr>
+  </table>
+  <p>Band-pass deserves special attention for this manual: it rejects lows and highs at once, passing only the region around the cutoff. That makes it a <em>spectral focus</em> control — one knob that decides which register of a complex signal survives.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>SVF is the color-stage body filter to choose when the source’s own character should survive: a <a href="wavetable.html">Wavetable</a> scan stays legible through an SVF where <a href="low-pass-mg.html">Low-pass MG</a> would re-flavor it. The morph is also a ready-made macro — map it to a remote control and one knob takes a section from warm (low-pass) to spectral and thin (high-pass).</p>
+  <p>Its signature role, though, is inside feedback loops. Feedback Furnace routes its entire loop through an SVF in band-pass — key-tracked, resonance around 30% — as the loop’s spectral focus: it decides which register the regeneration favors. Clean matters doubly here, because a loop re-applies its filter on every pass. A character filter’s flavor compounds cycle after cycle until the loop is more filter than signal; the SVF filters without leaving anything behind for the next pass to amplify. When a furnace loop turns to mud, swapping the character filter for an SVF band-pass is the standard rescue (see <a href="concept-feedback.html">feedback discipline</a> and <a href="long-delay.html">Long Delay</a>).</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Resonator-lite.</b> Band-pass, high resonance, cutoff key-tracked, fed with <a href="noise.html">Noise</a>: a pitched wind layer — the politer cousin of a <a href="comb.html">Comb</a>, one broad singing peak instead of a full harmonic series.</p>
+  <p><b>Push-pull morphing.</b> Two SVFs on split branches, one LFO through a positive Attenuate to the first morph and an inverted one to the second: as one filter leans toward band-pass the other leans away. Interacting-machinery motion from a single modulator.</p>
+  <p><b>Filter FM stays polite.</b> An oscillator at audio rate into the cutoff produces sidebands, as with any filter — but the SVF’s linearity keeps them precise and repeatable. When ladder FM is a growl, SVF FM is a machined edge.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (state-variable, morphable LP/BP/HP)</li>
+    <li><b>Key controls</b> — cutoff, resonance, response morph</li>
+    <li><b>Sounds like</b> — A calibrated instrument doing exactly what it is told, which is rarer than it sounds</li>
+    <li><b>Pairs with</b> — <a href="low-pass-mg.html">Low-pass MG</a>, <a href="comb.html">Comb</a>, <a href="long-delay.html">Long Delay</a>, <a href="lfo.html">LFO</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="data-tables.html">← The Data tables</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="xp.html">XP →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

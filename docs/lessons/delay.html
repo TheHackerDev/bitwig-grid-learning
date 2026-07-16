@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Delay in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>Delay</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The signal goes in, waits, and comes back: an echo in a box, and the fastest way to teach a dry clank that it lives inside a building.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Delay</code> records its input and plays it back a set time later. Shout across a quarry and the rock face answers after the round trip; this module is that rock face, with the distance on a knob.</p>
+  <p>What it is not is a reverb. The Grid has no reverb module — every in-patch space, slapback to diffused wash, is assembled from the delay family (<a href="all-pass-delay.html">All-pass Delay</a>, <a href="blur.html">Blur</a>, <a href="long-delay.html">Long Delay</a>). Delay is the plainest member: one read of the recent past. Repeats come from feedback — returning some of the output to the input — built into the bigger delay tools, or patched yourself through a <a href="long-delay.html">Long Delay</a>.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Delay</code> → <code>Audio Out</code>.</li>
+    <li>Play short, separated notes with the time around 200 ms. Each note is answered once.</li>
+    <li>For repeats, swap in a <a href="long-delay.html"><code>Long Delay</code></a> and patch a return: its output through an <a href="attenuate.html"><code>Attenuate</code></a> (~40%) into a <a href="sum-product.html"><code>Sum</code></a> at its input. The answer answers itself, each repeat quieter.</li>
+    <li>Pull the time down to 60 ms — the echoes fuse into slapback thickening.</li>
+    <li>Now go under 20 ms: the echo disappears and the <em>tone</em> turns boxy and metallic instead.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Delay","c":"dly"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A delay line is a strip of memory: the module writes the incoming signal at one end and reads it back from a point further along, and the delay time is the gap between the two. Feedback routes some of the read signal back to the write end, so each echo is re-recorded a little quieter — repeats that decay geometrically. Near full scale the tail rings long; past it, repeats grow — serious regeneration belongs in a disciplined <a href="long-delay.html">Long Delay</a> loop (see <a href="concept-feedback.html">the feedback lesson</a>).</p>
+  <p>What a delay <em>sounds like</em> is mostly a question of time:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Time, under 20 ms</td><td>The ear can’t separate the copy — mixed with dry it comb-filters into metallic color</td><td>8–15 ms for tint or Haas width</td></tr>
+    <tr><td>Time, 20–100 ms</td><td>Doubling and slapback — thickens without a distinct echo</td><td>50–80 ms on clanks</td></tr>
+    <tr><td>Time, over 100 ms</td><td>Discrete echo — the room answers</td><td>150–400 ms, quiet repeats</td></tr>
+    <tr><td>Feedback (patched or built-in)</td><td>How much of each echo is re-recorded — the repeat count</td><td>20–50%; each percent lengthens the tail</td></tr>
+  </table>
+  <p>The sub-20 ms row is comb territory: copy plus dry cancels some frequencies and reinforces others, evenly spaced up the spectrum — exactly what <a href="comb.html">Comb</a> turns into a tuned resonator, and where the modulated cousins <a href="chorus-plus.html">Chorus+</a> and <a href="flanger-plus.html">Flanger+</a> live.</p>
+  <p>One insight matters most: a delayed copy of a steady tone is the same steady tone. On a static bed a delay is nearly inaudible; it reveals itself only where the signal <em>changes</em> — attacks, clanks, filter sweeps. Delay is an effect for events, not for beds.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Delay sits in the space stage of the pipeline and earns its keep on the event layers. Machine Room’s clank branch is the standing example: sparse probability-gated metal pings, dry as a hammer — 60–80 ms with modest feedback gives each one a wall to bounce off. The recipe’s factory-echo upgrade swaps in a tempo-synced <a href="long-delay.html">Long Delay</a> for repeats in rhythm.</p>
+  <p>The other job is width: split with <a href="stereo-split-merge.html">Stereo Split</a>, delay one side 8–15 ms, merge. The Haas effect — the ear votes for whichever side arrives first — makes a mono layer wide, no level tricks. Keep the <a href="sub.html">Sub</a> out; delayed lows against dry lows comb-cancel exactly where the drone can least afford it.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Static comb color.</b> A fixed sub-20 ms delay blended against dry with <a href="blend.html">Blend</a> is a coloration stage — a cheap metallic tint for a too-polite layer; when you want it tuned to the note and ringing, graduate to <a href="comb.html">Comb</a>.</p>
+  <p><b>Pseudo-taps.</b> Two or three Delays in series at unrelated times (170, 290, 430 ms), each tapped quietly into the <a href="mixer.html">Mixer</a>, make an echo bed with no feedback at all — repeats that never land on a predictable grid.</p>
+  <p><b>Processing the repeats.</b> This module’s feedback path is internal; the moment you want to filter or fold <em>inside</em> the repeating cycle, you are patching a loop, and a legal Grid loop must run through <a href="long-delay.html">Long Delay</a> — that lesson and the <a href="concept-feedback.html">feedback disciplines</a> take over from there.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (single delay line)</li>
+    <li><b>Key controls</b> — time; feedback via a patched Long Delay return</li>
+    <li><b>Sounds like</b> — A clang answered by the far wall</li>
+    <li><b>Pairs with</b> — <a href="long-delay.html">Long Delay</a>, <a href="mod-delay.html">Mod Delay</a>, <a href="comb.html">Comb</a>, <a href="blend.html">Blend</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="follower.html">← Follower</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="mod-delay.html">Mod Delay →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowels — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Vowels in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span><span class="kver">5.1</span></p>
+    <h1>Vowels</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A filter that says “ah” and “oh”. Morph it slowly over a bed of clanging metal and you get the haunted public-address system — the most unsettling single trick in this manual’s recipe book.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Vowels</code>, added in Bitwig 5.1, is a morphing formant filter: it imposes the resonances of a human vocal tract on whatever passes through it, with several vocal models to choose from and pitch/frequency offsets to reshape them. A <b>formant</b> is a fixed resonant peak of an acoustic body — and your mouth and throat are exactly that, a tube whose shape creates a few strong peaks. A vowel <em>is</em> a particular pattern of those peaks.</p>
+  <p>You can prove this without a synthesizer: whisper “ah — ee — oh”. There is no pitch in a whisper, no note at all, and yet the vowels are perfectly clear. What you are hearing is formants doing their work without a fundamental. Vowels the module gives you that machinery as a filter.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> into <code>Vowels</code> into <code>Audio Out</code>, and hold a low note.</li>
+    <li>Sweep the morph control slowly by hand. The drone articulates — vowel to vowel, the synthesizer appears to be mouthing something.</li>
+    <li>Step through the vocal models and repeat the sweep: same vowels, different speaker.</li>
+    <li>Pull the pitch/frequency offset down and the speaker grows; push it up and it shrinks.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.02 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> into the morph — the Rust Choir setting — and let it run.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Speech is a source-filter system. The vocal folds produce a buzz — that is the pitch. The tract above them resonates at its formant frequencies — that is the vowel. The two are independent: a bass and a child saying “ah” produce wildly different notes but essentially the same formant pattern, and the ear identifies the vowel from two or three formant peaks alone. This independence is the module’s central fact: vowels do not care what note is underneath them.</p>
+  <p>Why does <em>morphing</em> read as speech? Because speech is formants in motion. Articulation — the thing lips, tongue, and jaw do — is a set of continuous formant trajectories, and human hearing is so committed to tracking those trajectories that any sound with slowly gliding formant peaks reads as a voice attempting words. A static vowel is a synth color; a moving one is a speaker. Rate sets the reading: morphs over seconds sound like slurred speech; over minutes, like a voice slowly discovered inside the texture.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Morph</td><td>Which vowel — the articulation control</td><td>LFO at 0.02 Hz, or a drawn Segments arc</td></tr>
+    <tr><td>Vocal model</td><td>Whose tract you borrowed</td><td>Audition per patch; darker models for dread</td></tr>
+    <tr><td>Pitch/frequency offset</td><td>Slides the whole formant series — the size of the speaker</td><td>Down for giants, up for ghosts</td></tr>
+  </table>
+  <p>The offsets exploit the same physics: shifting all formants down mimics a longer tract (a larger creature), shifting them up a shorter one. Because formants are pitch-independent, this is a size control, not a tuning control.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Vowels is a stage-two character filter for the trouble layer, and Rust Choir is its showcase: two <a href="sine.html">Sines</a> at an inharmonic ~1:2.76 ratio multiplied in <a href="sum-product.html">Product</a> — ring-mod bell metal — then pushed through Vowels on a slow morph. Vocal shapes imposed on clangor that could never have come from a throat: the mismatch is exactly where the “haunted announcement” effect lives.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine ×2","c":"osc"},{"n":"Product","c":"utl"},{"n":"Vowels","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.02 Hz","c":"mov","to":2,"port":"morph","label":"slow"}'></div>
+  <p>Two other reliable deployments. <a href="noise.html">Noise</a> through Vowels is a whisper — a breath layer that seems to speak, murmuring under the bed at low level. And for composed speech rather than drift, drive the morph from a looping <a href="segments.html">Segments</a> drawn as plateaus and glides over two or three minutes: sentence-like arcs instead of an LFO’s wandering. Keep the <a href="sub.html">Sub</a> layer out of the path — formants earn their keep in the mids, and the foundation gains nothing by passing through a mouth.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Two roads to formants.</b> <a href="phase-formant.html">Ø Formant</a> builds formant motion into an oscillator by warping its phase from within; Vowels imposes a tract from without, on anything. The first is a timbre that owns its vowels; the second is a mouth clamped over a machine. They disagree beautifully when layered.</p>
+  <p><b>Stepped speech.</b> <a href="dice.html">Dice</a> through a slew into the morph jumps between vowel targets — syllables rather than glides. Gate the dice with <a href="chance.html">Chance</a> to keep it sparse and civilized.</p>
+  <p><b>The PA ages.</b> A slewed <a href="sh-lfo.html">S/H LFO</a> at tiny depth on the offset lets the speaker’s size drift between phrases — the announcement system warping with the weather.</p>
+  <p><b>Tone of voice.</b> In series with <a href="rasp.html">Rasp</a>, Vowels chooses the vowel and Rasp decides how angrily it is said. Order matters; try both.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (morphing formant filter)</li>
+    <li><b>Key controls</b> — vowel morph, vocal model, pitch/frequency offset</li>
+    <li><b>Sounds like</b> — A public-address system trying to speak after the factory has closed</li>
+    <li><b>Pairs with</b> — <a href="sum-product.html">Product</a>, <a href="rasp.html">Rasp</a>, <a href="segments.html">Segments</a>, <a href="phase-formant.html">Ø Formant</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="ripple.html">← Ripple</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="dome.html">Dome →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

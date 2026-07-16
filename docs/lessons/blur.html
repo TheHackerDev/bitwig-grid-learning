@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Blur in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>Blur</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A bank of stereo comb filters that hangs your signal inside a small metal room. Instant width, instant ambience — the closest thing to a reverb The Grid will give you.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Blur</code> is a bank of comb filters — two per channel of the stereo pair, tuned apart from each other. A single <a href="comb.html">comb</a> is a short delay with feedback that rings like a pipe; a bank of them at different tunings is a rack of pipes all ringing back at once. Feed Blur anything and it returns a cloud of overlapping micro-reflections: your sound, plus the sound of a hard-surfaced little space around it.</p>
+  <p>Since The Grid has no reverb module, Blur is the standing one-module answer to “make it sound like a place.” The place it makes is distinctly metallic — which, in an industrial-drone manual, is less a warning than a menu item.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Blur</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Bypass and re-enable the module. Dry: a synthesizer. Wet: a synthesizer in a steel stairwell — wider, further away, faintly ringing.</li>
+    <li>Swap the Sawtooth for <a href="noise.html"><code>Noise</code></a>. Now you hear the bank itself: pitched metallic resonances rising out of hiss.</li>
+    <li>Return to the saw and back the effect off until you only notice it when it’s gone. Subtle is the working setting — Rust Choir keeps it barely audible on the whole master.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Blur","c":"dly"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A comb filter — delay plus feedback — produces resonant peaks evenly spaced at multiples of one-over-the-delay-time: a harmonic ring, the acoustic signature of pipes and plates. One comb has an obvious pitch. Several at once, tuned apart, is a different perceptual object: the resonance series interleave, the ear stops tracking any single pitch, and the result reads as <em>texture</em> — a micro-space. This is honest physics, not a trick: a real small room with close parallel surfaces literally is a bank of comb filters, which is why Blur sounds like a place, and why the place sounds hard.</p>
+  <p>The stereo half of the design is the width machine. The two channels’ combs are tuned <em>unmatched</em> — left ear and right ear receive different resonance patterns from the same input. That decorrelation is exactly what makes real rooms feel spacious (your two ears never hear the same reflections), so Blur delivers width as a side effect of its ambience. The cost is mono-fold behavior: strongly decorrelated channels can partially cancel when summed, so check the collapse on <a href="scopes.html">a meter</a> (see <a href="concept-metering.html">the metering lesson</a>).</p>
+  <p>Then there is the metallic signature — combs ring harmonically, with short decays, and the ear files that under “struck sheet metal.” Decide deliberately when that is a feature and when a problem. Feature: trouble layers, clank tails, furnace output, anything that should sound like industry. Problem: material that must stay soft (a choir pad turns boingy), and anything with real low end — comb peaks and notches on a sub make the foundation lumpy. The fixes, in order: keep the amount low; keep lows out entirely (<a href="crossover.html">Crossover-2</a> split, <a href="sub.html">Sub</a> bypasses); and follow Blur with all-pass diffusion so the ring is smeared into fog — Grain Static’s exact order, Blur → <a href="all-pass-delay.html">All-pass Delay</a> ×2.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Blur is space-stage equipment, and the recipes show its three canonical placements. Rust Choir puts it last — <a href="wavefolder.html">Wavefolder</a> → Blur (subtle) → <code>Audio Out</code> — a breath of room on the master; if you can point at it, it is too loud. Feedback Furnace keeps its loop bone-dry and puts Blur on the <em>tap</em>: loop → <a href="saturator.html">Saturator</a> → Blur → out, so the furnace roars in a room rather than directly against your speaker cone. Grain Static uses it as the first diffusion stage of the cloud, ahead of the all-passes.</p>
+  <p>The general placement rule falls out of those three: late in the chain, after the grit stage, mixed low, lows excluded. Blur makes the drone <em>somewhere</em>; it should never become the drone itself.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Blur in a loop.</b> Inside a <a href="long-delay.html">Long Delay</a> feedback cycle, every generation re-excites the comb bank at the same peaks — resonance stacks on resonance, and runaway arrives well before the loop gain suggests it should. Trim the <a href="attenuate.html">Attenuate</a> lower than usual and keep the in-loop Saturator ceiling (see <a href="concept-feedback.html">feedback discipline</a>). Done carefully, it is a regenerating metal chamber.</p>
+  <p><b>Blur as a source.</b> Noise, or sparse <a href="chance.html">Chance</a>-gated clicks, into Blur alone is a playable texture — steam and girders out of almost nothing. The bank is an instrument, not just a spatializer.</p>
+  <p><b>Know when you want Comb instead.</b> If the metal must track the note, that is <a href="comb.html">Comb</a>’s job — one key-tracked resonator. Blur’s bank is a room, not a voice. Use both: Comb sings the metal, Blur builds the room it hangs in.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (stereo comb-filter bank)</li>
+    <li><b>Key controls</b> — the amount of blur, kept low; unmatched L/R tuning does the width for you</li>
+    <li><b>Sounds like</b> — Your signal hung inside a rack of tuned pipes in a stairwell</li>
+    <li><b>Pairs with</b> — <a href="comb.html">Comb</a>, <a href="all-pass-delay.html">All-pass Delay</a>, <a href="crossover.html">Crossover-2</a>, <a href="long-delay.html">Long Delay</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="all-pass-delay.html">← All-pass Delay</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="chorus-plus.html">Chorus+ →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

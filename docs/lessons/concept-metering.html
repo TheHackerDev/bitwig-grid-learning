@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch the spectrum, not the clock — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Watch the spectrum, not the clock in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Foundations</span></p>
+    <h1>Watch the spectrum, not the clock</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A drone changes over minutes; ears adapt in seconds. After ten minutes of a slowly rising resonance you would swear it was always there. The Grid’s display modules are free and unlimited — use them the way a boiler room uses gauges.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>Metering is the habit of watching signals instead of only hearing them. The Grid ships three Display modules — <a href="scopes.html">Oscilloscope, Spectrum, and Meter</a> — that read any cable, anywhere in a patch, cost you nothing, and can be scattered without limit. Bitwig 6.1 adds a fourth, <a href="tuner.html">Tuner</a>, a pitch readout inside the patch. This page teaches the habit; the module-by-module reference is the <a href="scopes.html">Display trio lesson</a>.</p>
+  <p>Nobody runs a pressure vessel by listening to it. There are gauges on it because the failure modes are slow, quiet, and then sudden — and drone patches fail the same way. The two problems that matter most, level creep and DC buildup, are precisely the ones ears are worst at, because adapting is what ears do.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>Open any drone — Foundry Bed will do. Cable the final mix into a <code>Spectrum</code> just before <code>Audio Out</code>. The detuned layers appear as neighboring peaks that swell and sink against each other: beating you can see.</li>
+    <li>If the patch has a <a href="concept-feedback.html">feedback loop</a>, drop an <code>Oscilloscope</code> inside it, after the <a href="long-delay.html">Long Delay</a>. Watch the trace’s centerline: riding above or below zero means DC is accumulating and the loop’s high-pass needs attention.</li>
+    <li>Leave both modules where they are. Displays are not debugging tools you remove afterward; they are instrument-panel fixtures.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The perceptual problem first. Loudness adaptation makes a constant level feel quieter within minutes, so “has this gotten louder?” is a question your ears answer wrongly by design. Slow spectral change behaves like a clock’s hour hand — invisible in the moment, undeniable an hour later. Eyes with a reference do not adapt: a peak that has climbed is simply higher than it was. Hence this lesson’s title — over drone time scales, trust the spectrum, not your sense of elapsed change.</p>
+  <p>The workflow is a set of standing watchpoints, one per failure mode:</p>
+  <table class="knob-table">
+    <tr><th>Watchpoint</th><th>Module</th><th>What you are looking for</th></tr>
+    <tr><td>Device output</td><td>Spectrum</td><td>Partials colliding and beating; overall tilt drifting bright or dull</td></tr>
+    <tr><td>Inside every feedback loop</td><td>Oscilloscope</td><td>Trace off center — DC, before it eats headroom</td></tr>
+    <tr><td>Before each shaper</td><td>Meter</td><td>Drive level; into a <a href="wavefolder.html">Wavefolder</a>, level <em>is</em> timbre</td></tr>
+    <tr><td>Resonator tuning</td><td>Tuner (6.1)</td><td>Pinning <a href="comb.html">Combs</a> to found sounds</td></tr>
+  </table>
+  <p>The division of labor: <b>eyes confirm what ears adapt to</b>. Trust the meter about level and DC; trust the ear about music. When they disagree about loudness, the meter is right.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Slow music makes metering musical, not merely protective. Rust Choir’s inharmonic ratio is easiest set by eye: watch the Spectrum and move the second sine until its partials sit <em>between</em> the body’s harmonic peaks — maximum wrongness, precisely placed. In Feedback Furnace, the Spectrum shows the <a href="freq-shift-plus.html">Freq Shift+</a> spiral as partials creeping upward lap by lap, and the loop-gain <a href="segments.html">Segments</a> arc should visibly breathe the whole display denser and sparser on the three-minute cycle you drew. If it does not, your depths are wrong — whatever your ears claim.</p>
+  <p>With found sound, the 6.1 Tuner earns its slot: feed it a machine recording arriving through <a href="audio-in.html">Audio In</a>, read the fundamental, and tune combs and oscillators to it — or let <a href="zero-crossings.html">Zero Crossings</a> do the tracking as a signal and keep the Tuner as verification.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Scope the brain, not just the audio.</b> An Oscilloscope on the modulation lattice shows <a href="sh-lfo.html">S/H LFO</a> staircases, Segments arcs, and phase-ramp seams. A warped ramp that no longer lands exactly on 1.0 shows up as a spike long before you diagnose the click by ear — see <a href="concept-phase.html">Phase is time</a>.</p>
+  <p><b>The sine probe.</b> Send a lone <a href="sine.html">Sine</a> through a mysterious chain with a Spectrum after it: everything above the fundamental was put there by the chain. The fastest possible education in what a shaper actually does.</p>
+  <p><b>Meter the events against the bed.</b> Machine Room’s clanks should stand clearly above the hum without tripping the master limiter. Set that relationship on a Meter — ears normalize the bed within minutes and will misjudge it.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Core concept; a metering workflow for slow music</li>
+    <li><b>Key modules</b> — <a href="scopes.html">Spectrum, Oscilloscope, Meter</a>, <a href="tuner.html">Tuner</a> (6.1)</li>
+    <li><b>Sounds like</b> — Nothing; it is how you notice what everything sounds like</li>
+    <li><b>Pairs with</b> — <a href="scopes.html">Oscilloscope · Spectrum · Meter</a>, <a href="concept-feedback.html">Feedback needs a Long Delay</a>, <a href="sine.html">Sine</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="concept-feedback.html">← Feedback needs a Long Delay</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="poly-grid.html">Poly Grid →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

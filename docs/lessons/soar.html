@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soar — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Soar in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span><span class="kver">5.1</span></p>
+    <h1>Soar</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Most shapers go after the loudest part of a signal. Soar goes after the quietest: a soft wavefolder that lifts low-level detail into focus, pulling ghost material out of fades, tails, and near-silence.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Soar</code>, added in Bitwig 5.1, is a wavefolder with gentle manners and an unusual target. A conventional folder such as <a href="wavefolder.html">Wavefolder</a> waits for peaks and creases them into brightness; Soar works near zero instead, lifting the quietest parts of the signal into audibility and folding them softly on the way up — revealing, as the manual puts it, ghostly detail in quiet drones.</p>
+  <p>Think of a contact microphone clamped to the casing of an idle machine. The room seems silent, but through the pickup there is a hidden life — bearings settling, mains leakage, footsteps in the frame. Soar is that pickup, implemented as a waveshaper.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> (detune around 30%) → <a href="amplify.html"><code>Amplify</code></a> → <code>Soar</code> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Turn the Amplify down until the drone is barely there. Bypass Soar: a dull murmur.</li>
+    <li>Re-enable it: the murmur comes forward — beating partials and shimmer you could not hear a second ago.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.02 Hz into the Amplify’s gain so the layer swells from near-silence and back. Listen to the bottom of the swell: it never quite dies.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Swarm","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Soar","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.02 Hz","c":"mov","to":1,"port":"gain","label":"slow swell"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A waveshaper applies a fixed <em>transfer curve</em> — a mapping from every incoming sample value to an outgoing one — and never changes it; what changes the sound is where on the curve the signal lives, which input level decides. Most shaper curves are tame near zero and dramatic near full scale, so drive usually equals dirt. Soar inverts the geography: its steep early slope amplifies small values strongly, while larger values are folded gently rather than slammed. Quiet material is enlarged and enriched; peaks are treated politely.</p>
+  <p>Three consequences follow. Dynamics compress from below — the floor rises toward the ceiling, so fades and tails keep their presence. Detail that normally lives beneath attention — reverb wash, slow beating, noise-bed texture — becomes subject matter. And the usual drive logic runs in reverse: turning the source <em>down</em> pushes it into Soar’s most active region, so keep an Amplify in front and sweep its gain toward quiet as often as loud.</p>
+  <div class="gotcha"><b>Gotcha</b> — Soar lifts everything quiet, including hiss, hum, and bleed from earlier in the chain. Clean up gain staging before it, and expect to trim level after it — average loudness rises.</div>
+  <div class="tip"><b>Tip</b> — Like the whole shaper family, Soar also lives inside the Filter+ and Sweep devices — the same lift on any track, no patch required.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The pipeline puts grit before space, but Soar often earns a seat <em>after</em> the space stage. Behind <a href="blur.html">Blur</a> or a chain of <a href="all-pass-delay.html">All-pass Delays</a> it catches the decaying wash and holds it up to the light — tails bloom instead of evaporating. In a Grain Static-style patch, the quiet spray around the grains comes forward and the cloud suddenly reads as expensive. In Machine Room, it turns the air branch’s barely-audible steam into presence without touching the hum.</p>
+  <p>It is also the best ending a drone can have: automate the final fade <em>before</em> Soar rather than after it, and the piece crumbles forward into detail as it disappears.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>The drone that refuses to die.</b> Patch a <a href="follower.html">Follower</a> on the mix, invert it through an <a href="attenuate.html">Attenuate</a>, and let it raise the Amplify feeding Soar: the quieter the patch gets, the harder Soar leans in. Keep the depth small or it pumps.</p>
+  <p><b>Inside feedback.</b> In a <a href="long-delay.html">Long Delay</a> loop, Soar boosts exactly the decaying history a loop normally forgets, so loops hover and haunt below unity gain instead of cleaning out. Effective loop gain <em>rises</em> as the loop gets quieter — a loop you thought was stable may idle forever — so keep the safety chain of high-pass, attenuator, and <a href="saturator.html">Saturator</a>.</p>
+  <p><b>Parallel ghost bus.</b> <a href="blend.html">Blend</a> the dry drone against a heavily Soared copy and modulate the crossfade slowly — the ghost layer breathes in and out of the mix.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (soft wavefolder)</li>
+    <li><b>Key controls</b> — input drive via <a href="amplify.html">Amplify</a>, swept toward quiet; output trim after</li>
+    <li><b>Sounds like</b> — A contact mic on an idle machine: the quiet parts, suddenly the subject</li>
+    <li><b>Pairs with</b> — <a href="blur.html">Blur</a>, <a href="amplify.html">Amplify</a>, <a href="follower.html">Follower</a>, <a href="wavefolder.html">Wavefolder</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="wavefolder.html">← Wavefolder</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="howl.html">Howl →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

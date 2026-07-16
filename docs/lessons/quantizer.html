@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizer — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Quantizer in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Quantizer</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Digital decay in one module. Quantizer re-draws the signal using a limited set of amplitude levels — smooth curves become staircases, and the quietest material crumbles first.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Quantizer</code> reduces <em>amplitude resolution</em>: instead of passing every value on The Grid’s smooth −1…+1 range, it snaps each sample to the nearest of a few levels. The waveform becomes a staircase; the sound gains the gritty, bit-crush-flavored edge the manual files under digital decay.</p>
+  <p>Imagine rebuilding a smooth hillside out of concrete blocks: from a distance the shape reads; up close it is all edges, and the small features are not coarser but <em>gone</em>. That is the fate of low-level detail here — the module’s whole personality.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Quantizer</code> → <code>Audio Out</code>, with an <a href="scopes.html"><code>Oscilloscope</code></a> after it. Hold a note.</li>
+    <li>Lower the resolution and watch the sine turn to stairs as a buzz climbs into the tone.</li>
+    <li>Insert an <a href="amplify.html"><code>Amplify</code></a> before the Quantizer and fade the note down slowly: the tail gets <em>grittier</em> as it gets quieter, sputters between the last two levels, then gates out. That backwards behavior is the signature.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Quantizer","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"ADSR · long R","c":"mov","to":1,"port":"gain","label":"crumbling fade"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Digital audio measures level with a finite ruler, and each extra bit of resolution doubles its marks: sixteen bits give 65,536 steps — fine enough that the rounding error is a distant hiss — while eight bits leave 256; four, sixteen; three, eight. As steps get coarse the rounding error grows and, worse, stops being random: it tracks the waveform and reads as distortion welded to the signal — buzzy, fizzy, digital in the pejorative sense the industrial palette treasures. Step count maps to grit: high resolution is patina, low is rubble.</p>
+  <p>Why the quiet suffers most: a loud signal spans many steps, so the staircase approximates it well. A quiet signal spans few — a fading tail eventually toggles between two levels (a square-wave rasp), then sits on one (abrupt silence). Quantizer punishes the quiet — precisely opposite to the rest of the shaper family, where drive adds dirt — so the input trim works in reverse: turn the source <em>down</em> to push it deeper into the grit.</p>
+  <p>Do not confuse this with sample-rate reduction. Bit depth is the amplitude axis — how finely level is measured; sample rate is the time axis — how often. Rate reduction produces <em>aliasing</em> — ghost partials reflected into the audible range with no respect for the key. Depth reduction — this module — produces the correlated grit and the crumbling tails. Bit-crushers such as <a href="bit-8.html">Bit-8</a> bundle both axes; Quantizer isolates the amplitude one, which is what makes it surgical.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Patina and decay. Placed after the space stage — <a href="blur.html">Blur</a> or a run of <a href="all-pass-delay.html">All-pass Delays</a> — a gentle Quantizer makes the tail of every swell pixelate before it dies: the room sounds like a corroded recording of itself. Machine Room puts Bit-8 on its mix; reach for Quantizer instead when you want the staircase alone, without the rest of the crush.</p>
+  <p>It is also a gate with an attitude: the bottom step acts as a crude noise gate — material below it simply disappears. On a breathing layer — slow <a href="amplify.html">Amplify</a> swells — that produces sputtering silences as the layer sinks through the floor: failing electronics, free. Modulate the input trim rather than the resolution for decay that breathes.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Dither, by hand.</b> Real converters add a whisper of noise before quantizing so the rounding error decorrelates from the signal and turns back into smooth hiss. Patch the theory: <a href="sum-product.html">Sum</a> a barely-audible <a href="noise.html">Noise</a> into the signal before the Quantizer and hear the sputter dissolve; remove it and the grit returns. All of dither, in two cables.</p>
+  <p><b>Control-rate staircases.</b> Every Grid cable is <a href="concept-signals.html">the same kind of signal</a>, so a Quantizer can terrace an LFO into stepped filter sweeps. (The Math-category <code>Quantize</code> module is the purpose-built tool for control cables.)</p>
+  <p><b>Inside feedback.</b> A Quantizer in a <a href="long-delay.html">Long Delay</a> loop re-grids the signal on every pass: history fossilizes into steps, and the loop’s decay develops terraces instead of a smooth die-away; keep the loop’s high-pass and <a href="saturator.html">Saturator</a> in place.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (amplitude-resolution reducer)</li>
+    <li><b>Key controls</b> — resolution (step count); input trim, which sets how much staircase the signal touches</li>
+    <li><b>Sounds like</b> — A signal fading out over a failing digital link, dying in steps</li>
+    <li><b>Pairs with</b> — <a href="bit-8.html">Bit-8</a>, <a href="transfer.html">Transfer</a>, <a href="amplify.html">Amplify</a>, <a href="noise.html">Noise</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="rectifier.html">← Rectifier</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="bit-8.html">Bit-8 →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

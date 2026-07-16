@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit-8 — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Bit-8 in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Bit-8</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid’s dedicated bit-crusher. Where other shapers add heat, Bit-8 adds history: run a drone through it and it arrives grainy, degraded, and broadcast from somewhere that no longer exists.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Bit-8</code> is the lo-fi specialist of the shaper family: a bit-crusher, the effect that deliberately re-introduces the artifacts early digital equipment could not avoid. It is the surveillance-camera microphone of the module set — whatever passes through comes out smaller, grainier, and more distant, and the distance is the point.</p>
+  <p>In this manual it is less a distortion than a finish. The Machine Room recipe runs its entire mix through a mild Bit-8 as a master patina — the layer of wear that makes a drone sound <em>transmitted</em> rather than synthesized.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Build the quickest possible bed in a <code>Poly Grid</code>: <a href="swarm.html"><code>Swarm</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Audio Out</code>; hold a low note.</li>
+    <li>Insert <code>Bit-8</code> just before <code>Audio Out</code>, at mild settings.</li>
+    <li>Toggle it on and off. With it, the drone sounds older, further away, slightly hostile; without it, hi-fi again.</li>
+    <li>Now push the settings hard: the bed collapses into gravel. Useful on one layer, fatal on a mix — both facts matter.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Mixer","c":"utl"},{"n":"Bit-8","c":"shp"},{"n":"Saturator","c":"shp"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Digital degradation has two axes. <b>Bit depth</b> is the amplitude axis: how finely level is measured. Too few bits and the rounding error becomes a gritty distortion that clings to the signal and savages quiet tails first — the <a href="quantizer.html">Quantizer</a> lesson covers this axis in isolation. <b>Sample rate</b> is the time axis: how often the signal is measured. Too few samples per second and content above the shrunken frequency limit reflects back down as <em>aliasing</em> — inharmonic ghost partials that ignore the key entirely, the detuned-shortwave component of the sound.</p>
+  <p>Bit-8 bundles this family of insults into one module. Sweep its controls with a <a href="scopes.html">Spectrum</a> open and you learn to attribute each artifact by ear: grit that breathes with the signal is the amplitude axis; stationary ghost tones and mirror-image sweeps are the time axis.</p>
+  <p>The aesthetic argument is worth stating plainly: degradation implies a medium. A pristine drone sounds like a studio; a degraded one sounds like a place and a transmission chain — intercom, long-range radio link, security feed. For industrial work the damage is not a compromise but the narrative.</p>
+  <div class="gotcha"><b>Gotcha</b> — aliasing is unmusical by design: the ghosts of a heavily crushed pitched layer follow neither key nor interval logic. Check it against the piece before committing, and be suspicious of transposition afterwards.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The master patina: Machine Room’s output chain is <code>Mixer</code> → <code>Bit-8</code> (mild) → <a href="saturator.html"><code>Saturator</code></a> → <code>Audio Out</code>. The crush unifies three separate branches — hum, air, clanks — under one artifact fingerprint, the way film grain unifies a composite shot, and the Saturator after it rounds the crush’s edges. The bus-setting rule: adjust until you barely notice it, then confirm you notice the moment it is bypassed.</p>
+  <p>The destruction setting belongs on a single layer. Crush the noise-and-comb air branch to gravel while hum and <a href="sub.html">Sub</a> stay clean, and the drone reads as “signal partly lost” rather than “mix ruined.” For breathing degradation, ride its input level with a slow <a href="amplify.html">Amplify</a> swell, or crossfade dry against crushed with a <a href="blend.html">Blend</a> — the transmission fading in and out of legibility.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Order against space.</b> Bit-8 before <a href="blur.html">Blur</a> is a broken source in a clean room; Bit-8 after Blur is a broadcast of the whole room. The second is the ruins.</p>
+  <p><b>Falling ghosts.</b> Crush a lone <a href="sine.html">Sine</a> hard on the time axis, then raise the oscillator’s pitch very slowly: some aliased partials <em>fall</em> as the true pitch rises. Contrary motion no oscillator can produce, and a deeply uneasy drone gesture.</p>
+  <p><b>Multiband ruin.</b> Split with <a href="crossover.html">Crossover</a> and crush only the top band — static and air without costing the sub. The manual’s multiband doctrine in one move: keep lows clean.</p>
+  <p><b>Outside The Grid.</b> Like the whole shaper family, Bit-8 is also available inside the Filter+ and Sweep devices — the same patina for any track without building a patch; to crush external recordings inside a patch, use an <a href="fx-grid.html">FX Grid</a>.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (bit-crusher)</li>
+    <li><b>Key controls</b> — degradation amount on two axes: amplitude resolution and time; the mild/destroyed divide matters more than any single knob</li>
+    <li><b>Sounds like</b> — A drone received over a security feed from a building that no longer exists</li>
+    <li><b>Pairs with</b> — <a href="quantizer.html">Quantizer</a>, <a href="saturator.html">Saturator</a>, <a href="blur.html">Blur</a>, <a href="crossover.html">Crossover</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="quantizer.html">← Quantizer</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="transfer.html">Transfer →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

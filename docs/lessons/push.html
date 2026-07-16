@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Push in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span><span class="kver">5.1</span></p>
+    <h1>Push</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A soft clipper with an unusually well-drawn curve: weight and density with almost no added sparkle. When the bed needs to be heavier but the top end is already exactly where you want it, reach for Push.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Push</code>, added in Bitwig 5.1, is a <b>soft clipper</b> — a waveshaper that flattens the waveform’s peaks, but through rounded shoulders rather than a hard edge. Its transfer curve — the fixed rule mapping every input sample to an output sample — is drawn in more detail than the textbook soft clip, tuned so the flattening stays smooth end to end. The result: shaping without fizz — denser, not brighter.</p>
+  <p>The physical picture: bend a steel bar over a padded knee and it takes a smooth curve; snap it over an anvil’s edge and it creases. Push is the padded knee. <a href="hard-clip.html">Hard Clip</a> is the anvil.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> → <code>Push</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Raise the drive well past polite. The swarm gains weight and welds together, but notice what does not happen: no spray of brightness arrives on top.</li>
+    <li>Add a <code>Spectrum</code> module (<a href="scopes.html">Scopes</a>) and swap Push for <a href="hard-clip.html"><code>Hard Clip</code></a> at the same level. Watch the upper half of the display fill in — then swap back.</li>
+    <li>Insert an <a href="amplify.html"><code>Amplify</code></a> before Push and sweep its level: input level is the real tone control, as with every shaper.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Every clipper adds harmonics; the <em>corners</em> of its curve decide how many. A hard corner spreads energy across a long series of odd harmonics that fades slowly as you climb — a fully clipped sine approaches a square wave, whose third, fifth, seventh harmonics decay so gently that partials dozens of steps up stay audible. That upper cloud is <b>fizz</b>: the fine spray of high harmonics reading as hash and glare. (No relation to the <a href="fizz.html">Fizz</a> filter.)</p>
+  <p>Round the corner and the series collapses fast: a strong third harmonic, some fifth, little beyond. The rule: <b>the sharper the bend in the curve, the further up the spectrum its energy reaches</b>. Push sits at the smooth extreme. Drive buys loudness, density, and low-order body while the far top barely moves — hard clipping brightens faster than it thickens; Push thickens faster than it brightens.</p>
+  <p>As always with a fixed curve, how hard the signal arrives decides everything, so give Push the manual’s standard treatment: a dedicated <a href="amplify.html">Amplify</a> in front, with a slow modulator on its control through an <a href="attenuate.html">Attenuate</a>, so intensity is something the patch performs, not a setting.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Push’s specialty is the <b>post-filter position</b>. Stage two of the pipeline darkens the body with something like <a href="low-pass-mg.html">Low-pass MG</a>; a bright shaper placed after it quietly reverses that decision, because shapers regenerate high harmonics from whatever passes through. Push respects the filter — it densifies while keeping the darkness you chose. Use it on the body layer after its filter, or on the whole mix before the space stage when the drone feels thin but brighter would be worse.</p>
+  <p>Among the siblings: swap it into Tectonic Drift’s <a href="heat.html">Heat</a> slot when the piece wants thickening with zero aggression, and reach past it to <a href="saturator.html">Saturator</a> when you want glue plus a hint of even-harmonic warmth from its skews. Push itself stays clean-sounding to the end — that restraint is the feature.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Self-densifying swells.</b> A <a href="follower.html">Follower</a> on the drone’s own output, into the input Amplify’s control at small depth: louder passages push further into the curve and thicken themselves — a compression-like feel with no compressor in sight.</p>
+  <p><b>After the folder.</b> In series behind a <a href="wavefolder.html">Wavefolder</a>, Push rounds off the folder’s freshly minted partials — clang without splinters. A useful pair inside feedback territory too, where taming without dulling is the whole game.</p>
+  <p><b>The alias-safe choice.</b> Because its curve generates so little ultra-high content, Push stays nearly free of aliasing — the digital fold-back grit hard clipping produces at extremes — even at high drive and high pitches. When a patch must be driven hard up in the registers where <a href="hard-clip.html">Hard Clip</a> turns gritty, Push is the honest substitute.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (soft clipper)</li>
+    <li><b>Key controls</b> — drive; the Amplify feeding it</li>
+    <li><b>Sounds like</b> — heavier, not brighter: density with the lights kept low</li>
+    <li><b>Pairs with</b> — <a href="hard-clip.html">Hard Clip</a>, <a href="heat.html">Heat</a>, <a href="wavefolder.html">Wavefolder</a>, <a href="amplify.html">Amplify</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="diode.html">← Diode</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="heat.html">Heat →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

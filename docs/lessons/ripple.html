@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ripple in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span><span class="kver">5.1</span></p>
+    <h1>Ripple</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid’s most dangerous filter, and proud of it. Ripple is hyper-resonant, ships in three modes named Earth, Wind, and Fire, and will happily tear itself apart — which, for industrial drones, is a feature that comes with a safety briefing.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ripple</code>, added in Bitwig 5.1 alongside <a href="fizz.html">Fizz</a>, <a href="rasp.html">Rasp</a>, and <a href="vowels.html">Vowels</a>, is a hyper-resonant filter: resonance is not the seasoning here, it is the meal. Where an ordinary filter keeps its resonance on a leash — ring a little, whistle at most — Ripple is built like a machine with the governor removed. Its range runs, in the manual’s words, from playful feedback to elemental destruction, and it will cheerfully self-destruct along the way.</p>
+  <p>That makes it less a tone control than an instrument you strike, provoke, and occasionally have to talk down.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Put a <code>Peak Limiter</code> on the master and turn your monitors down. Ripple lessons begin with seatbelts.</li>
+    <li>In a <code>Poly Grid</code>, patch <a href="noise.html"><code>Noise</code></a> into <code>Ripple</code> into an <a href="attenuate.html"><code>Attenuate</code></a> (~50%) into <code>Audio Out</code>.</li>
+    <li>In Earth mode with modest resonance, sweep the frequency — a playful, liquid ring around the noise.</li>
+    <li>Raise the resonance and step through Wind, then Fire: the ring becomes a self-sustaining wail, then something actively coming apart.</li>
+    <li>Insert an <a href="amplify.html"><code>Amplify</code></a> before Ripple and gate the noise with <a href="pluck.html"><code>Pluck</code></a>: each burst now strikes the filter like an alarm bell.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Ripple · Fire","c":"fil"},{"n":"Attenuate","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Pluck","c":"mov","to":1,"port":"level","label":"ping"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Resonance is a filter feeding part of its output back into itself, and every resonant filter is a decision about how far that may go. Most are designed so the peak stays controlled even at maximum — ringing, at worst self-oscillating into a clean sine. Ripple is designed past that line. Its internal feedback is allowed to exceed stability, so the peak does not just ring: it grows, overloads its own circuit, and collapses into distortion and chaotic partials. “Happily self-destructs” is the honest specification, and the instability is the product.</p>
+  <p>The three modes — <b>Earth</b>, <b>Wind</b>, and <b>Fire</b> — are three temperaments of that same instability; work through them in order and the module moves from playful feedback toward elemental destruction. Machine Room reaches for Fire, at high resonance, when it wants violence.</p>
+  <p>The technique that domesticates all of this is <b>pinging</b>. Any resonator hit with a short burst rings at its own frequency and decays at a rate set by its resonance — the filter becomes struck percussion, and the exciter can be as small as a click. With resonance near the edge of self-sustain, a ping rings almost forever; past the edge, each ping tips the circuit into brief self-destruction and recovery.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Frequency</td><td>The pitch it rings — or wails — at</td><td>Set by ear against the drone’s root</td></tr>
+    <tr><td>Resonance</td><td>Ring, then self-oscillation, then self-destruction</td><td>High for clangs; the top is an event, not a setting</td></tr>
+    <tr><td>Mode</td><td>Earth / Wind / Fire — escalating temperament</td><td>Fire for alarms and clanks</td></tr>
+  </table>
+  <div class="gotcha"><b>Gotcha</b> — Output level can jump far past input level the moment resonance crosses into self-oscillation. Keep a dedicated Attenuate after Ripple, keep the master limiter on, and start every session with monitors low. See <a href="concept-metering.html">metering</a>.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Ripple’s signature deployment is Machine Room’s clank branch, quoted in full because every module earns its place: <code>Phasor</code> (quarter note) into <code>Triggers</code> (a sparse pattern) into <a href="chance.html"><code>Chance</code></a> (25%) into <code>Pluck</code> into <code>Amplify</code> (gating <code>Noise</code>) into <code>Ripple</code> (Fire mode, high resonance) into <code>Attenuate</code> into the mixer. The result: occasional struck-metal events on no grid you can predict — a machine <em>doing things</em>, rather than a loop. The most characterful percussion source in this manual.</p>
+  <p>Against <a href="comb.html">Comb</a>, the division of labor is clean: a comb rings in tune — metal that sings; Ripple rings in character — temperamental, alarm-like, leaning inharmonic. When the structure should hum along, comb; when it should warn you, Ripple. For sustained use, a barely-fed Ripple drifting slowly (a small, slewed <a href="sh-lfo.html">S/H LFO</a> on frequency) makes a distant-siren layer; mix low — it wants to dominate.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Factory echo.</b> Send the clank branch through a <a href="long-delay.html">Long Delay</a> (dotted eighth, ~40% feedback): every clang is answered from down the hall.</p>
+  <p><b>Causal machinery.</b> A <a href="follower.html">Follower</a> on the clank output, inverted, ducking the hum bed through an Amplify: each strike briefly silences the room — interacting parts, not parallel layers.</p>
+  <p><b>Mode as arrangement.</b> Switching Earth to Wind to Fire is a sectional event, not a modulation. Change modes at the 30–60 second marks where a drone needs news.</p>
+  <p><b>Instability squared.</b> Ripple inside a feedback loop compounds two unstable systems. It can be glorious; it is only survivable with the full loop kit — dedicated gain Attenuate, DC-blocking <a href="one-pole-filters.html">High-pass</a>, <a href="saturator.html">Saturator</a> ceiling — and loop gain kept low (<a href="concept-feedback.html">feedback discipline</a>).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (hyper-resonant character filter)</li>
+    <li><b>Key controls</b> — frequency, resonance, mode (Earth/Wind/Fire)</li>
+    <li><b>Sounds like</b> — An alarm bell built by someone who removed the governor first</li>
+    <li><b>Pairs with</b> — <a href="pluck.html">Pluck</a>, <a href="chance.html">Chance</a>, <a href="noise.html">Noise</a>, <a href="comb.html">Comb</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="rasp.html">← Rasp</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="vowels.html">Vowels →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

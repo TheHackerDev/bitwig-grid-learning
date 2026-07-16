@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Heat in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span><span class="kver">5.1</span></p>
+    <h1>Heat</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">An S-shaped clipper that starts as warmth and ends as a snarl, with the whole journey on one control. If a drone gets a single intensity knob, this module is usually behind it.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Heat</code>, added in Bitwig 5.1, is a waveshaper — a fixed transfer curve mapping every input sample to an output sample — whose curve is a stretched <b>S</b>: nearly straight through the center, bending progressively toward the extremes. It starts soft but drives hard: gentle, compression-like warmth at low drive, genuine clipping aggression at high, every shade in between.</p>
+  <p>The name is honest. Warm steel flexes a little easier; keep the torch on and it glows, sags, deforms. That ramp is the module’s control law, and why the manual treats it as the all-purpose warmth-to-aggression knob.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Heat</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>At low drive, toggle bypass: engaged, the bed is firmer, slightly compressed-feeling, faintly warm — the bottom of the S.</li>
+    <li>Sweep the drive slowly to maximum. Warmth becomes saturation, saturation becomes snarl — with no seam anywhere along the way.</li>
+    <li>Sweep back down halfway and leave it. Most drones live in the middle of the ramp and visit the ends.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The S-curve explains both personalities. Near zero the curve is almost linear, so quiet material passes barely touched; toward the extremes the slope falls away, so peaks receive progressively less gain than their surroundings. At low drive that is a <b>compression-like feel</b> — instantaneous, level-dependent gain that rounds peaks and firms the mix — plus mild odd harmonics for warmth. A compressor reacts over milliseconds and adds little color; Heat acts within each sample and does.</p>
+  <p>Raise the drive and the signal spends more of each cycle out on the bends, where the S flattens toward the rails and behaves as a clipper: the harmonic series strengthens and extends, the tone crossing from warm through driven into snarling. The curve is smooth everywhere, so the transition is <em>continuous</em> — no threshold, no sudden change of character. That continuity is the feature: one control traverses glue, drive, and aggression, exactly what you want under a macro.</p>
+  <p>Among the siblings: <a href="saturator.html">Saturator</a> is tuned for glue and loop safety, <a href="push.html">Push</a> stays polite at the top, <a href="hard-clip.html">Hard Clip</a> starts hostile — Heat spans the range the others anchor. As with all of them, input level is the real control: feed it through a dedicated <a href="amplify.html"><code>Amplify</code></a> so modulation can push intensity.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Heat is Tectonic Drift’s final color: three generative <a href="wavetable.html">Wavetable</a> voices → Mixer → <a href="low-pass-mg.html">Low-pass MG</a> → <code>Heat</code> → <a href="chorus-plus.html">Chorus+</a> → <code>Audio Out</code> — the point where an in-key, ever-shifting choir picks up its industrial finish before Chorus+ widens it. The pipeline’s grit stage names Heat (with <a href="diode.html">Diode</a>) as its warmth option.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Wavetable ×3","c":"osc"},{"n":"Low-pass MG","c":"fil"},{"n":"Heat","c":"shp"},{"n":"Chorus+","c":"dly"},{"n":"Audio Out","c":"utl"}]'></div>
+  <p>The second job is structural. Drones read as music when something changes every 30–60 seconds, one macro per section — and Heat’s drive is the canonical macro. Map it to a remote control, or keep the arc inside the patch: a looping <a href="segments.html"><code>Segments</code></a> drawn over minutes into the input Amplify, and the piece heats and cools on its own schedule.</p>
+  <div class="tip"><b>Tip</b> — when a patch has many candidate intensity controls, consolidate: one Amplify into Heat, one modulator on it, everything else static. A single convincing temperature arc beats four competing ones.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Self-heating.</b> A <a href="follower.html">Follower</a> on the drone’s own swells, at small depth into the input Amplify: louder passages climb further up the S and gain color, the way tape rewards hot passages. Keep depth low — intensity feedback runs away politely.</p>
+  <p><b>Mid/side temperature.</b> Split with <a href="stereo-split-merge.html">Stereo Split</a>, drive the mid through Heat, keep the sides cleaner, and merge: aggression that stays wide instead of collapsing to the center.</p>
+  <p><b>In-loop color.</b> Inside a Feedback Furnace-style loop (see <a href="concept-feedback.html">Feedback</a>), a gentle Heat works like the recipe’s in-loop folder — every revolution presses the signal further up the S. Keep the dedicated Saturator ceiling; Heat is flavor here, not safety.</p>
+  <p><b>After The Grid.</b> Like all Grid waveshapers, Heat also lives inside the Filter+ and Sweep devices — the same temperature knob, post-Grid.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (S-shaped clipper)</li>
+    <li><b>Key controls</b> — drive; the Amplify feeding it</li>
+    <li><b>Sounds like</b> — steel under a torch: warm, then glowing, then sagging</li>
+    <li><b>Pairs with</b> — <a href="low-pass-mg.html">Low-pass MG</a>, <a href="saturator.html">Saturator</a>, <a href="push.html">Push</a>, <a href="amplify.html">Amplify</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="push.html">← Push</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="hard-clip.html">Hard Clip →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

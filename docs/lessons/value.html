@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Value in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Value</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A constant. A number on a wire. <code>Value</code> is the humblest module in The Grid and, patched with intent, it becomes the patch’s front panel: offsets, thresholds, and hand-built macro knobs.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Value</code> outputs one fixed number, forever. Think of a calibration weight or a set-screw: it does nothing by itself, but half the machine is adjusted against it. Any place a patch needs “exactly this much” — a reference level for logic, an offset for a range, a knob that several destinations share — a Value is the honest way to say it.</p>
+  <p>Every knob in The Grid technically holds a constant; the difference is that a Value module makes the constant <em>visible in the patch</em>, nameable, and patchable to many places at once.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code> and hold a note.</li>
+    <li>Add a <code>Value</code> and cable it into the Sine’s pitch input, replacing the pre-cord. The keyboard stops mattering — the constant is now the pitch.</li>
+    <li>Set it to 0.0: roughly middle C. Set 0.1: one octave up. Set −0.2: two octaves down. You have just verified the Grid’s <a href="concept-pitch-calibration.html">pitch calibration</a> — 0.1 per octave — by hand.</li>
+    <li>Right-click the Value and add it to the device’s remote controls. There is your first hand-built macro knob.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>There is no hidden depth in the signal — a flat line at whatever you set — so all the depth is in the patching:</p>
+  <p><b>As an offset.</b> A Value into <a href="sum-product.html">Sum</a> adds a fixed amount to any signal (which is also what <a href="bias.html">Bias</a> does inline; use a Value when you want the constant out in the open and mappable). On a pitch cable, 0.0083 is one semitone, 0.1 an octave.</p>
+  <p><b>As a threshold or reference.</b> Event logic needs numbers to compare against and states to hand out; a labeled Value feeding the <a href="logic-family.html">logic family</a> reads as documentation six months later, where a bare knob setting reads as a mystery.</p>
+  <p><b>As a macro.</b> One Value fanned through several <a href="attenuate.html">Attenuates</a> — each scaling it differently, some inverting — moves many parameters in proportion from one knob. Name it for what it does to the <em>sound</em> (“Strain”, “Corrosion”), not what it touches.</p>
+  <div class="tip"><b>Tip</b> — Like the other Level utilities, Value offers the <b>Stereo-ize</b> inspector option, which inverts the value on the right channel. A Stereo-ize’d Value feeding two pitch or balance destinations is a static stereo spread with zero moving parts.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Drone patches live for months and get performed with two hands, so the manual treats Values as <b>patch ergonomics</b>: the two or three numbers you actually ride — loop gain territory, master brightness, event density — deserve dedicated, named Values mapped to remote controls. That habit is what makes Feedback Furnace performable rather than merely survivable.</p>
+  <p>An “Intensity” macro is the canonical build: one Value fanned to the <a href="wavefolder.html">Wavefolder</a> drive attenuator, a filter cutoff offset, and a <a href="noise.html">Noise</a> level. One knob, and the whole factory leans forward.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Preset pairs.</b> Two Values into a <a href="select-toggle.html">Toggle</a> gives an instant A/B for any single parameter — audition two loop gains or two crossover points with a trigger, no mouse dragging.</p>
+  <p><b>Macro of macros.</b> Values can feed other Values’ destinations through the same attenuator lattice as any modulator; a slow <a href="lfo.html">LFO</a> summed with a macro Value gives “set point plus weather” — you steer the center, the patch supplies the drift.</p>
+  <p><b>DC discipline.</b> A constant summed into an <em>audio</em> path is DC offset: inaudible, headroom-eating, and dangerous to speakers inside feedback loops. Keep constants on control cables, or follow them with a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz — unless you are offsetting a shaper’s input on purpose (see <a href="bias.html">Bias</a> for that trick).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Level utility (constant)</li>
+    <li><b>Key controls</b> — the value itself; Stereo-ize option</li>
+    <li><b>Sounds like</b> — Nothing; it is a labeled number the rest of the machine is calibrated against</li>
+    <li><b>Pairs with</b> — <a href="attenuate.html">Attenuate</a>, <a href="bias.html">Bias</a>, <a href="sum-product.html">Sum / Product</a>, <a href="logic-family.html">Logic family</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="crossover.html">← Crossover-2 / Crossover-3</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="attenuate.html">Attenuate →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

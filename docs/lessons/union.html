@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Union in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Union</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Pulse, sawtooth, and triangle blended in one analog-style oscillator that refuses to hold perfectly still. That refusal — slow, unrepeatable drift — is the sound of aged machinery, and it makes Union this manual’s favorite main drone source.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Union</code> combines three classic waveforms — pulse, sawtooth, and triangle — each with its own level control, summed into one output. It is a miniature mixing console of raw tone: three faders deciding how much buzz, how much mass, how much warmth.</p>
+  <p>Its defining trait is what it does when you touch nothing. Union is modeled analog-style, drift included: pitch, level, even the DC center the wave hangs on lean and recover in tiny, slow, unrepeatable ways, like a vintage circuit warming up and aging. Picture the old generator in a factory basement — steady enough to run the lights, never the same speed twice. You hear the age, and the age is the charm.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Union</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Bring up the saw level alone: a bright, full bed.</li>
+    <li>Blend triangle underneath it: the low-mids thicken without added glare.</li>
+    <li>Add a whisper of pulse: hollow presence arrives in the midrange.</li>
+    <li>Now hands off for thirty seconds. The faint wavering you hear is nothing you patched — it is the module drifting.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Union teaches two things at once. The first is <b>blending as tone design</b>. Each wave contributes a known spectrum — the <a href="sawtooth.html">saw</a> a complete harmonic series (mass and brightness), the <a href="triangle.html">triangle</a> a strong fundamental with faint odd harmonics (warmth), the <a href="pulse.html">pulse</a> a hollow odd-harmonic buzz (midrange presence). Three levels give you a spectral mix <em>before</em> any filter spends its resonance on the problem: shape the source first, carve second.</p>
+  <p>The second is <b>what analog drift actually is</b>. Physical oscillators live in the physical world: temperature, component tolerance, and power-supply wobble make frequency, amplitude, and offset wander in tiny correlated random walks — fractions of a cent over seconds, a few cents over minutes. A plain digital oscillator repeats perfectly, and the ear is savage at detecting perfect repetition: a mathematically static tone reads as dead within a minute of exposure. A drone is nothing but exposure. Drift is micro-variation that sits below conscious pitch perception yet above the ear’s aliveness threshold — and Union bakes it in, so you get “aged machine” instability free, before the modulation brain patches a single LFO.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Saw level</td><td>Full harmonic series — the mass</td><td>The core of the blend</td></tr>
+    <tr><td>Triangle level</td><td>Fundamental warmth, soft odd harmonics</td><td>Underneath, for body</td></tr>
+    <tr><td>Pulse level</td><td>Hollow buzz, midrange presence</td><td>A whisper; more when angry</td></tr>
+    <tr><td>Pitch input</td><td>Pre-corded to the played note</td><td>Root; let the drift do the detuning</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Union is a superb <b>main body source</b>. The standard placement is Foundry Bed’s own evolve step: swap <a href="swarm.html">Swarm</a> → Union and the bed trades detune shimmer for vintage instability — smaller, older, more machine. From there the usual pipeline applies: Union → <a href="low-pass-mg.html">Low-pass MG</a> → mixer, <a href="sub.html">Sub</a> below, trouble layer above.</p>
+  <p>Its other starring role is as the <b>seed of Feedback Furnace</b>: a quiet Union at the root feeds the loop’s <a href="sum-product.html">Sum</a> input. The choice is deliberate. A feedback loop re-eats its own input forever, and a perfectly stable seed lets the loop settle into a stationary ring — Union’s drift keeps disturbing the equilibrium, so the furnace keeps <em>becoming</em>. The module’s instability is not a flaw the patch tolerates; it is fuel the patch runs on (see <a href="concept-feedback.html">Feedback</a>).</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Resonators are drift microscopes.</b> Park Union under a high-feedback <a href="comb.html">Comb</a> or a near-self-oscillating filter: sub-cent wobbles turn into audible wow and shimmer as partials slide across the resonant peak. The quieter the drift, the more a resonator reveals it.</p>
+  <p><b>DC discipline.</b> A drifting offset into a shaper biases the clip asymmetrically, breeding even harmonics that themselves drift — free timbral motion. The same offset circulating in a feedback loop is trouble: keep the loop’s High-pass DC-blocker (20–30 Hz) in place, as Feedback Furnace already does.</p>
+  <p><b>Two Unions, cents apart.</b> A detuned pair normally beats at a fixed rate; when both partners drift, the beat rate itself wanders. That is chorus that never cycles — an ensemble effect with no period to spot.</p>
+  <p><b>When not to use it.</b> Probe work and exact inharmonic ratios want stability: Rust Choir’s 1:2.76 ring-mod pair is built on <a href="sine.html">Sines</a> precisely so its drift can be <em>added</em> deliberately, in controlled cents. Choose instability; don’t inherit it by accident.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (analog-style, three-wave blend)</li>
+    <li><b>Key controls</b> — pulse / saw / triangle levels, pitch input</li>
+    <li><b>Sounds like</b> — An aged generator room: steady to the clock, never to the ear</li>
+    <li><b>Pairs with</b> — <a href="swarm.html">Swarm</a>, <a href="low-pass-mg.html">Low-pass MG</a>, <a href="long-delay.html">Long Delay</a>, <a href="concept-feedback.html">Feedback</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="sub.html">← Sub</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="swarm.html">Swarm →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

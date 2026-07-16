@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything is a stereo signal — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Everything is a stereo signal in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Foundations</span></p>
+    <h1>Everything is a stereo signal</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid has no divide between audio and control. Every cable — audio, pitch, gate, trigger, phase — carries the same full-bandwidth stereo signal at audio rate. Understand this once and half the tricks in this manual stop being tricks.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>Most synthesizers, and most modular systems, are built around a border: <b>audio</b> is the fast stuff you hear, <b>control</b> is the slow stuff that moves knobs, and the two live at different rates with adapters at every crossing. The Grid abolishes the border. There is exactly one kind of cable, and it carries a full-bandwidth, sample-accurate <b>stereo</b> signal — whether the thing on that cable is a drone, a pitch, a note gate, or a ramp counting through a wavetable.</p>
+  <p>Picture a plant where every pipe is the same bore and the same pressure rating. Steam, coolant, fuel — any pipe can carry any of them. The color painted on the outside is for the people reading the plant, not for the pipe.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>, delete everything except <code>Audio Out</code>, and cable an <a href="lfo.html"><code>LFO</code></a> straight into the output. At a slow rate you hear nothing — but your speaker cone is crawling.</li>
+    <li>Raise the LFO’s rate up past 20 Hz and keep going. The “modulator” becomes a tone. Nothing changed except a number.</li>
+    <li>Now patch <a href="sine.html"><code>Sine</code></a> → <a href="svf.html"><code>SVF</code></a> → <code>Audio Out</code> and hold a note.</li>
+    <li>Add a second Sine and cable it through an <a href="attenuate.html"><code>Attenuate</code></a> (~10%) into the SVF’s <b>cutoff</b>. An audio signal is now modulating a filter at audio rate — the snarling sidebands are filter FM, and the wall between sound and control is gone in both directions.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"SVF","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Sine · audio rate","c":"osc","to":1,"port":"cutoff","label":"×0.1"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Since every cable is engineering-identical, The Grid stays legible by <em>convention</em>: you read each cable as playing one of five roles, and this manual color-codes its patch diagrams the same way. The roles differ in the range they use and in what usually reads them — not in what they are.</p>
+  <table class="knob-table">
+    <tr><th>Kind</th><th>Nominal span</th><th>What usually carries it</th></tr>
+    <tr><td>Audio</td><td>−1…+1 (full scale)</td><td>Oscillators, filters, the mix bus</td></tr>
+    <tr><td>Modulation</td><td>−1…+1, bipolar</td><td><a href="lfo.html">LFO</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="follower.html">Follower</a></td></tr>
+    <tr><td>Pitch</td><td>0.1 per octave, 0 ≈ middle C</td><td>Notes, <a href="transpose.html">Transpose</a>, <a href="scale.html">Scale</a></td></tr>
+    <tr><td>Phase</td><td>0…1 ramp</td><td><a href="phasor.html">Phasor</a>, the Ø family</td></tr>
+    <tr><td>Gate / trigger</td><td>0, or high while on</td><td>Note gates, <a href="chance.html">Chance</a>, trigger tables</td></tr>
+  </table>
+  <p>Three consequences do most of the work in this manual. <b>Any modulator can run at audio rate</b> — an LFO is an oscillator with a modest self-image, and an envelope retriggered fast enough is a waveshaper. <b>Any audio can modulate anything</b> — an oscillator wobbling a filter cutoff gives FM-ish snarl, and a drone’s own loudness, extracted by <a href="follower.html">Follower</a>, can steer an entirely different layer. <b>Stereo is everywhere</b> — even a pitch or gate cable is a stereo pair whose left and right can carry different values. Many of the Level utilities have a <b>Stereo-ize</b> inspector option that inverts the value on the right channel: one click, and any modulation becomes opposite-motion width.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The signal model is why the industrial recipes stay so compact. Ring modulation is not a special effect, just multiplication — Rust Choir feeds two Sines into <a href="sum-product.html">Product</a> and the metal falls out. Machine Room’s cross-couplings — swells in one branch opening filters in another — are audio, measured and re-used as control. And the stereo strategy costs almost nothing: Stereo-ize on the modulation attenuates, keep the <a href="sub.html">Sub</a> mono, and let everything above ~300 Hz drift apart per side.</p>
+  <p>The freedom cuts both ways: when everything can modulate everything, depth control is the whole craft. The manual’s standing rule — every modulation cable passes through an <a href="attenuate.html">Attenuate</a> — exists because full-scale signals aimed at sensitive inputs turn a patch into caricature.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Stereo pitch drift.</b> A slow drift signal with Stereo-ize engaged, attenuated to a few cents and summed into a pitch cable, sends the left channel sharp while the right goes flat — width in the tuning itself. Grain Static plays the same trick on its grain rates.</p>
+  <p><b>DC is a signal too.</b> A <a href="value.html">Value</a> module emits a constant — perfectly legal, endlessly useful for offsets and thresholds. The same fact has a dark side: feedback loops accumulate DC unless you bleed it off, which is why <a href="concept-feedback.html">every loop carries a high-pass</a>.</p>
+  <p><b>There is no cheap control rate.</b> Every cable costs the same CPU as audio, because it is audio. Budget accordingly in big patches — and remember that <a href="poly-grid.html">voice stacking</a> multiplies the entire bill.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Core concept; The Grid’s signal model</li>
+    <li><b>Key ideas</b> — one cable type; stereo pairs everywhere; audio rate everywhere</li>
+    <li><b>Sounds like</b> — Nothing by itself; it is the reason anything can become anything</li>
+    <li><b>Pairs with</b> — <a href="concept-pitch-calibration.html">±1 and 0.1 per octave</a>, <a href="concept-phase.html">Phase is time</a>, <a href="attenuate.html">Attenuate</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev"></a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="concept-pitch-calibration.html">±1 and 0.1 per octave: The Grid’s units →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

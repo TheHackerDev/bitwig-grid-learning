@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Howl — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Howl in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span><span class="kver">5.1</span></p>
+    <h1>Howl</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A wavefolder with a temper. Howl grabs different regions of the signal and shoves them into loud focus — unstable, vocal, feral: the shaper family’s wildcard.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Howl</code>, added in Bitwig 5.1, is a wavefolder variant. Where a standard <a href="wavefolder.html">Wavefolder</a> brightens smoothly as level rises, Howl treats different regions of the signal very differently, forcing them one after another into the foreground. The result lurches: nudge the input and the module appears to change its mind about what the sound is.</p>
+  <p>Picture an old public-address horn with a corroded connection: lean on the cable and a different, louder version of the announcement blares out. The manual’s adjectives are unstable, vocal, and feral; this lesson is about using the first on purpose.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <a href="amplify.html"><code>Amplify</code></a> → <code>Howl</code> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Sweep the Amplify slowly by hand from near-zero to full. The tone does not brighten evenly; it steps between characters — buzzy, hollow, abruptly throaty.</li>
+    <li>Park the gain right at one of those jumps: the sound sits on a knife edge, and the smallest wobble tips it over.</li>
+    <li>Add a <a href="scopes.html"><code>Spectrum</code></a> after Howl and sweep again: harmonics reorganize in blocks, not fades.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Howl","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.01 Hz","c":"mov","to":1,"port":"gain","label":"slow patrol"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Every Grid shaper applies a fixed <em>transfer curve</em> — a set mapping from input value to output value — and input level decides which stretch of the curve the waveform visits; an Amplify in front is therefore the family’s master timbre control. Smooth curves make that mapping gradual. Howl’s folds are distributed so that neighboring input levels land on very different terrain: a small change in level produces a large, sometimes discontinuous, change in spectrum.</p>
+  <p>That sensitivity is the real specification, and two rules follow. Feed it slowly moving material: a swell taking a minute becomes a guided tour through half a dozen voices, while fast or dense material crosses regions thousands of times a second and turns to hash. And treat drive changes as compositional events — moving the input trim a few percent is a section change, not a tweak.</p>
+  <p>The vocal quality comes from the same mechanism. As regions push into focus, emphasis lurches between harmonic groups the way formants — the resonant bands that define vowels — jump between vowel positions, and the ear reads coordinated spectral jumps as utterance. Feed Howl a slowly beating pair of sines and the beat cycle becomes a repeating phrase: the machine appears to talk.</p>
+  <div class="gotcha"><b>Gotcha</b> — a region shift can jump output <em>level</em> as well as timbre. Keep a <a href="saturator.html">Saturator</a> or <a href="hard-clip.html">Hard Clip</a> after it, and set your monitoring level before you sweep anything.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This is a trouble-layer module — one layer, never the bus. Slot it at the grit stage of the character layer: in a Rust Choir-style patch, sending the ring-mod metal through Howl before <a href="vowels.html">Vowels</a> turns haunted announcements into something angrier and less human. Give its drive to the patch’s brain: a <a href="segments.html">Segments</a> loop drawn over minutes, or a slewed <a href="sh-lfo.html">S/H LFO</a>, patrols the regions on a schedule the listener cannot predict but can believe.</p>
+  <p>Keep a way out: mix it in parallel through <a href="blend.html">Blend</a> so the feral voice rises out of a stable bed rather than replacing it. Many shallow modulations elsewhere, one unstable voice here — that contrast is the composition.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Stepped drive, deliberate scenes.</b> Because the module behaves like a set of discrete states, drive it with stepped modulation — an S/H LFO in stepped mode into the input Amplify — and the jumps land as intentional section changes rather than wobble.</p>
+  <p><b>Cross-coupled speech.</b> A <a href="follower.html">Follower</a> on the drone bed, at small depth, into Howl’s input gain: the bed’s swells make the voice speak up in answer — the patch starts to read as machinery with interacting parts.</p>
+  <p><b>In feedback, it screams.</b> Inside a <a href="long-delay.html">Long Delay</a> loop Howl will find one region and latch onto it. If you go anyway: attenuate hard, high-pass the loop, keep the Saturator ceiling, and let an inverted Follower duck the loop gain so screams limit themselves. (CPU is negligible; the budget Howl spends is loudness and attention.)</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (unstable wavefolder variant)</li>
+    <li><b>Key controls</b> — input drive via <a href="amplify.html">Amplify</a>, effectively a program selector</li>
+    <li><b>Sounds like</b> — A corroded PA horn deciding, mid-announcement, to become an animal</li>
+    <li><b>Pairs with</b> — <a href="wavefolder.html">Wavefolder</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="follower.html">Follower</a>, <a href="blend.html">Blend</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="soar.html">← Soar</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="shred.html">Shred →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

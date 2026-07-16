@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distortion — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Distortion in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Distortion</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The politest shaper in The Grid and the right one to learn on: gentle, musical drive that thickens and warms long before it ever turns ugly. Every waveshaping habit this manual preaches starts here.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Distortion</code> is a waveshaper — a module that changes a signal’s <em>shape</em> by passing it through a fixed transfer curve, a rule that says what output value every input value becomes. A straight-line curve is a wire; bend the line and the waveform bends with it, and a bent waveform contains new harmonics — overtones at whole-number multiples of the note — that the input never had. Distortion’s bend is a gentle one. Think of a guitar amplifier sitting just past clean: the tone gets denser and warmer, the edges soften, and nothing breaks up into buzz.</p>
+  <p>Treat it as the entry-level shaper. It works on exactly the same principle as <a href="wavefolder.html">Wavefolder</a> or <a href="hard-clip.html">Hard Clip</a>, with the mildest consequences — the safest place to learn the rules that govern all of them.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Distortion</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Sweep the drive up from zero. The saw grows thicker and slightly compressed-feeling well before it sounds dirty.</li>
+    <li>Now fix the drive at a modest value, insert an <a href="amplify.html"><code>Amplify</code></a> between oscillator and shaper, and change <em>its</em> level instead. The tone changes just the same — input level is a timbre control.</li>
+    <li>Cable a slow <a href="lfo.html"><code>LFO</code></a> into that Amplify’s control. The grit now breathes on its own.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A waveshaper is memoryless: each sample goes through the curve on its own, no reaction time, no memory of the last one. The consequence is worth engraving somewhere: since the curve never moves, <b>only input level decides how much of the bend the signal reaches</b>. Quiet material rides the near-straight center almost clean; loud material reaches the bends and picks up harmonics. Drive knobs on shapers are, underneath, input gain into a fixed curve — the most important fact in the shaper chapter, and Distortion is where you learn it cheaply.</p>
+  <p>A gentle curve adds only low-order harmonics — mostly the third and fifth, fading fast above — which reads as density and warmth rather than brightness. (How curve sharpness maps to harmonic count is <a href="push.html">Push</a>’s lesson.) Because the added energy is modest, Distortion forgives complex input: full mixes, bright saws, detuned stacks all survive it.</p>
+  <p>Hence the manual’s standard move: feed every shaper that matters through a dedicated <a href="amplify.html">Amplify</a>, so intensity is a patchable destination — an <a href="lfo.html">LFO</a>, <a href="segments.html">Segments</a>, or envelope can push it — rather than a knob. Depth, as always, passes through an <a href="attenuate.html">Attenuate</a>.</p>
+  <div class="tip"><b>Tip</b> — when judging any drive stage, level-match before deciding. Distortion raises loudness, and louder nearly always sounds “better” for the first few seconds. Trim the output until bypassed and engaged are equally loud, then choose (see <a href="concept-metering.html">Metering</a>).</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This is a stage-three module — <b>grit</b> — normally placed after the body-plus-trouble mix and before the space stage. Reach for it when a drone needs presence rather than attitude: thickening a <a href="swarm.html">Swarm</a> bed after its filter, or warming a <a href="union.html">Union</a> layer that sounds too clean. Foundry Bed’s low-drive output <a href="saturator.html">Saturator</a> is the nearest recipe move; Distortion earlier in the chain is the even softer version.</p>
+  <p>When you outgrow it, the family continues upward: <a href="heat.html">Heat</a> when the piece must end in a snarl, <a href="diode.html">Diode</a> for a vintage cast, <a href="saturator.html">Saturator</a> at the output regardless. Like all Grid waveshapers, Distortion also lives inside the Filter+ and Sweep devices for the same job after The Grid.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Stacked gentle stages.</b> Two Distortions at low drive with a filter between them sound bigger and smoother than one at double drive — each stage adds a modest set of harmonics, and the filter tames them before the next stage multiplies them — how amplifier designers have always done it.</p>
+  <p><b>Multiband grit.</b> Split with <a href="crossover.html">Crossover-2</a>, drive only the mids, and leave sub and highs clean: presence without mud below or fizz above.</p>
+  <p><b>Audio-rate drive.</b> Modulating the input Amplify at audio rate is amplitude modulation into a nonlinearity — cheap sidebands and growl. For real four-quadrant metal, graduate to <a href="sum-product.html">Product</a>.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (gentle drive)</li>
+    <li><b>Key controls</b> — drive; the Amplify feeding it</li>
+    <li><b>Sounds like</b> — an amplifier just past clean: warmth before breakup</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="saturator.html">Saturator</a>, <a href="heat.html">Heat</a>, <a href="diode.html">Diode</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="saturator.html">← Saturator</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="diode.html">Diode →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

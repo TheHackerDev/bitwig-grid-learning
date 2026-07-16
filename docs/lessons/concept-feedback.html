@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback needs a Long Delay — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Feedback needs a Long Delay in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Foundations</span></p>
+    <h1>Feedback needs a Long Delay</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Feed a signal back into its own path and the patch acquires a memory — the beating heart of industrial drone. The Grid permits feedback through exactly one door, the Long Delay module, and it rewards exactly one attitude: discipline.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>Feedback is a loop: a chain’s output routed back to its own input, so that every pass is shaped by all the passes before it. The canonical image is a microphone in front of its own speaker. Below a certain gain the room stays quiet; nudge past it and a whisper becomes a howl in seconds — the loop feeding on itself.</p>
+  <p>The number that governs everything is <b>loop gain</b>: how much of the signal survives one full lap. Below 1, each lap comes back quieter and the loop decays like an echo. Near 1, laps pile up — the loop sustains and blooms. Above 1, each lap is louder than the last: exponential runaway. Industrial drone lives in the second regime and visits the third with a seatbelt on.</p>
+  <p>One law before anything else: The Grid disallows zero-delay cycles. A loop is only legal if it passes through a <a href="long-delay.html">Long Delay</a> module.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>First, a Peak Limiter on the master and monitors low. Feedback jumps; ears do not grow back.</li>
+    <li>In a <code>Poly Grid</code>: <a href="union.html"><code>Union</code></a> (quiet) → <a href="sum-product.html"><code>Sum</code></a> → <a href="long-delay.html"><code>Long Delay</code></a> (~350 ms) → <a href="one-pole-filters.html"><code>High-pass</code></a> (~25 Hz) → <a href="attenuate.html"><code>Attenuate</code></a> (~0.7) → back into the Sum’s other input. The Grid accepts the cycle because the Long Delay is inside it.</li>
+    <li>Tap the loop after the High-pass → <a href="saturator.html"><code>Saturator</code></a> → <code>Audio Out</code>. Hold a note and raise the Attenuate slowly toward 0.9: echoes thicken into a sustaining smear.</li>
+    <li>Drop a <a href="wavefolder.html"><code>Wavefolder</code></a> into the loop before the Attenuate. Every lap now folds again — the tone stops being and starts becoming.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Long Delay","c":"dly"},{"n":"High-pass 25 Hz","c":"fil"},{"n":"Wavefolder","c":"shp"},{"n":"Attenuate ×0.8","c":"utl"}]'
+    data-mod='{"n":"Segments · 3 min","c":"mov","to":3,"port":"loop gain","label":"0.72–0.88"}'></div>
+  <p>The Attenuate’s output returns to the Sum at the loop’s entrance — that return cable is the loop.</p>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Why the law exists: every module computes its output from its inputs, so a cycle with no delay asks the engine to know an answer before calculating it. A delay breaks the paradox — this lap’s input is <em>last</em> lap’s output. Long Delay is the module that says “history lives here” and legalizes the cycle.</p>
+  <p>Whatever sits inside the loop is applied once per lap, forever. A gentle fold, applied once, is warmth; applied every 350 ms to an accumulating signal, it is an engine for new harmonics. A filter in the loop is survivor bias: frequencies it favors win a little more each lap, and the loop’s tone converges toward the filter’s opinion. This cumulative quality is why feedback <em>evolves</em> where ordinary chains merely process.</p>
+  <table class="knob-table">
+    <tr><th>Loop gain</th><th>Behavior</th><th>Use it for</th></tr>
+    <tr><td>0.6–0.75</td><td>Decays over seconds</td><td>Haze and room-memory around resonators</td></tr>
+    <tr><td>0.8–0.95</td><td>Sustains, blooms slowly</td><td>The drone regime — Furnace territory</td></tr>
+    <tr><td>Near 1</td><td>Rides the edge</td><td>Held tones that neither grow nor die</td></tr>
+    <tr><td>Above 1</td><td>Runaway</td><td>Controlled catastrophe — ceiling required</td></tr>
+  </table>
+  <p>Then the discipline, straight from the manual’s safety card: loop gain lives on one dedicated <a href="attenuate.html">Attenuate</a>, labeled and mapped, below 1 unless you mean it; a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz inside every loop, because DC accumulates silently and folders and rectifiers generate it; a <a href="saturator.html">Saturator</a> or <a href="hard-clip.html">Hard Clip</a> inside the loop as the ceiling; Peak Limiter on the master, monitors low.</p>
+  <div class="gotcha"><b>Gotcha</b> — DC kills speakers quietly. An <a href="scopes.html">Oscilloscope</a> inside the loop showing a trace riding off center means the high-pass is missing or set too low. Fix it before it eats your headroom — or your woofers.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Feedback Furnace is this lesson as a recipe: seed → Sum → Long Delay → High-pass → <a href="freq-shift-plus.html">Freq Shift+</a> (+0.7 Hz) → Wavefolder → <a href="svf.html">SVF</a> → Attenuate at 0.80 — the master risk knob — and back to the Sum. The frequency shifter is the interesting multiplier: every lap, every partial moves up 0.7 Hz, an inharmonic barber-pole that never settles. A <a href="segments.html">Segments</a> arc breathes the loop gain between 0.72 and 0.88 over three minutes: decaying, then blooming.</p>
+  <p>Short of the full furnace, a small Long Delay loop at gain 0.6–0.75 around any resonant element gives the patch a past — its history keeps influencing its present. And <a href="all-pass-delay.html">All-pass Delays</a> stacked inside a loop smear it into diffusion: the DIY reverb.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Past 1, on purpose.</b> With the in-loop Saturator engaged, gain slightly above 1 does not explode — the ceiling eats the excess and the loop parks against it, grinding. Glorious and dangerous: limiter on, monitors low, no exceptions.</p>
+  <p><b>Modulate the delay time.</b> A slewed <a href="sh-lfo.html">S/H LFO</a> moving the Long Delay time ±20 ms pitch-smears everything circulating — slow tape-warble ghosts inside the machine.</p>
+  <p><b>Loop gain is a curve, not a number.</b> The in-loop filter makes gain frequency-dependent: a band-pass focuses regeneration on one register, and sweeping it migrates the bloom.</p>
+  <p><b>Module feedback is exempt.</b> Internal feedback controls — <a href="comb.html">Comb</a>’s, a delay’s — are legal without a Long Delay. The law governs cycles you patch across modules, not circuits inside them.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Core concept and patching law</li>
+    <li><b>Key controls</b> — the loop-gain Attenuate; in-loop High-pass; in-loop ceiling</li>
+    <li><b>Sounds like</b> — A machine that remembers what it just did</li>
+    <li><b>Pairs with</b> — <a href="long-delay.html">Long Delay</a>, <a href="freq-shift-plus.html">Freq Shift+</a>, <a href="attenuate.html">Attenuate</a>, <a href="concept-metering.html">Watch the spectrum</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="concept-pre-cords.html">← Pre-cords: the patch that’s already wired</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="concept-metering.html">Watch the spectrum, not the clock →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

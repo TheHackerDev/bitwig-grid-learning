@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Reverse — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Reverse in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Reverse</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Reverse plays every ramp backward, so whatever the ramp was reading plays from the end. One module — and suddenly every table in the patch has a retrograde.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Reverse</code> flips a phase ramp’s direction of travel: a read head that climbed from 0 to 1 now runs from 1 to 0. Everything it drives — wavetable reads, <a href="data-tables.html">Data tables</a>, <a href="window.html">Window</a> shapes — plays back to front (see <a href="concept-phase.html">Phase is time</a> for why a ramp is a read position at all).</p>
+  <p>It is the reverse gear on a conveyor: same belt, same speed, same crates passing the scanner — in the opposite order.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with a <a href="sine.html"><code>Sine</code></a> into <code>Audio Out</code>. Add a <code>Pitches</code> table and draw a short rising run.</li>
+    <li>Drive the table with a tempo-synced <a href="phasor.html"><code>Phasor</code></a> at one bar, and cable the table into the Sine’s pitch input. Hold a note: a looping upward figure.</li>
+    <li>Insert <code>Ø Reverse</code> between Phasor and table: the same notes, now falling — the run in retrograde.</li>
+    <li>Remove and reinsert it while the loop plays: composed, then mirrored in time.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Reversal deserves an honest word of theory. For a steady, pitched tone read from a fixed shape, playing the cycle backward changes surprisingly little: the harmonic recipe — which partials, how loud — is identical, and in the steady state the ear is nearly deaf to the phase differences that remain. Reverse a plain sawtooth read and you get a sawtooth.</p>
+  <p>Reversal matters wherever time has a direction. An envelope shape with a sharp start and a long tail becomes a swell ending in a cliff. A grain window that faded out now fades in. A drawn score plays its arc from the finale backward; a rhythm pattern lands its hits on the far side of every gap. The rule: the more asymmetric the material and the slower the read, the more reversal changes — and industrial sound design lives on asymmetric material.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Retrograde voices are the cheapest counterpoint in The Grid: duplicate a <code>Pitches</code> table (same drawing) and drive the copy through Ø Reverse — one melody becomes a mirror canon. Add <a href="phase-wrap.html">Ø Wrap</a> offsets on further copies and a single clock is running a small fugue engine.</p>
+  <p>Reversed windows are the reversed-tape effect: grains and gated swells that inhale instead of decaying — instant “wrong direction” unease over an otherwise stable bed. And a Machine Room-style sparse Triggers pattern read backward keeps its density but lands differently against the bar: the same seven clanks, rearranged by grammar rather than dice.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Direction as a section switch.</b> A <a href="select-toggle.html">Select</a> choosing between the straight and reversed ramp — itself stepped by <a href="phase-counter.html">Ø Counter</a> — flips the patch into retrograde every N bars. Structure from one bit of information.</p>
+  <p><b>Mirror is Reverse on a schedule.</b> If you want alternation instead of a hard flip, <a href="phase-mirror.html">Ø Mirror</a> already alternates forward and backward passes — and removes the seam while doing it.</p>
+  <p><b>Reverse is not invert.</b> Reversal reorders time; inversion (a negative <a href="attenuate.html">Attenuate</a> on the value) flips the values themselves. A falling run reversed rises through the same notes; inverted, it falls through mirrored ones. Counterpoint tradition uses both, and so can a drone.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (direction flip)</li>
+    <li><b>Key controls</b> — none to speak of; it reverses travel, full stop</li>
+    <li><b>Sounds like</b> — The score from the end; tape played backward</li>
+    <li><b>Pairs with</b> — <a href="phase-mirror.html">Ø Mirror</a>, <a href="phase-wrap.html">Ø Wrap</a>, <a href="data-tables.html">Data tables</a>, <a href="window.html">Window</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-mirror.html">← Ø Mirror</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-wrap.html">Ø Wrap →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

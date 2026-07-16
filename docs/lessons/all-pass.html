@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-pass — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on All-pass in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span><span class="kver">5.2</span></p>
+    <h1>All-pass</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A filter that removes nothing. All-pass leaves every frequency at full level and rearranges their timing instead — close to inaudible on its own, and the raw material of phasers, diffusion, and DIY reverb inside The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>All-pass</code>, added in Bitwig 5.2, passes all frequencies at unchanged level while shifting their <b>phase</b> — their timing within the cycle — by different amounts around its center frequency, with an adjustable slope. Picture shift change at a factory: no one is stopped at the gate, but the corridors have different lengths, so the crowd that walked out together arrives home smeared across an hour. An all-pass does that to a signal’s frequencies.</p>
+  <p>Do not confuse it with the <a href="all-pass-delay.html">All-pass Delay</a> module — the same principle as a delay line; the distinction is drawn below.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> into <code>All-pass</code> into <code>Audio Out</code>, and hold a note.</li>
+    <li>Toggle the module on and off: on steady material, almost nothing changes. This is the correct result — every frequency’s level is untouched.</li>
+    <li>Now patch the dry saw into one input of a <a href="blend.html"><code>Blend</code></a> and the all-passed saw into the other, 50/50: notches appear — phase differences have become cancellations.</li>
+    <li>Sweep the all-pass frequency by hand — the notches sweep. You have built a phaser.</li>
+    <li>Put a slow <a href="lfo.html"><code>LFO</code></a> on the frequency; leave it running.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>An all-pass has a flat level response but a frequency-dependent time response: components on either side of its center frequency are shifted in time by different amounts, and the slope control sets how steep the transition is — steeper meaning more total smear. It is nearly inaudible alone because of a fact about hearing: on sustained tones the ear judges timbre from the partials’ <em>levels</em>, not their relative timing. Rearrange a steady sawtooth’s phases and it still sounds like the same sawtooth.</p>
+  <p>Phase becomes audible in three situations. <b>Against a copy:</b> mix the shifted signal with the dry original and phase differences convert into level differences — reinforcement where they agree, notches where they oppose. That is the phaser principle, and why step 3 suddenly had a sound. <b>In feedback:</b> each pass adds another layer of smear, so echoes lose their edges and blur into wash — the trick reverb designers have leaned on since the 1960s. <b>On transients:</b> chain several all-passes and clicks audibly soften, smeared across time though no frequency was removed.</p>
+  <p>The filter-versus-delay distinction: this module smears phase <em>around a chosen frequency</em> — a timbre-scale tool; the All-pass Delay applies the same idea across a chosen <em>time</em> — a room-scale tool, the one to stack in series for dense reverb-like diffusion.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Frequency</td><td>Where the phase transition is centered</td><td>Sweep it slowly; park it mid-band for diffusion</td></tr>
+    <tr><td>Slope</td><td>How steep the transition — how much total smear</td><td>Steeper in loops, gentler for phasing</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>All-pass lives in the space stage. Its headline job is DIY diffusion: inside a <a href="long-delay.html">Long Delay</a> feedback loop, two or three all-passes turn discrete repeats into continuous wash — reverb you built, every parameter patchable. Loop rules apply (<a href="concept-feedback.html">feedback discipline</a>): <a href="attenuate.html">Attenuate</a> gain, 20–30 Hz High-pass, <a href="saturator.html">Saturator</a> ceiling. Added to a Feedback Furnace loop, they shift it from a delay that mutates toward a chamber that mutates.</p>
+  <p>Outside loops, a slowly swept all-pass blended with dry is phaser motion over a static bed — subtler than <a href="flanger-plus.html">Flanger+</a>. For diffusion without patching, <a href="blur.html">Blur</a> is the packaged alternative.</p>
+  <div class="gotcha"><b>Gotcha</b> — Phase games and mono playback are old enemies: deep phase offsets between channels, or heavy dry/wet phasing near the fundamental, can thin badly when summed to mono. Check mono; keep the <a href="sub.html">Sub</a> out of the phase path.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Density stacking.</b> Several in series, even outside a loop, progressively melt transients — softening a clanking branch into a pad without touching its spectrum.</p>
+  <p><b>Animate the center, not the time.</b> Modulating an all-pass frequency inside a loop animates the diffusion with far less pitch-warp than wiggling a delay time — motion without seasickness.</p>
+  <p><b>Stereo decorrelation.</b> <a href="stereo-split-merge.html">Stereo Split</a>, one all-pass per side at different settings, then merge: a mono drone acquires width from timing alone; mind the mono check above.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (phase-only; level response flat)</li>
+    <li><b>Key controls</b> — center frequency, slope</li>
+    <li><b>Sounds like</b> — Nothing, alone; a room, in a loop</li>
+    <li><b>Pairs with</b> — <a href="all-pass-delay.html">All-pass Delay</a>, <a href="long-delay.html">Long Delay</a>, <a href="blur.html">Blur</a>, <a href="concept-phase.html">Phase is time</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="comb.html">← Comb</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="fizz.html">Fizz →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freq Shift+ — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Freq Shift+ in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span><span class="kver">5.3</span></p>
+    <h1>Freq Shift+</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Not a pitch shifter. Freq Shift+ slides every partial by the same number of hertz, so nothing stays harmonic: bell metal at large settings; at +0.7 Hz inside a feedback loop, the manual’s single most “evolving industrial” trick.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Freq Shift+</code>, added in Bitwig 5.3, is a <b>frequency</b> shifter: it moves every partial of the input by a fixed offset in hertz. That one word — hertz, not semitones — changes everything. A harmonic series at 100, 200, 300 Hz shifted up by 7 Hz lands at 107, 207, 307: the spacing in hertz survives, but the whole-number ratios that made it harmonic are gone. The output is inharmonic <em>by construction</em>.</p>
+  <p>The clean mental picture: <a href="pitch-shift.html">Pitch Shift</a> stretches the ruler, keeping every proportion; Freq Shift+ slides the ruler sideways, keeping every distance and breaking every proportion.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Freq Shift+</code> → <code>Audio Out</code>. At zero shift, nothing happens.</li>
+    <li>Push the shift to a few hundred hertz. The saw is now struck metal — same energy, no harmony left in it.</li>
+    <li>Come back to +1 Hz and blend some dry signal alongside (<a href="blend.html"><code>Blend</code></a>): every partial beats against its unshifted self exactly once per second — the whole spectrum slowly churning.</li>
+    <li>Try a negative shift. The metal falls instead of rises.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Freq Shift+","c":"pit"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Frequency shifting is single-sideband ring modulation. Multiply a signal by a sine at some carrier frequency — <a href="sum-product.html">Product</a> will happily do it — and every partial splits into <em>sum</em> and <em>difference</em> sidebands: partial plus carrier and partial minus carrier, both at once. A frequency shifter performs that multiplication but keeps one sideband, rejecting the mirror by way of a Hilbert transform — the phase-splitting trick The Grid exposes raw in the <a href="dome.html">Dome</a> module. Result: every partial moved by exactly the shift amount, nothing doubled, nothing mirrored.</p>
+  <p>Why that breaks harmony: harmonic sounds have partials at whole-number multiples of a fundamental, and multiplication preserves such ratios while addition does not. 107, 207, 307 are multiples of nothing useful — 107:207 is almost but not quite an octave, so shifted material doesn’t just sound wrong, it <em>beats</em> and grinds at every near-interval. The wrongness has a gradient, too: +7 Hz moves a 100 Hz partial by seven percent and a 3 kHz partial by a fraction of a percent — violently detuned at the bottom, barely touched on top, unscrewed from the floor up.</p>
+  <p>Two working registers follow. <b>Large shifts</b> (tens to hundreds of hertz) turn anything — saws, choirs, field recordings — bell-metallic in one move. <b>Small shifts</b> (0.1–5 Hz) barely move pitch; they rotate every partial’s phase relationship continuously, forever — against a dry copy or inside a feedback loop, perpetual motion by mathematics rather than by modulation. The shift amount is also a <b>signal-rate control input</b>: an LFO through zero reverses the motion on the fly; audio in makes the shifter a sideband-spraying modulator in its own right.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Shift (Hz)</td><td>Offset applied to all partials; negative shifts fall</td><td>0.1–5 Hz in loops; 50–500 Hz for bells</td></tr>
+    <tr><td>Control input</td><td>Signal-rate modulation of the shift amount</td><td>Slow LFO through zero to reverse the spiral</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The headline act is Feedback Furnace. The loop runs <code>Sum</code> → <a href="long-delay.html">Long Delay</a> (~350 ms) → High-pass (<a href="one-pole-filters.html">DC-block</a>) → <b>Freq Shift+ at +0.7 Hz</b> → <a href="wavefolder.html">Wavefolder</a> → <a href="svf.html">SVF</a> bandpass → <a href="attenuate.html">Attenuate</a> (0.80) → back to <code>Sum</code>. Every generation re-enters 0.7 Hz higher, so the entire spectrum creeps upward a couple of hertz per second — continuously, inharmonically, never arriving. The bandpass fades partials as they climb out of its window while new energy enters below: an auditory barber pole, the spiral that never reaches the top. Loop work means <a href="concept-feedback.html">loop discipline</a> — the furnace’s Attenuate, DC-block, and <a href="saturator.html">Saturator</a> ceiling are not optional.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Long Delay","c":"dly"},{"n":"Freq Shift+ 0.7Hz","c":"pit"},{"n":"Wavefolder","c":"shp"},{"n":"Attenuate · 0.8","c":"utl"}]'></div>
+  <p>Outside the loop it is the instant trouble layer: take any polite source, shift it a few hundred hertz, tuck it behind the bed — the ring-modulation aesthetic of Rust Choir (sum-and-difference partials no scale contains) from one module and one knob, mirror sideband already removed.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Through-zero spirals.</b> A looping <a href="segments.html">Segments</a> sweeping the shift from −1 to +1 Hz over minutes makes the furnace inhale and exhale — rising smear, stillness at the zero crossing, falling smear. The most organic gesture a feedback patch can make.</p>
+  <p><b>Counter-rotating stereo.</b> <a href="stereo-split-merge.html">Stereo Split</a>, shift left +0.4 Hz and right −0.4 Hz, merge. The two channels churn in opposite directions — enormous slow width. Decorrelation this deep deserves a mono check (<a href="concept-metering.html">metering</a>).</p>
+  <p><b>Downward into the floor.</b> Large negative shifts crowd low partials toward 0 Hz, where they become subsonic beating and DC-adjacent weight. Follow with a High-pass unless shaking the floor is the assignment.</p>
+  <p><b>Choosing the sibling.</b> Musical intervals, shimmer, octave ghosts: <a href="pitch-shift.html">Pitch Shift</a>. Motion, metal, and spectra that refuse to resolve: Freq Shift+. When a patch needs both, shift pitch first and frequency second — metallizing the shimmer works; shimmering the metal re-harmonizes nothing.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (single-sideband frequency shifter, added 5.3)</li>
+    <li><b>Key controls</b> — shift amount in Hz, signal-rate control input</li>
+    <li><b>Sounds like</b> — A bell foundry riding an escalator that never reaches the top</li>
+    <li><b>Pairs with</b> — <a href="long-delay.html">Long Delay</a>, <a href="dome.html">Dome</a>, <a href="pitch-shift.html">Pitch Shift</a>, <a href="sum-product.html">Product</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="pitch-shift.html">← Pitch Shift</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="blend.html">Blend →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

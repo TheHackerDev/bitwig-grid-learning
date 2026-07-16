@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sum / Product — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Sum / Product in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Sum / Product</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Two arithmetic modules with outsized consequences: <code>Sum</code> adds signals — which is mixing — and <code>Product</code> multiplies them — which, between two oscillators, is ring modulation, the fastest route to inharmonic industrial metal in The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Sum</code> outputs A plus B; <code>Product</code> outputs A times B. The physical intuitions differ usefully. Addition is two conveyor belts merging: everything that was on either belt arrives at the output, coexisting. Multiplication is two gears meshing: the output motion depends on both wheels at once, and what comes out is something neither gear was carrying alone.</p>
+  <p>Between them they cover the two ways signals can meet — side by side, or entangled.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, add two <a href="sine.html"><code>Sines</code></a>. Leave A at the root; push B to roughly 2.76 times the root’s frequency — a <a href="transpose.html"><code>Transpose</code></a> of about +17.6 semitones.</li>
+    <li>Both into <code>Product</code>, Product into <code>Audio Out</code>.</li>
+    <li>Hold a low note. That clang — partials no scale contains — is ring modulation, and the beginning of the Rust Choir recipe.</li>
+    <li>Now detune B slowly. The whole spectrum slides inharmonically, like stressed metal changing pitch under load.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine A · root","c":"osc"},{"n":"Product","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Sine B · +17.6 st","c":"osc","to":1,"port":"input 2","label":"ring mod"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Sum is mixing, with the bookkeeping visible.</b> Everything a <a href="mixer.html">Mixer</a> does starts here — a Mixer is Sum with faders. Levels stack toward and past the nominal ±1, and phase decides the details: identical signals double, opposite signals cancel, and two sines a few hertz apart alternate between the two — that slow beating is summation audibly at work. One quiet trap: DC offsets add exactly like audio, so summing offset-carrying sources (or careless <a href="value.html">Value</a> constants) silently eats headroom — a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz clears it.</p>
+  <p><b>Product makes new frequencies.</b> Multiply two sines at f₁ and f₂ and the output contains the sum and difference frequencies — and, with two bipolar signals, <em>neither original</em>. A 200 Hz sine times a 553 Hz sine yields 353 Hz and 753 Hz: two partials that were in neither input. This is ring modulation. Feed it complex signals and every partial of A multiplies against every partial of B — spectra do not add, they combinatorially explode.</p>
+  <p>The tuning of the pair decides the character. Harmonic partners land politely: 200 × 400 Hz gives 200 and 600 Hz, still on the harmonic grid. Awkward ratios — 1:1.41, 1:2.76 — scatter sums and differences off any scale, and that off-grid spectrum is precisely what reads as foundry, transformer, stressed steel. Choose the ratio like a color.</p>
+  <p>Speed reframes everything, as usual in The Grid: multiplication by a slow unipolar signal is tremolo and enveloping — the ergonomic version of that job is <a href="amplify.html">Amplify</a> — while multiplication at audio rate is timbre. Same module, one continuum.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p><b>Product builds the trouble layer.</b> Rust Choir is the reference: two Sines at 1:2.76 through Product, into <a href="vowels.html">Vowels</a> for the haunted-announcement formants, over a dark sawtooth body. The manual’s tuning doctrine — consonant foundation, inharmonic trouble on top — is easiest to satisfy with exactly this module. Ring-modulating unlike materials works too: hum against <a href="noise.html">noise</a>, a drone against its own delayed self.</p>
+  <p><b>Sum is the feedback junction.</b> In Feedback Furnace, Sum is the loop’s injection point — the node where the quiet <a href="union.html">Union</a> seed and the returning, transformed loop signal meet before entering the <a href="long-delay.html">Long Delay</a>. A bare two-input add is the cleanest possible fitting for the most sensitive joint in the patch (see <a href="concept-feedback.html">feedback</a>).</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Morph ring mod into AM.</b> Add a constant to one leg — a <a href="bias.html">Bias</a> before one Product input. As the offset grows, the carrier reappears alongside the sidebands: a continuous morph from full ring modulation to ordinary tremolo-like AM. One slow modulator on that Bias is a “how alien is the metal” macro.</p>
+  <p><b>Self-multiplication.</b> A signal times a delayed copy of itself (through a <a href="long-delay.html">Long Delay</a>) generates interference products that track the material — evolving self-similar grit that no fixed second oscillator can imitate.</p>
+  <p><b>Subsonic differences.</b> Multiply two sines 0.5 Hz apart and the difference partial lands at 0.5 Hz — below hearing, but it emerges as a slow throb in level. Product can manufacture its own LFO from the tuning of its inputs.</p>
+  <p><b>Gate arithmetic.</b> On unipolar gates, multiplication is logical AND — both high, or nothing. The <a href="logic-family.html">logic family</a> does this with proper gate semantics, but knowing Product can stand in explains many classic patches.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Math modules (add; multiply)</li>
+    <li><b>Key controls</b> — none to speak of; the patching and the tuning ratio are the controls</li>
+    <li><b>Sounds like</b> — Sum: the layers side by side. Product: bell metal from a power station</li>
+    <li><b>Pairs with</b> — <a href="sine.html">Sine</a>, <a href="amplify.html">Amplify</a>, <a href="vowels.html">Vowels</a>, <a href="long-delay.html">Long Delay</a>, <a href="mixer.html">Mixer</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="shift-register.html">← Shift Register</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="logic-family.html">Sample / Hold · Latch · logic gates →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

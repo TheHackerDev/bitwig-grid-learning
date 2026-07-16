@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Transfer in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Transfer</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Every waveshaper in this chapter is a fixed curve. Transfer hands you the pencil: draw the transfer function yourself, and build the distortion law the family forgot to include.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Transfer</code> is a waveshaper whose transfer curve is freely drawable in a curve editor — you draw the distortion law. Every other shaper is an off-the-shelf die that stamps waveforms into one fixed shape; Transfer is the machine shop where you cut your own die.</p>
+  <p>That makes it the right place to learn to read curves — the literacy behind every module in this section.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Transfer</code> → <code>Audio Out</code>, with a <a href="scopes.html"><code>Spectrum</code></a> and an Oscilloscope after it. Hold a note.</li>
+    <li>Start from a straight diagonal — the identity: the analyzer shows one spike.</li>
+    <li>Bend the line into a gentle S and watch low odd harmonics appear: you have drawn a saturator.</li>
+    <li>Make the curve turn back downward near its ends — a fold — and it clangs. Draw stairs and it grits. Every shaper in the chapter, one pencil.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Read the editor like a map. The horizontal axis is the incoming sample’s value across The Grid’s nominal −1…+1 range; the vertical axis is what goes out. The module applies the mapping to every sample, with no memory and no filtering — why waveshapers respond instantly, cost almost nothing, and read entirely from their shape:</p>
+  <p><b>A straight diagonal</b> is a wire — steeper means gain, shallower attenuation. <b>An S-curve</b> is saturation: linear middle so quiet material passes clean, flattening ends so peaks compress — low odd harmonics, <a href="saturator.html">Saturator</a>, <a href="heat.html">Heat</a>, and <a href="push.html">Push</a> country. <b>A flat top</b> is hard clipping, <a href="hard-clip.html">Hard Clip</a>’s buzzy odd-harmonic wall. <b>A curve that reverses direction</b> folds peaks back — <a href="wavefolder.html">Wavefolder</a>’s clangorous upper harmonics, moving with input level. <b>Stairs</b> quantize (<a href="quantizer.html">Quantizer</a>); <b>dense teeth</b> scatter (<a href="shred.html">Shred</a>).</p>
+  <p>Then the symmetry rule: a point-symmetric curve — the negative half mirroring the positive — generates odd harmonics only. Break the symmetry and even harmonics appear, the octave-flavored warmth of asymmetric circuits; so does a DC offset (an average pushed off zero), so an asymmetric curve wants a one-pole <a href="one-pole-filters.html">High-pass</a> after it. <a href="rectifier.html">Rectifier</a> is this rule at its extreme.</p>
+  <p>Finally, drive: the curve is fixed and input level chooses which stretch the waveform visits, so an <a href="amplify.html">Amplify</a> before Transfer is a timbre knob. Draw the action where the signal actually lives — a fold at the outer edges never fires on a half-scale signal; a wrinkle near zero colors even quiet passages.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Two curves earn permanent residency. The <em>almost-clean</em> curve — a diagonal with one soft asymmetric shelf — is a signature bed coloration: even-harmonic glow no stock module matches. The <em>two-stage</em> curve — an S through the middle with small folds at the very ends — is a saturator that clangs only when a swell reaches the top of its range. Wire that swell to the brain — a looping <a href="segments.html">Segments</a> arc into the input Amplify, Rust Choir’s folder trick — and intensity arrives only at the moments you chose.</p>
+  <p>Transfer completes The Grid’s drawn family: <a href="scrawl.html">Scrawl</a> draws the waveform, Segments draws the envelope, Transfer draws the distortion law. Like its siblings it is also available inside the Filter+ and Sweep devices, so a curve designed in a patch can graduate to any track.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Bias as dynamic asymmetry.</b> Instead of drawing asymmetry, push the signal off-center with a <a href="bias.html">Bias</a> before a symmetric curve: the waveform rides a lopsided stretch of it, and modulating the Bias slowly makes even-harmonic content a moving quantity. Keep the High-pass after — a moving offset is otherwise an infrasonic swell.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Bias","c":"utl"},{"n":"Transfer","c":"shp"},{"n":"High-pass","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.03 Hz","c":"mov","to":1,"port":"offset","label":"slow tilt"}'></div>
+  <p><b>A waveform designer, once removed.</b> With a full-scale sine at the input, the output is your curve traced at sine speed — a cousin of Scrawl, except that any level or bias change re-draws the waveform live.</p>
+  <p><b>Know when to stop drawing.</b> When you want overtones dialed rather than sketched, <a href="cheby.html">Cheby</a> has the exact polynomials built in; for quick response-curve jobs on control cables, <a href="bend-pinch.html">Bend / Pinch</a> is less to manage. Transfer is both ideas with total freedom.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (drawable transfer curve)</li>
+    <li><b>Key controls</b> — the curve itself; input drive via <a href="amplify.html">Amplify</a>; a High-pass after asymmetric shapes</li>
+    <li><b>Sounds like</b> — Whatever the pencil says: wire, warmth, clang, or stairs</li>
+    <li><b>Pairs with</b> — <a href="scrawl.html">Scrawl</a>, <a href="cheby.html">Cheby</a>, <a href="bias.html">Bias</a>, <a href="wavefolder.html">Wavefolder</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="bit-8.html">← Bit-8</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="lfo.html">LFO →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

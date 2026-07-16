@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Formant — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Formant in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Formant</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Formant squeezes the waveform so it repeats several times inside every cycle: the spectrum’s peak climbs while the pitch stays bolted down. Vowels without a filter — the module of the industrial moan.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>First, the term. A <b>formant</b> is a resonant fingerprint that stays put while pitch moves. Your vocal cords set the pitch; the shape of your mouth sets which frequency regions ring — the vowel. Sing “oo” on a low note and a high one: the pitch changes, the vowel does not, because the resonances never moved. Machines have them too — a fan’s body colors its hum the same way at any motor speed.</p>
+  <p><code>Ø Formant</code> builds that pitch-independent peak by pure phase math: it compresses a phase ramp so the waveform it drives completes several copies within each cycle. (See <a href="concept-phase.html">Phase is time</a> for why warping the read warps the tone.)</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="phasor.html"><code>Phasor</code></a> (pitch-tracked) → <code>Ø Formant</code> → the phase input of a <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Raise the formant amount slowly: a resonant peak climbs out of the tone — “oo” leaning toward “ee,” then toward metal — while the note’s pitch stays fixed.</li>
+    <li>Add a <code>Spectrum</code> and watch: the fundamental parks; the energy bump slides.</li>
+    <li>Modulate the amount from an <a href="lfo.html">LFO</a> at 0.02 Hz through an <a href="attenuate.html">Attenuate</a>. That is the moan.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Pitch is repetition rate. The ear assigns pitch to how often the whole pattern repeats — the outer cycle — while the spectrum’s bumps come from what happens inside it. Ø Formant leaves the outer rate alone (the ramp still wraps once per cycle) but runs the read faster within it, so the driven waveform completes two, three, four copies per period. Those compressed copies concentrate energy around a multiple of the fundamental: a peak that slides as the compression changes, exactly like a vowel changing over a held note. This is the mechanism behind classic formant and phase-distortion synthesis. Non-integer compression parks the peak <em>between</em> harmonics — buzzier, more vocal, more haunted-PA.</p>
+  <p>The seam deserves respect: squeezing copies into a cycle can leave the last one cut off where the cycle restarts, and that hard edge reads as brightness — or, pushed far, as buzz. If the edge bites, keep amounts moderate, smooth the ramp with <a href="phase-lag.html">Ø Lag</a>, or gate the cycle with a <a href="window.html">Window</a>.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The vowel-like industrial moan is the assignment: park a static oscillator — a Sine or a dark <a href="wavetable.html">Wavetable</a> — and sweep the formant amount over 30–60 seconds. It is the oscillator-side sibling of the <a href="vowels.html">Vowels</a> filter that Rust Choir morphs: Vowels imposes formants by filtering what exists; Ø Formant builds them into the read itself. Aim it at the body or trouble layer; leave the Sub foundation alone.</p>
+  <p>Cross-couple it for machinery that seems to strain: a <a href="follower.html">Follower</a> on the bed layer, through an Attenuate, into the formant amount — the drone opens its vowel when it swells, like a motor changing tone under load.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Two formants beat one.</b> Real vowels are defined by two or three resonance peaks. Layer two oscillators with different formant amounts — or pair Ø Formant with Vowels — and the “voice” stops being a cartoon.</p>
+  <p><b>Audio-rate formant modulation</b> pushes into hard phase-distortion snarl: the peak stops being a vowel and becomes a tearing edge. Start from tiny depths; this escalates quickly.</p>
+  <p><b>Warp stacking.</b> Formant into <a href="phase-mirror.html">Ø Mirror</a> or after <a href="phase-skew.html">Ø Skew</a> yields hybrid reads — compressed, folded, leaning. Order matters; audition both directions.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (in-cycle compression; formant shift)</li>
+    <li><b>Key controls</b> — the compression amount (how many copies per cycle)</li>
+    <li><b>Sounds like</b> — A vowel sliding over a bolted-down pitch; the factory PA clearing its throat</li>
+    <li><b>Pairs with</b> — <a href="vowels.html">Vowels</a>, <a href="sine.html">Sine</a>, <a href="wavetable.html">Wavetable</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-wrap.html">← Ø Wrap</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-sinemod.html">Ø Sinemod →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADSR — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on ADSR in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>ADSR</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">ADSR is the classic four-stage envelope — the contour a note traces from key-down to silence. Drone work uses the same four letters at geological speed, so sounds don’t start and stop; they arrive and recede.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>An envelope generator produces a one-shot control shape in response to a <b>gate</b> — the signal that says “a note is being held.” Where an <a href="lfo.html">LFO</a> cycles forever, an envelope answers your playing: gate opens, the shape rises; gate closes, the shape falls back to zero and waits. Patched to an <a href="amplify.html">Amplify</a> it shapes loudness; to a filter, brightness — note by note.</p>
+  <p><code>ADSR</code> is the four-stage classic. <b>Attack</b> is the climb time from silence to peak once the gate opens. <b>Decay</b> is the fall time from that peak down to the <b>Sustain</b> level — which is a level, not a time: the envelope parks there for as long as the gate stays open. <b>Release</b> is the fall time to zero once the gate closes. A machine’s power cycle: spin-up, settle to working speed, run, coast down.</p>
+  <p>The Grid’s ADSR adds three things: a gate input <a href="concept-pre-cords.html">pre-corded</a> to the note gate, so it works the instant you place it; a model selector — Analog, Relative, Digital; and a second output, <b>Bias Out</b>, an offset copy that centers around zero during sustain.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Patch <code>Sawtooth</code> → <code>Low-pass MG</code> → <code>Amplify</code> → <code>Audio Out</code> in a <code>Poly Grid</code>; hold a note.</li>
+    <li>Add <code>ADSR</code> and cable it to the Amplify’s control input. No gate cable needed — the pre-cord supplies the note.</li>
+    <li>Play a few notes at the default settings — the four stages doing their usual percussive job.</li>
+    <li>Now set Attack 4 s, Sustain full, Release 10 s — Foundry Bed’s values. The drone fades in like machinery coming online and takes ten seconds to leave the room.</li>
+    <li>Send the same envelope through an <a href="attenuate.html"><code>Attenuate</code></a> (~25%) into the filter cutoff: brightness now arrives with the swell.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Attack</td><td>Time from gate-on up to the peak</td><td>2–8 s</td></tr>
+    <tr><td>Decay</td><td>Time from the peak down to sustain</td><td>Irrelevant at full sustain</td></tr>
+    <tr><td>Sustain</td><td>Level held while the gate stays open</td><td>Full</td></tr>
+    <tr><td>Release</td><td>Time from gate-off down to zero</td><td>4–20 s</td></tr>
+  </table>
+  <p>With sustain at maximum there is nothing left to decay across — that stage quietly retires. And the envelope never decides how long a note lasts; the gate does. In drone practice the gate is a held or latched note lasting minutes, so the ADSR shapes exactly two moments: the entrance and the exit.</p>
+  <p>The three models differ in how the stages curve and how a retriggered envelope picks up — subtle at percussive settings, obvious when the attack is six seconds long. Audition all three; at drone durations you are choosing between kinds of glide.</p>
+  <p><b>Bias Out</b> is the sleeper feature. It carries the envelope shifted so the sustain plateau sits exactly at zero: while the note holds it outputs nothing; around the transitions it moves. That is a ready-made <em>bipolar</em> modulation source locked to note timing. Through a small <a href="attenuate.html">Attenuate</a> into oscillator pitch, each note settles into tune as it blooms; into a delay or space send — inverted if the direction is wrong — the room swells exactly as the note lets go.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Low-pass MG","c":"fil"},{"n":"Amplify","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"ADSR · A4s R10s","c":"mov","to":2,"port":"gain","label":"amp"}'></div>
+  <p>Foundry Bed puts the ADSR on the output Amplify at A 4 s / S full / R 10 s, and that one choice separates a drone from a test tone: nothing industrial switches on instantly. Past a couple of seconds, articulation becomes staging — the sound is walked in, held, and walked out.</p>
+  <p>Long releases are a free crossfader: in a <a href="poly-grid.html">Poly Grid</a> each voice carries its own envelope, so the old voice’s ten-second release keeps sounding under the new voice’s slow attack — note changes become tectonic crossfades.</p>
+  <p>And one envelope can run the whole entrance: attenuated copies into cutoff, into the drive of a <a href="wavefolder.html">Wavefolder</a> (via the Amplify feeding it), into a space send — the machine warms up as one system.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Gate abuse.</b> The gate input takes any gate, not just notes: a slow square from an LFO turns the ADSR into a cycling rise-and-fall with independently sculpted halves; a <a href="chance.html">Chance</a>-thinned gate stream gives soft-edged random duty cycles.</p>
+  <p><b>Retrigger discipline.</b> Whether a new gate restarts from zero or picks up from the current level — which varies with the model — decides whether note changes chop your drone or fold into it. Test legato playing before a long take.</p>
+  <p><b>Envelopes are signals.</b> Everything in The Grid runs at audio rate, so an envelope can waveshape: feed the gate fast pulses and treat the output as audio.</p>
+  <div class="gotcha"><b>Gotcha</b> — Voices in release are still voices: with 20-second releases and busy playing they pile up, voice stealing clips tails, CPU climbs. A held drone note never triggers this; played material wants more voices or shorter releases.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Envelope module (gated four-stage modulation source)</li>
+    <li><b>Key controls</b> — attack, sustain, release, model selector, Bias Out</li>
+    <li><b>Sounds like</b> — Nothing itself; it is the entrance and the exit of everything</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="attenuate.html">Attenuate</a>, <a href="ad-ar.html">AD / AR</a>, <a href="segments.html">Segments</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="dice.html">← Dice</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="ad-ar.html">AD / AR →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

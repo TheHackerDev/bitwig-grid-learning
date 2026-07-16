@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transpose — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Transpose in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span></p>
+    <h1>Transpose</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">One pitch cable in, the same cable shifted by a fixed musical interval out. Fan a few of these from one source and a single note becomes a chord — the cheapest, most dependable harmony in The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Transpose</code> shifts a pitch signal by a chosen number of semitones and octaves. Think of a gear train: one input shaft, several output gears, each locked to its own fixed ratio. Whatever speed the input turns — whatever note arrives — every output holds its ratio to it. A musical interval <em>is</em> a frequency ratio, and Transpose is the gearbox that enforces one.</p>
+  <p>It moves pitch <em>signals</em>, not audio: instructions to oscillators, not sound itself. Shifting already-rendered audio is <a href="pitch-shift.html">Pitch Shift</a>’s job.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="sine.html"><code>Sine</code></a> → <code>Mixer</code> → <code>Audio Out</code>.</li>
+    <li>Add a second Sine into the Mixer.</li>
+    <li>Add <code>Transpose</code>, set to +7 semitones, cabled into the second Sine’s pitch input.</li>
+    <li>Hold a low note: root plus perfect fifth, two notes moving as one.</li>
+    <li>Try +12, then −12, then +1. The first two disappear into the root; the last one fights it. That difference is the next section.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Pitch In","c":"pit"},{"n":"Transpose +7","c":"pit","k":"pitch"},{"n":"Sine B","c":"osc","k":"pitch"},{"n":"Mixer","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Pitch in The Grid is logarithmic — 0.1 per octave (<a href="concept-pitch-calibration.html">Pitch calibration</a>) — so <em>adding</em> a constant to the cable <em>multiplies</em> every frequency downstream by a fixed ratio. Transpose adds in semitone-sized units so you never touch the decimals. Which intervals to add is theory, and drone builders need surprisingly little of it:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>+12 / −12 semitones</td><td>Octave — ratio 2:1, landing on the root’s own harmonics</td><td>Sheen above, weight below; always safe</td></tr>
+    <tr><td>+7 semitones</td><td>Perfect fifth — near 3:2, reinforcing the third harmonic</td><td>The bedrock partner; Foundry Bed’s quiet pulse</td></tr>
+    <tr><td>+5 semitones</td><td>Perfect fourth — near 4:3</td><td>Softer, hollower bedrock</td></tr>
+    <tr><td>±1, ±2, ±6 semitones</td><td>Seconds and the tritone — no shared harmonics to hide in</td><td>Tension layers; keep the fader low</td></tr>
+    <tr><td>+17.6 semitones</td><td>A 1:2.76 frequency ratio — inharmonic on purpose</td><td>Rust Choir’s ring-mod partner</td></tr>
+  </table>
+  <p>Octaves and fifths sound like <em>more of the same note</em> because their ratios land on the root’s harmonic series; the ear files them as reinforcement, not harmony. Everything else adds partials the series does not predict and reads as a second voice, a rub, or — pushed far enough — machinery. Industrial tuning is the deliberate split: consonant bedrock underneath, inharmonic trouble on top.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p><b>The interval stack.</b> One pitch source — <a href="pitch-in.html">Pitch In</a>, <a href="pitch.html">Pitch</a>, or <a href="root-key.html">Root Key</a> — fanned into parallel Transposes at root, +7, +12, −12, each feeding its own oscillator. That is the manual’s consonant foundation from a single cable, and the whole stack retunes when you change only what feeds it.</p>
+  <p><b>Foundry Bed’s fifth.</b> The first recipe runs a <a href="pulse.html">Pulse</a> through Transpose +7, mixed quiet. A fifth at low level does not read as a second note; it reads as <em>size</em>.</p>
+  <p><b>Tectonic Drift’s anchor.</b> Root Key → Transpose −24 → a static <a href="sub.html">Sub</a> voice, two octaves under the generative drift. Degrees and roots decide the harmony; Transpose decides the register it lives in.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Ratio dialing with fractional semitones.</b> A target frequency ratio <em>r</em> is 12 × log₂(<em>r</em>) semitones; 2.76 comes out at +17.6, which is exactly how Rust Choir tunes its ring-mod pair without doing frequency math at the oscillators. Fractional transposition is the honest way to be precisely inharmonic — and precisely repeatable.</p>
+  <p><b>Order matters around Scale.</b> Transpose <em>before</em> <a href="scale.html">Scale</a> gets quantized afterward — you stay in key. Transpose <em>after</em> Scale shifts the already-quantized result and can leave the key: parallel planing, a deliberate outside color. Choose on purpose.</p>
+  <p><b>Cents versus Hz for beating.</b> An interval offset beats faster the higher the pitch, because the ratio scales with it; a fixed Hz offset at the oscillator beats at the same rate everywhere. Use Transpose for intervals, and the oscillator’s Hz detune (see <a href="sine.html">Sine</a>) for the constant mechanical throb.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch utility (interval shifter)</li>
+    <li><b>Key controls</b> — semitones, octaves</li>
+    <li><b>Sounds like</b> — nothing alone; it is the space between two copies of one note</li>
+    <li><b>Pairs with</b> — <a href="pitch-in.html">Pitch In</a>, <a href="root-key.html">Root Key</a>, <a href="scale.html">Scale</a>, <a href="sub.html">Sub</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="pitch.html">← Pitch</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="zero-crossings.html">Zero Crossings →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

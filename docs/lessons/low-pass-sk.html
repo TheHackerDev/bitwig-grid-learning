@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-pass SK — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Low-pass SK in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>Low-pass SK</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Sallen-Key: MS-20 flavor, rebuilt in The Grid. Feed it politely and it is a dark, dependable low-pass; feed it hard and it bites back. Industrial patching keeps it fed.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Low-pass SK</code> is a Sallen-Key filter — the circuit family behind the Korg MS-20’s famously aggressive tone. Its defining behavior is that it bites and distorts when pushed: the distortion lives <em>inside</em> the filter, and how hard the signal hits it is as much a tone control as the cutoff knob.</p>
+  <p>Picture a steam pipe that already whistles. Ease more pressure through it and the whistle hardens; keep going and the pipe itself starts to rattle. That transition — from filtered to fighting back — is the SK’s home register, and the reason this manual calls it the industrial favorite.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> into <code>Low-pass SK</code> into <code>Audio Out</code>, cutoff down around 250 Hz. Hold a low note: a dark, well-mannered bed.</li>
+    <li>Insert an <a href="amplify.html"><code>Amplify</code></a> between the saw and the filter, and raise its gain. Same cutoff — but the tone grows an edge, then teeth.</li>
+    <li>Raise resonance to around 40% and push the gain again: the peak tears instead of whistling.</li>
+    <li>Back the gain off to taste. You now have two tone controls, and the second one is loudness.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Low-pass SK","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Segments · loop","c":"mov","to":1,"port":"gain","label":"drive arc"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A clean filter treats level as irrelevant: twice the input, twice the output, same shape. The SK does not. Its stages saturate as the input rises, generating harmonics inside the filter itself, and its resonance interacts with that saturation — at high drive the peak compresses and tears rather than ringing politely. At low level it is simply a good dark low-pass; the character only wakes up when you lean on it.</p>
+  <p>This is the general lesson SK teaches best: <b>for aggressive filters, input level is timbre.</b> Patch an Amplify ahead of the filter and treat its control input as a first-class synthesis parameter — the anger knob. Note that modulating drive is not the same as modulating output volume: the nonlinearity converts level into <em>spectrum</em>, so a drive swell reads as the sound hardening, not just getting louder. (Some loudness rides along; trim after the filter with an <a href="attenuate.html">Attenuate</a>.)</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Cutoff</td><td>Where the roll-off begins</td><td>200–400 Hz for dark bodies</td></tr>
+    <tr><td>Resonance</td><td>Edged, bitey emphasis that interacts with drive</td><td>20–50%; re-judge after drive changes</td></tr>
+    <tr><td>Input level (upstream Amplify)</td><td>Clean, to edge, to snarl — the real character knob</td><td>Modulate it; that is the point</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Rust Choir gives SK its canonical job: <code>Sawtooth</code> (root, −12) into <code>Low-pass SK</code> at a dark ~250 Hz — the body under the ring-mod metal. The insight: dark does not have to mean dull. Close a clean filter to 250 Hz and the layer vanishes into mud; close an SK there with a little drive and it stays present — the bite generates low-level grit that reads as texture rather than treble. A dark body that is still alive is the SK specialty, and it often saves you a separate shaper stage.</p>
+  <p>For long-form intensity, put the drive on a drawn curve: a looping <a href="segments.html">Segments</a> over minutes into the drive Amplify, and the bed hardens and relents on an arc — the move Rust Choir makes on its <a href="wavefolder.html">Wavefolder</a>, applied one stage earlier. Among the character low-passes: <a href="low-pass-mg.html">MG</a> rounds, <a href="low-pass-ld.html">LD</a> sings, SK roughs.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Torn sweeps.</b> With resonance and drive both up, the peak and the distortion fight; cutoff sweeps break up vocally instead of whistling. Powerful and quick to turn caricature — small modulation depths.</p>
+  <p><b>Degeneration by loop.</b> SK inside a <a href="long-delay.html">Long Delay</a> feedback loop adds grit on every pass, so the loop dirties as it ages — deliberate decay. Keep the <a href="saturator.html">Saturator</a> ceiling in place and the loop gain modest (<a href="concept-feedback.html">feedback discipline</a>); compounding saturation escalates.</p>
+    <p><b>Protect the foundation.</b> Keep the <a href="sub.html">Sub</a> out of the SK path (split with <a href="crossover.html">Crossover-2</a>). Grit on the sub layer reads as a broken woofer, not as menace.</p>
+  <p><b>Name the anger knob.</b> Map the drive Amplify to a remote control. Months later, one labeled knob that makes the drone angrier is worth more than any preset.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (Sallen-Key low-pass)</li>
+    <li><b>Key controls</b> — cutoff, resonance, input drive via upstream Amplify</li>
+    <li><b>Sounds like</b> — A whistling pipe pushed until the pipe itself rattles</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="sawtooth.html">Sawtooth</a>, <a href="low-pass-mg.html">Low-pass MG</a>, <a href="segments.html">Segments</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="low-pass-mg.html">← Low-pass MG</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="one-pole-filters.html">Low-pass / High-pass (one-pole) →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

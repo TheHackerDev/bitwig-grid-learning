@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bend / Pinch — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Bend / Pinch in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Bend / Pinch</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Response-curve shapers for control signals: <code>Bend</code> and <code>Pinch</code> remap how a modulator’s values are distributed without touching its rate or range. Same LFO, entirely different feel — this is where you edit the personality of motion.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Bend</code> curves a signal’s response toward one end — values spend more of their travel low and rush through the top, or the reverse. <code>Pinch</code> squeezes the response around the middle or the extremes, an S-curve and its inverse. Both are transfer curves aimed at control signals rather than audio.</p>
+  <p>The industrial analogy is exact: a camshaft. The motor turns at one steady rate, but the cam lobe’s <em>profile</em> decides what the follower does — long dwell, sudden lift, gentle return. Bend and Pinch grind a new lobe for any modulator without changing the motor.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Take the standard breathing patch: <a href="lfo.html"><code>LFO</code></a> at 0.05 Hz → <a href="attenuate.html"><code>Attenuate</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> cutoff.</li>
+    <li>Insert <code>Bend</code> between the LFO and the Attenuate. Curve it so the output hugs the bottom: the filter now idles closed for most of each cycle, then flares open briefly.</li>
+    <li>Flip the curve the other way: mostly open, with occasional dips into darkness. Same rate, same depth, opposite temperament.</li>
+    <li>Swap in <code>Pinch</code> and listen to the motion hesitate around the middle or snap between extremes, depending on direction.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Both modules apply a fixed shaping function, sample by sample: every input value maps to a curved output value, endpoints staying put. Because the curve is flat in some regions and steep in others, the output <em>lingers</em> where the curve is flat and <em>rushes</em> where it is steep — which the ear hears as timing and character, even though only values were remapped.</p>
+  <p>That gives you a rule for choosing tools: <b>when motion has the right speed but the wrong feel, reach for a curve, not a rate.</b> An LFO that should feel like strain-then-release does not need to be faster; it needs to dwell low and spike. An envelope that feels too even wants its contour curved, not its times redrawn. And one modulator fanned to two destinations — one direct, one through Bend — yields related-but-different motion, organic complexity at the price of one module.</p>
+  <p>Mathematically this is the same act as waveshaping audio (<a href="transfer.html">Transfer</a> is the drawable cousin); aimed at slow signals it shapes gesture instead of tone.</p>
+  <div class="tip"><b>Tip</b> — Bend and Pinch are Level utilities, so the <b>Stereo-ize</b> inspector option applies: the value inverts on the right channel. One curved LFO can hug the floor on the left while pressing the ceiling on the right — decorrelated temperaments from one cable.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The linger-low, spike-high LFO is the signature move: a machine that mostly idles and periodically strains against its mounts. Apply it to folder drive or comb feedback and the drone acquires effort — the impression that pressure builds and vents.</p>
+  <p>Curves also multiply the slow-LFO lattice without multiplying LFOs: give each of an LFO’s destinations its own Bend or Pinch and one clock drives several personalities, cheaper in CPU and patch clutter than more oscillators. On note-timed material, curving an <a href="adsr.html">ADSR</a>’s output reshapes how a swell arrives — the difference between a light fading up and a door slowly opening — without renegotiating attack and release times. For random sources, a slewed <a href="sh-lfo.html">S/H LFO</a> through Pinch becomes drift that prefers the extremes (weather with moods) or the center (stability with excursions).</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Meta-modulation.</b> Modulate the curve amount itself, very slowly. Now the <em>character</em> of a motion evolves — a gesture that is gentle at minute one and clenched at minute four, with the underlying LFO untouched.</p>
+  <p><b>Audio-rate use.</b> Pushed to audio, these are waveshapers: a sine through Pinch grows odd harmonics, through Bend grows asymmetric ones. A legitimate extra distortion flavor, though the dedicated <a href="saturator.html">shaper family</a> gives more control.</p>
+  <p><b>Phase ramps.</b> Curving a 0…1 phase signal warps read timing — but that is precisely the job of <a href="phase-skew.html">Ø Skew</a> and <a href="phase-bend.html">Ø Bend</a>, which are built for wrapping ramps. Use the Ø family on phase, Bend/Pinch on modulation.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Level utilities (response-curve shapers)</li>
+    <li><b>Key controls</b> — curve amount and direction; Stereo-ize option</li>
+    <li><b>Sounds like</b> — Nothing; it is the cam profile on every slow machine in the patch</li>
+    <li><b>Pairs with</b> — <a href="lfo.html">LFO</a>, <a href="adsr.html">ADSR</a>, <a href="attenuate.html">Attenuate</a>, <a href="phase-skew.html">Ø Skew</a>, <a href="segments.html">Segments</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="amplify.html">← Amplify</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="shift-register.html">Shift Register →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

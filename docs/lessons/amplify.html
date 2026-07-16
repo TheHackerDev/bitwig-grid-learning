@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amplify — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Amplify in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Amplify</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Signal times control: <code>Amplify</code> is The Grid’s VCA, the module that makes loudness itself a modulation target. Tremolo, gating, swells, ducking, drive — half of synthesis is deciding how loud something is right now, and this is the module that decides.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Amplify</code> multiplies its input by a control signal. The modular world calls this a VCA — voltage-controlled amplifier — and treats it as sacred for good reason. If <a href="attenuate.html">Attenuate</a> is a valve set by hand, Amplify is the same valve with a machine’s hand on it: an envelope opens it when a note starts, an LFO works it in cycles, a <a href="follower.html">Follower</a> lets one sound work the valve of another.</p>
+  <p>Every synth voice you have ever heard ends in one — something has to turn the sound on and off. The deeper lesson is that the same multiplication, patched elsewhere and driven at other speeds, is also tremolo, gating, ducking, and — fast enough — a timbre generator.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="noise.html"><code>Noise</code></a> → <code>Amplify</code> → <code>Audio Out</code>.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.3 Hz, shallow, into Amplify’s control: a slow throb, like machinery under varying load.</li>
+    <li>Swap the LFO for a <a href="pluck.html"><code>Pluck</code></a> envelope fed by sparse triggers: the hiss becomes struck bursts.</li>
+    <li>Swap again for an <a href="adsr.html"><code>ADSR</code></a>: you have built the output stage of every synthesizer ever made.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Pluck","c":"mov","to":1,"port":"gain","label":"gate"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Multiplication is the whole story (its bare-math sibling is <a href="sum-product.html">Product</a>; Amplify is the ergonomic version with a gain control). What changes everything is the <em>speed</em> of the control signal — one continuum, several names:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Control below ~1 Hz</td><td>Swells, throb, breathing levels</td><td>0.05–0.3 Hz, depth ~10%</td></tr>
+    <tr><td>Control 1–20 Hz</td><td>Tremolo, judder, grain envelopes</td><td>7–12 Hz windows for grain work</td></tr>
+    <tr><td>Control above ~20 Hz</td><td>AM sidebands — new partials, not motion</td><td>Sparingly; see <a href="sum-product.html">Product</a></td></tr>
+    <tr><td>Envelope as control</td><td>The classic VCA: notes start and stop</td><td>ADSR, A 2–8 s, full sustain, R 4–20 s</td></tr>
+  </table>
+  <p>Placement is the second lesson: <b>a VCA in front of a nonlinearity is a timbre control.</b> An Amplify before a <a href="wavefolder.html">Wavefolder</a> or <a href="saturator.html">Saturator</a> converts “louder” into “more harmonics,” because the shaper reacts to how hard it is hit. The manual calls this drive-as-modulation-target, and it is the standard way a drone gets angrier over minutes without anyone touching a drive knob. After the shaper, the same Amplify would only change volume — before and after are different instruments.</p>
+  <div class="tip"><b>Tip</b> — Amplify is a Level utility, so it has the <b>Stereo-ize</b> inspector option: the control inverts on the right channel, so one LFO makes the left swell while the right recedes. Instant seasick width — use small depths.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The recipes lean on Amplify constantly. Foundry Bed ends in an ADSR-driven Amplify — a four-second attack and ten-second release are the drone’s front door and its long goodbye. Machine Room runs a 0.3 Hz LFO at 10% depth into the hum’s Amplify for the load throb, and gates <a href="noise.html">Noise</a> through a Pluck-driven Amplify to strike its clank branch. Grain Static is Amplify at its most elegant: a <a href="window.html">Window</a> shape driving the gain is the grain envelope — a grain <em>is</em> window times oscillator.</p>
+  <p>Then there is in-patch ducking: a Follower on one layer, through an inverting Attenuate, into another layer’s Amplify. Clanks push the hum down; the bed makes room for the event. Two of these cross-couplings and a patch stops sounding like layers and starts sounding like causality.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate control.</b> Drive the gain from an oscillator and the output grows sidebands at carrier ± modulator frequencies — amplitude modulation as timbre. Inharmonic pairings land in foundry territory; for full ring modulation, <a href="sum-product.html">Product</a> is the straightforward tool.</p>
+  <p><b>Chained control laws.</b> Gains multiply, so cascade them: envelope × slow LFO × macro <a href="value.html">Value</a> equals “note shape, times weather, times the knob you perform.” Three Amplifies in series is a composed control law, each factor legible.</p>
+  <p><b>Click discipline.</b> A raw gate into the control snaps the level in one sample — a click. Wanted: keep it, it reads as a relay. Unwanted: shape the gate with <a href="pluck.html">Pluck</a>, AD, or a <a href="window.html">Window</a> first.</p>
+  <p><b>CPU.</b> Negligible. The manual’s advice is cultural, not technical: any level that should ever move deserves its own Amplify.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Level utility (VCA: signal × control)</li>
+    <li><b>Key controls</b> — control input, gain amount, Stereo-ize option</li>
+    <li><b>Sounds like</b> — Nothing; it is the hand on every throttle in the patch</li>
+    <li><b>Pairs with</b> — <a href="adsr.html">ADSR</a>, <a href="lfo.html">LFO</a>, <a href="follower.html">Follower</a>, <a href="window.html">Window</a>, <a href="sum-product.html">Sum / Product</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="bias.html">← Bias</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="bend-pinch.html">Bend / Pinch →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

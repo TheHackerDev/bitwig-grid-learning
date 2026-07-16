@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step Access — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Step Access in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span><span class="kver">5.3</span></p>
+    <h1>Step Access</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Data tables normally play in order, at the speed of the ramp reading them. Step Access cuts that rope: point the read head at any step, in any order, whenever you like — a sequencer’s random access grafted onto the phase system.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Step Access</code>, added in Bitwig 5.3, jumps a phase read head to arbitrary steps. Where a <a href="phasor.html">Phasor</a> reads a <a href="data-tables.html">Data table</a> like a tape — start to finish, in order — Step Access reads it like a jukebox: name a slot, and the arm fetches that record, now.</p>
+  <p>The deeper idea sits under the whole phase system (see <a href="concept-phase.html">Phase is time</a>): a plain ramp fuses two questions — <em>when</em> does the next value arrive, and <em>which</em> value is it — because with a ramp, position simply is time. Step Access splits the questions apart. Something else decides when; a step choice decides which; the table just holds the material.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with a <a href="sine.html"><code>Sine</code></a> into <code>Audio Out</code>. Add a <code>Pitches</code> table, draw an eight-note run, drive it with a one-bar <code>Phasor</code>, and cable the table into the Sine’s pitch. Hold a note: the run loops in order.</li>
+    <li>Unplug the Phasor and put <code>Step Access</code> in its place, feeding the table’s read.</li>
+    <li>Cable an <a href="sh-lfo.html"><code>S/H LFO</code></a> (stepped, synced around an eighth note) into Step Access: on every clock tick the read head teleports to one of your drawn steps. Same eight notes, order re-chosen forever.</li>
+    <li>Slow the S/H LFO toward 0.1 Hz: random order at drone pace — a patch that reconsiders its melody every ten seconds.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"S/H LFO","c":"mov"},{"n":"Step Access","c":"phs","k":"mod"},{"n":"Pitches","c":"phs","k":"phase"},{"n":"Sine","c":"osc","k":"pitch"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Treat it as a translator: step choices in, phase positions out. Because the output is ordinary phase, every Data table understands it — Pitches, Steps, Gates, Triggers, Probabilities, Accents. What you feed the choice defines the machine you have built:</p>
+  <p>A constant (a <a href="value.html">Value</a>) parks the head on one step — a hand-operated selector switch, and already useful. A slow ramp reproduces normal playback — proof that ordinary reading is just one policy among many. A random source (<a href="dice.html">Dice</a>, S/H LFO) shuffles — the palette kept, the order surrendered. And another table — a Steps table holding step numbers — is the big one: a sequence that chooses positions in a second sequence. That last move is where drum-sequencer-style patching comes from: one table holds the pattern, another holds the order of its parts, and the pair behaves like a drum machine’s song mode built from two modules.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Reordering a drawn evolution score on the fly is the headline. Your four-minute Steps arc — the Phasor+Data score — is composed in sections; Step Access lets the patch, or a mapped control under your hand, jump between them: repeat the good section, hold the calm one, save the peak for later. Compose the material once; rearrange it live forever.</p>
+  <p>Sparse-event work benefits the same way. A Machine Room-style Triggers pattern stops being a loop when its read order re-rolls — the same seven clanks land in new places each pass. Gate the re-roll through <a href="chance.html">Chance</a> and the patch mostly plays in order, occasionally shuffling: order with a limp, which is exactly the industrial gait.</p>
+  <p>And where Tectonic Drift lets Dice-plus-Scale pick any note in the key, Step Access with a drawn Pitches table confines choice to notes you actually wrote — randomness inside a composed palette.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b><a href="phase-lag.html">Ø Lag</a> between Step Access and the table</b> turns the teleport into a slide through the intervening steps — an audible rip of passing values between choices rather than a cut. An artifact, and a good one.</p>
+  <p><b>Meta-meta-sequencing.</b> Nothing stops a third table from choosing the chooser’s steps. Two levels is usually musical form; three is usually mush. Stop while the structure is audible.</p>
+  <p><b>Keep one un-shuffled anchor.</b> Like Tectonic Drift’s static Root Key sub, a patch where everything reorders reads as random. Reorder one or two streams over a fixed foundation and the same dice reads as intent.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (random-access read head)</li>
+    <li><b>Key controls</b> — whatever chooses the step: constants, staircases, dice, other tables</li>
+    <li><b>Sounds like</b> — A sequencer that answers to the patch, not the transport</li>
+    <li><b>Pairs with</b> — <a href="data-tables.html">Data tables</a>, <a href="dice.html">Dice</a>, <a href="chance.html">Chance</a>, <a href="phase-counter.html">Ø Counter</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-lag.html">← Ø Lag</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="window.html">Window →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

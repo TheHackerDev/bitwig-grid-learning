@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Lag — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Lag in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Lag</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Lag is the slew: it lets a signal chase its target instead of jumping there. Random steps become glides, warped seams stop clicking, and hard edges learn manners.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Lag</code> smooths a phase or control signal by limiting how fast the output may move. When the input jumps, the output leans toward the new value and catches up over time — nothing downstream ever sees a cliff. It lives in the phase family (see <a href="concept-phase.html">Phase is time</a>) but earns its keep on any slow signal in the patch.</p>
+  <p>It is flywheel physics: yank a heavy machine’s throttle and the wheel does not teleport to the new speed — it spools. Ø Lag bolts a flywheel onto any cable.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with a <a href="sine.html"><code>Sine</code></a> into <code>Audio Out</code>. Cable an <a href="sh-lfo.html"><code>S/H LFO</code></a> (stepped, around 2 Hz) through a small <a href="attenuate.html"><code>Attenuate</code></a> into the Sine’s pitch input. Hold a note: the pitch hops robotically.</li>
+    <li>Insert <code>Ø Lag</code> after the Attenuate: hops become glides — a machine spooling between speeds.</li>
+    <li>Raise the lag amount: the chase slows, and at the extreme the pitch barely arrives before the next order. Random steps have melted into wander.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A lag processor is the control-signal cousin of a low-pass filter: fast changes are resisted, slow ones pass. Three consequences cover most of its uses. Steps become ramps — portamento for anything, not just pitch. Sharp seams get rounded — a warped phase ramp that snaps at the wrap point leaves Ø Lag with a rounded corner, and the tick disappears. Fast wiggle averages away — heavy lag turns a jittery source into drift.</p>
+  <p>The cost is honesty about time: a lagged signal is always slightly late and slightly reshaped. On a wrapping ramp, the rounded seam means the read eases into and out of the loop point — usually the sound of a click being removed, occasionally an audible softening at the start of every cycle. Taste decides where the dial stops.</p>
+  <div class="tip"><b>Tip</b> — The <a href="sh-lfo.html">S/H LFO</a> ships with its own slewed mode. Ø Lag is that idea as a standalone valve you can hang after anything — <a href="dice.html">Dice</a>, notably, has no slew of its own, which is why Tectonic Drift patches one.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Tectonic Drift is the reference use: <a href="dice.html">Dice</a> → <a href="scale.html">Scale</a> → <code>Ø Lag</code> → a <a href="wavetable.html">Wavetable</a>’s pitch. The Dice picks, Scale keeps the pick in key, and Ø Lag makes the move tectonic — the voice slides to its next note over seconds. The glide itself passes through unquantized territory; only the destinations are in key, and that is precisely why it reads as vast slow machinery rather than a keyboard player.</p>
+  <p>Elsewhere it is maintenance: de-clicking warped ramps at the wrap seam (after <a href="phase-skew.html">Ø Skew</a>, <a href="phase-bend.html">Ø Bend</a>, or <a href="phase-formant.html">Ø Formant</a> chains), and turning <a href="phase-counter.html">Ø Counter</a> staircases into sliding sections.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Lag as the drama dial.</b> Map the lag amount to a remote control: the same generative patch reads as twitchy industrial or geological drift depending on one knob. That is a performance macro, not a repair.</p>
+  <p><b>Series lags round rounder.</b> Two moderate lags smooth more gracefully than one large one — each pass rounds the corners the previous pass left behind.</p>
+  <p><b>Lag an audio-rate phase and listen.</b> The read darkens and attacks soften, as if the ramp itself went through a gentle low-pass. An effect rather than a repair — worth knowing on the way to using it deliberately.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (slew; smoother)</li>
+    <li><b>Key controls</b> — the lag amount (how fast the output may chase)</li>
+    <li><b>Sounds like</b> — Glides where there were jumps; the click that is no longer there</li>
+    <li><b>Pairs with</b> — <a href="dice.html">Dice</a>, <a href="scale.html">Scale</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="phase-counter.html">Ø Counter</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-counter.html">← Ø Counter</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="step-access.html">Step Access →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

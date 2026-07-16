@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Counter — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Counter in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Counter</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Counter turns a spinning clock into a counting one: each wrap of the incoming ramp bumps the output up one stair-step. Nothing changes for a bar — and then everything is allowed to.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Counter</code> reads a phase ramp (see <a href="concept-phase.html">Phase is time</a>) and outputs <em>stepped</em> phase: a staircase that climbs one level each time the input wraps, then starts over once it completes its count. Feed it a one-bar <a href="phasor.html"><code>Phasor</code></a> with a count of eight and you get a ramp that takes eight bars to climb — in eight flat steps, one per bar.</p>
+  <p>It is the station clock whose minute hand does not glide but jumps, once a minute, dead on time. Continuous time in; decisive time out.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>. Patch two flavors of one <a href="sine.html"><code>Sine</code></a> — dry, and through a <code>Wavefolder</code> — into a <a href="select-toggle.html"><code>Select</code></a>, and the Select into <code>Audio Out</code>.</li>
+    <li>Add a <code>Phasor</code>, tempo-synced to one bar, into <code>Ø Counter</code> with a low count, and cable the staircase into the Select’s control.</li>
+    <li>Hold a note: the patch now steps between calm and folded on bar lines — sections without an arrangement page.</li>
+    <li>Put an <code>Oscilloscope</code> on the raw ramp and the staircase side by side: glide versus jumps.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 1 bar","c":"phs"},{"n":"Ø Counter","c":"phs","k":"phase"},{"n":"Select","c":"utl","k":"mod"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The output is still phase — 0 to 1, wrapping — just quantized in time, and that is the deep move: because it stays phase, everything that reads phase accepts it. A <a href="data-tables.html">Data table</a> driven by a staircase advances exactly one step per input cycle: draw sixteen values, clock it with a one-bar Phasor, and each value lands squarely on a bar line — sequencer behavior grown from ramps. A <a href="wavetable.html">Wavetable</a> read jumps between fixed positions instead of smearing through them. A Select changes scenes.</p>
+  <p>It is also a divider — many cycles in, one cycle out — which makes it the module that builds long time from short time. Tectonic Drift taps Ø Counter to split a single eight-bar Phasor into three slow trigger streams, each re-rolling a <a href="dice.html">Dice</a> on its own lazy schedule: one clock, three unhurried decision-makers.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Sectional evolution is the assignment. Drones read as music when something changes every 30–60 seconds, and Ø Counter is how the patch changes it on schedule without an automation lane: step a Select between calm and aggro branches every N bars (the manual names exactly this pairing); walk a <a href="data-tables.html">Steps</a> score one value per bar; advance a wavetable frame per phrase. The listener hears structure; the arranger is three modules above the pipeline.</p>
+  <p>Counting is also how a drawn score escapes feeling like a loop — when levels change only at musical boundaries, each section holds still long enough to establish itself before the next arrives.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Counters of counters.</b> A bar clock counted into a phrase clock, the phrase clock counted into a movement: nested form from three modules. This is an arrangement, written in plumbing.</p>
+  <p><b>Staircase plus <a href="phase-lag.html">Ø Lag</a></b> turns hard section changes into slides — the patch leans from one state into the next over seconds, geology instead of scene cuts.</p>
+  <p><b>Feed the staircase to <a href="step-access.html">Step Access</a></b> and the counted steps stop being consecutive: sections advance on schedule but land wherever you point them — counted time, reordered content.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (cycle counter; staircase phase)</li>
+    <li><b>Key controls</b> — the count (steps before the staircase wraps)</li>
+    <li><b>Sounds like</b> — Nothing until it flips something; then it is the arrangement</li>
+    <li><b>Pairs with</b> — <a href="select-toggle.html">Select</a>, <a href="data-tables.html">Data tables</a>, <a href="phase-lag.html">Ø Lag</a>, <a href="step-access.html">Step Access</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-sinemod.html">← Ø Sinemod</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-lag.html">Ø Lag →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

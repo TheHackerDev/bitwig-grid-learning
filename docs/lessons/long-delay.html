@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Delay — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Long Delay in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>Long Delay</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid’s long-memory echo, and the one module that makes a feedback loop legal. Every self-evolving patch in this manual — every furnace, every regenerating wash — routes through a Long Delay.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Long Delay</code> does two jobs. The obvious one: a delay line with a long buffer, echoes measured in beats and seconds rather than milliseconds. The structural one is bigger: The Grid refuses to run any cable cycle unless the loop passes through a Long Delay. It is the module that legalizes feedback — and since feedback is the beating heart of industrial drones, this unassuming box is the hinge of the manual’s advanced half.</p>
+  <p>Think of a feedback loop as a furnace that re-fires its own output. The Long Delay’s time setting is the loop’s <b>generation time</b> — how long each batch spends in the fire before going around again.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch a quiet <a href="union.html"><code>Union</code></a> → one input of <a href="sum-product.html"><code>Sum</code></a> → <code>Long Delay</code> (about 350 ms) → <code>Audio Out</code>.</li>
+    <li>Now the illegal-anywhere-else move: cable the Long Delay’s output <em>back</em> into a second Sum input. The Grid accepts it — the cycle crosses a Long Delay.</li>
+    <li>Insert an <a href="attenuate.html"><code>Attenuate</code></a> at about 70% in that return cable. Play a short note and release: it regenerates, fading pass by pass.</li>
+    <li>Raise the Attenuate toward 90% and the tail stretches toward forever. Stop there.</li>
+    <li>Before pushing further, read <a href="concept-feedback.html">the feedback lesson</a> — attenuate, DC-block, limit. You are one knob from runaway.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Union","c":"osc"},{"n":"Sum","c":"utl"},{"n":"Long Delay","c":"dly"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Attenuate · 0.8","c":"utl","to":1,"port":"in 2","label":"loop return"}'></div>
+  <div class="gotcha"><b>Gotcha</b> — Put a limiter on your master <em>before</em> patching any loop, and start your monitors low. Feedback jumps; ears don’t grow back.</div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Why zero-delay loops are forbidden.</b> A zero-delay cycle asks the machine to compute a sample from a value that depends on that same sample — an answer required before it can be calculated. Digital systems escape the paradox by giving every loop at least one block of processing latency. The Grid makes that latency explicit and musical: not a hidden buffer-length delay, but a Long Delay whose time <em>you</em> choose.</p>
+  <p><b>Loop gain.</b> Each round trip multiplies the circulating signal by the loop’s total gain — in practice, the dedicated Attenuate in the return. Below 1, every generation is quieter: an exponential decay whose tail length rockets as you approach 1 (at 0.8 per pass a sound halves roughly every second; at 0.95 it hangs for ages). At exactly 1 the loop sustains; above 1 it grows until something — ideally a <a href="saturator.html">Saturator</a> you put there on purpose — becomes the ceiling.</p>
+  <p><b>Time is the tempo of evolution.</b> Once you put processing inside the loop — a folder, a filter, a frequency shifter — the delay time sets how often it is re-applied. Feedback Furnace runs at ~350 ms: about three generations per second, fast enough to feel alive, slow enough to read as texture rather than tone. Push the time to tens of milliseconds and the loop becomes a pitched resonance (<a href="comb.html">Comb</a>’s territory); stretch it to seconds and whole phrases return transformed.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Time</td><td>Buffer length; in a loop, the generation interval</td><td>~350 ms furnace; beat-synced for echo beds</td></tr>
+    <tr><td>Feedback</td><td>Internal regeneration for plain echo duty</td><td>Use for echoes; leave at zero when patching your own loop</td></tr>
+    <tr><td>The loop Attenuate</td><td>Not on the module, but the real gain control of any patched cycle</td><td>0.6–0.9, labeled, mapped to a remote control</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Feedback Furnace, the manual’s self-evolving machine, is built around this module. The loop reads: <code>Sum</code> → <code>Long Delay</code> (~350 ms, internal feedback off) → High-pass at 25 Hz (<a href="one-pole-filters.html">the one-pole DC-blocker</a>) → <a href="freq-shift-plus.html">Freq Shift+</a> (+0.7 Hz) → <a href="wavefolder.html">Wavefolder</a> → <a href="svf.html">SVF</a> bandpass → <code>Attenuate</code> (0.80, the master risk knob) → back into <code>Sum</code>. Every generation gets folded, shifted, refocused, and trimmed; the drone continuously <em>becomes</em> rather than <em>is</em>.</p>
+  <p>On plainer duty it is the echo bed. Machine Room’s factory-echo variant sends the clank branch through a Long Delay at a dotted-eighth with ~40% internal feedback — struck metal answered in rhythm. Two or three in parallel at unrelated times, each quiet in the <a href="mixer.html">Mixer</a>, make a multi-tap-style bed whose repeats never align. Smallest trick of all: a modest loop (gain 0.6–0.75) around any resonant element accumulates history — the patch’s past leaking into its present.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Smear the loop’s memory.</b> Modulate the delay time gently — Feedback Furnace uses a slewed <a href="sh-lfo.html">S/H LFO</a> drifting ±20 ms. Moving a delay’s time re-pitches what it holds (<a href="mod-delay.html">the Doppler lesson</a>), so the loop replays its own history slightly bent, pass after pass.</p>
+  <p><b>Gain past 1.</b> Controlled runaway — gain above unity with a Saturator engaged as the in-loop ceiling — is glorious and dangerous: the ceiling itself becomes the tone. Monitors low, limiter on, one hand on the Attenuate.</p>
+  <p><b>The crude looper.</b> At gain 1 with nothing else in the cycle, the buffer just holds — a freeze. Every module you add inside makes the loop lossy or growing somewhere in the spectrum; that imbalance, not stasis, makes furnace patches feel alive.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (long buffer; the loop legalizer)</li>
+    <li><b>Key controls</b> — time, internal feedback, and the loop’s own Attenuate</li>
+    <li><b>Sounds like</b> — A furnace re-firing its own output</li>
+    <li><b>Pairs with</b> — <a href="concept-feedback.html">Feedback discipline</a>, <a href="freq-shift-plus.html">Freq Shift+</a>, <a href="attenuate.html">Attenuate</a>, <a href="saturator.html">Saturator</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="mod-delay.html">← Mod Delay</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="all-pass-delay.html">All-pass Delay →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

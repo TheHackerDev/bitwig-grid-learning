@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Out — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Audio Out in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">I/O &amp; meters</span></p>
+    <h1>Audio Out</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Every patch ends here: the module that hands your signal back to Bitwig. A small door with two house rules — a gentle Saturator right before it, a limiter after the device — and in feedback country the rules are not optional.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Audio Out</code> is the device output. However sprawling the patch, everything funnels through this one door: whatever reaches it is what the track — and the FX chain after the device — receives. It is the loading dock of the factory; product leaves nowhere else.</p>
+  <p>It is also the one module you never add. Every Grid patch has it, and <a href="concept-pre-cords.html">pre-cords</a> route a lone oscillator to it automatically — which is why a single module already sounds.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In any patch, make the last three modules <a href="mixer.html"><code>Mixer</code></a> → <a href="saturator.html"><code>Saturator</code></a> (low drive) → <code>Audio Out</code>. The Saturator is glue and seatbelt at once.</li>
+    <li>Put a <a href="scopes.html"><code>Meter</code></a> just before the Saturator and set the mix so peaks approach full scale without living there.</li>
+    <li>After the Grid device — or on the master — add a Peak Limiter and leave it on for the whole design session.</li>
+    <li>Sweep the Saturator’s drive up and back once, listening to it round the peaks. That rounding is the difference between loud and clipped later.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Grid signals nominally span −1 to +1 (<a href="concept-signals.html">Everything is a stereo signal</a>), and Audio Out is where that convention meets the outside world — so the output stage is where level discipline lives. Set the patch’s overall level here, with one Mixer and one Saturator, rather than by trimming every module upstream. The gentle Saturator does two jobs at once: it glues the layers by rounding their combined peaks, and it is the last soft ceiling before anything downstream can clip hard.</p>
+  <p>The limiter stays <em>outside</em> the patch on purpose. While designing you will patch mistakes — a mistuned loop gain, an unattenuated modulator — and a Peak Limiter after the device is the difference between a lesson and an accident (see the safety card in <a href="concept-feedback.html">Feedback needs a Long Delay</a>).</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Every recipe in this manual ends the same way: Mixer → Saturator → Audio Out. Feedback patches tap their loop into this stage through the safety Saturator rather than routing the loop itself anywhere near the door. Two stereo-strategy habits also live here: keep the <a href="sub.html">Sub</a> layer solid and centered on its way in, and if the patch contains rectifiers or furnace loops, a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz before the output guarantees DC never reaches the speakers.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>A permanent gauge.</b> A Meter or <a href="scopes.html">Spectrum</a> parked at the output is the cheapest insurance in slow music — ears adapt, the display does not (<a href="concept-metering.html">Watch the spectrum, not the clock</a>).</p>
+  <p><b>Audio leaves here; control leaves elsewhere.</b> If you find yourself trying to send an LFO “out,” you want the sibling door — <a href="modulator-out.html">Modulator Out</a> exposes signals as modulation sources instead of sound.</p>
+  <p><b>Loudness creep.</b> When the patch feels dull after an hour, check the output meter before reaching for the drive knob. It is usually you, not the patch.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — I/O module (device output)</li>
+    <li><b>Key controls</b> — the stage before it: Mixer level, Saturator drive</li>
+    <li><b>Sounds like</b> — The whole patch, or nothing</li>
+    <li><b>Pairs with</b> — <a href="audio-in.html">Audio In</a>, <a href="modulator-out.html">Modulator Out</a>, <a href="saturator.html">Saturator</a>, <a href="mixer.html">Mixer</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="audio-in.html">← Audio In</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="gate-in-out.html">Gate In / Gate Out →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereo Split / Stereo Merge — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Stereo Split / Stereo Merge in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Stereo Split / Stereo Merge</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Crack a stereo signal open, work on its halves separately, weld it back together. <code>Stereo Split</code> and <code>Stereo Merge</code> are how you process the center of a drone differently from its edges — the single biggest cheap upgrade to a static stereo image.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Stereo Split</code> breaks a stereo pair into components — either the plain left and right channels, or the more interesting <b>mid</b> and <b>side</b> pair. <code>Stereo Merge</code> reassembles components into a stereo signal. Together they are a disassembly bench: take the machine apart, service each part with different tools, bolt it back together.</p>
+  <p>Mid/side, for beginners, in one breath: <b>mid is what the two speakers agree on, side is what they disagree on.</b> Mathematically, M = L+R and S = L−R. Anything identical in both channels — a centered sub, a mono hum — lives entirely in M. Anything different between the channels — width, decorrelated shimmer, the stereo field itself — lives in S. A mono radio, a phone speaker, a club system summing to mono: they all play M and silently discard S.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Start from a drone with real width — a bed through <a href="chorus-plus.html"><code>Chorus+</code></a>, or any patch using Stereo-ize’d modulation.</li>
+    <li>Insert <code>Stereo Split</code> in mid/side mode before <code>Audio Out</code>.</li>
+    <li>Send the mid through a <a href="one-pole-filters.html"><code>Low-pass</code></a> around 500 Hz; send the side through a <code>High-pass</code> around 1 kHz.</li>
+    <li>Recombine with <code>Stereo Merge</code>. The center turns dark and heavy while the edges go airy — the drone suddenly has architecture.</li>
+    <li>Mute the side branch for a moment. What remains is exactly what a mono listener hears.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The M/S transform is reversible: from M and S you can rebuild L = M+S and R = M−S (give or take scaling). Split and immediately merge, and nothing changes. The power move is breaking that symmetry — every difference you impose between the M path and the S path becomes a difference between the drone’s center and its edges:</p>
+  <p><b>Filter them apart.</b> Dark mid, bright side is the classic huge-drone shape: weight in the middle, hiss and air at the walls. The reverse — bright mid, dark side — sounds focused and close.</p>
+  <p><b>Level them apart.</b> The side path’s level is a width knob. An <a href="amplify.html">Amplify</a> on S, driven by a slow <a href="lfo.html">LFO</a>, makes the stereo field itself breathe — the room widens and narrows over minutes.</p>
+  <p><b>Keep the sub mono.</b> A <a href="one-pole-filters.html">High-pass</a> on the side path (100–200 Hz) forces everything low into the center. Low frequencies carry no useful direction, and side-channel bass wastes headroom and wobbles the mono sum.</p>
+  <div class="gotcha"><b>Gotcha</b> — Whatever you do only to S vanishes on mono playback. A gorgeous side-channel texture that carries the whole piece will simply not exist on a phone speaker. Check the mono sum (listen to M alone) before you commit; anything essential belongs in the mid.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This pair is the heavy tool in the manual’s stereo strategy (alongside Stereo-ize on level utilities and <a href="phase-wrap.html">Ø Wrap</a> phase offsets): split M/S at the end of the space stage, keep the mid clean and solid, and push the side through the character gear — <a href="blur.html">Blur</a>, a little <a href="bit-8.html">Bit-8</a>, a whisper of <a href="noise.html">Noise</a>-fed comb. Dark mid, corroded sides reads as a vast, rusting hall with a firm machine at its center.</p>
+  <p>It also polices the low end in any recipe: after wideners like Chorus+ or Blur, an M/S split with a high-passed side puts the foundation back in the middle where Foundry Bed and Machine Room need it.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Side-only space.</b> Diffusion on S alone (Blur, or a pair of <a href="all-pass-delay.html">All-pass Delays</a>) gives ambience that never blurs the center — the room without the wash.</p>
+  <p><b>Dual-mono L/R processing.</b> Split into left and right and give each channel a genuinely different treatment — two filters at slightly different cutoffs, two delays at unrelated times. Extreme decorrelation; merge and confirm the center still holds, because heavy asymmetry can smear it.</p>
+  <p><b>Nonlinear asymmetry.</b> A shaper on only one path (drive the mid, not the side) changes how the image folds down: distortion products appear in the center while the edges stay clean — an unsettling, close-up aggression.</p>
+  <p><b>Meter it.</b> An <code>Oscilloscope</code> or <a href="concept-metering.html">meter</a> on the S output is a width meter for free: the louder S runs relative to M, the wider (and less mono-proof) the drone.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Mix utilities (stereo encoder/decoder pair)</li>
+    <li><b>Key controls</b> — split mode (L/R or M/S); whatever you patch between split and merge</li>
+    <li><b>Sounds like</b> — Nothing alone; it decides what the center and the edges are made of</li>
+    <li><b>Pairs with</b> — <a href="lr-mix.html">LR Mix</a>, <a href="crossover.html">Crossover</a>, <a href="blur.html">Blur</a>, <a href="concept-signals.html">Signals &amp; stereo</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="lr-mix.html">← LR Mix</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="crossover.html">Crossover-2 / Crossover-3 →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

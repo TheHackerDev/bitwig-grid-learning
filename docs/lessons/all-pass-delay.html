@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All-pass Delay — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on All-pass Delay in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>All-pass Delay</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A delay that colors nothing and smears everything. Stack two or three inside a feedback loop and discrete echoes melt into wash — this is the ingredient DIY reverb is made of.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>All-pass Delay</code> passes every frequency at the same level — measure its spectrum and nothing changed — but scrambles the <em>timing</em> between them: a transient goes in sharp and comes out as a brief scatter. A clap against a flat steel wall comes back as one hard slap; against a wall of rubble, the same energy returns as a soft “tssh” — nothing absorbed, arrival times scattered. That scattering is <b>diffusion</b>, and this module is diffusion in a box.</p>
+  <p>The module spent its early life named simply “All-pass”; when Bitwig 5.2 introduced an all-pass <em>filter</em> under that name, it became All-pass Delay. Keep them straight: the <a href="all-pass.html">All-pass filter</a> smears phase continuously around a corner frequency (the phaser building block); this is the delay-line form — the classic reverb-diffuser element.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, make a dry tick: <a href="noise.html"><code>Noise</code></a> → <a href="amplify.html"><code>Amplify</code></a>, with a fast <a href="pluck.html"><code>Pluck</code></a> into the Amplify’s control, → <code>Audio Out</code>.</li>
+    <li>Insert one <code>All-pass Delay</code> (around 20 ms) before the output. The tick grows a tiny wooden tail.</li>
+    <li>Add a second and third in series at unrelated times — roughly 7, 23, and 41 ms. The tick is now a soft “pff”; you have built a diffuser.</li>
+    <li>Hold a steady tone through the same chain: almost nothing changes — the flat response at work.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"All-pass Delay","c":"dly"},{"n":"All-pass Delay","c":"dly"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Mix a plain delayed copy with the dry signal and you get a comb: peaks and notches evenly spaced up the spectrum — audible color (<a href="comb.html">Comb</a> makes a career of it). An all-pass delay adds a matched feed-forward path so those peaks and notches cancel exactly: flat response, yet different frequencies still exit at different times. One impulse in, a decaying string of micro-impulses out — echo structure without tone change.</p>
+  <p>Cascading is where diffusion happens: each stage turns every impulse into a string of impulses, and the next stage scatters each of those again — density multiplies stage by stage, so two or three all-passes at unrelated times generate thousands of micro-reflections within tens of milliseconds. The ear gives up counting and hears a <em>surface</em>. This is why cascaded all-passes blur transients yet leave a steady drone nearly untouched: a sustained spectrum has nothing to smear; attacks, clanks, and edges dissolve.</p>
+  <p>The endgame is the loop. The Grid has no reverb module, so the in-Grid recipe for wash is: build a <a href="long-delay.html">Long Delay</a> feedback cycle and put two or three All-pass Delays inside it. Each generation re-diffuses the previous one — echo density grows without limit, and discrete repeats melt into reverb-like wash, with the usual <a href="concept-feedback.html">loop disciplines</a> in force.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This is space-stage equipment, usually the last smoothing before the output. Grain Static ends with <a href="blur.html">Blur</a> → All-pass Delay ×2 → Saturator: Blur supplies the metallic room, and the two all-passes smear its ring into fog so the cloud reads as one surface instead of many events.</p>
+  <p>The house DIY-reverb sketch, ready for any recipe: <code>Sum</code> → <code>Long Delay</code> (60–120 ms) → three All-pass Delays at unrelated short times → High-pass → Attenuate (~0.7) → back to <code>Sum</code>, with a tap to the output. Dark, dense, endless — and every element modulatable by cable. For an actual hall, finish outside The Grid with Convolution; this loop is the in-patch alternative that evolves with the drone.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>De-metal the tail.</b> Inside a diffusion loop, modulate one stage’s time very slightly with a slow <a href="lfo.html">LFO</a>. The micro pitch-smear (Doppler again — see <a href="mod-delay.html">Mod Delay</a>) breaks up static ringing modes; the wash turns chorused instead of metallic.</p>
+  <p><b>Unrelated times or bust.</b> Choose stage times with no common factor — the slow-LFO lattice rule again. Related times let reflections pile up in step, and the “flat” cascade starts to ring at the shared period.</p>
+  <p><b>Bass goes vague.</b> Flat magnitude is not zero effect: heavy phase smear through many stages softens low-end definition. Split with <a href="crossover.html">Crossover-2</a> and keep the <a href="sub.html">Sub</a> path dry — the floor stays poured while the air above it swirls.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (delay-line all-pass; diffuser)</li>
+    <li><b>Key controls</b> — delay time; how many you cascade</li>
+    <li><b>Sounds like</b> — A clap against rubble instead of steel</li>
+    <li><b>Pairs with</b> — <a href="all-pass.html">All-pass (filter)</a>, <a href="blur.html">Blur</a>, <a href="long-delay.html">Long Delay</a>, <a href="concept-feedback.html">Feedback discipline</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="long-delay.html">← Long Delay</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="blur.html">Blur →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

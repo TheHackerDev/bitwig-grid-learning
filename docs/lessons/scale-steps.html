@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Steps — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Scale Steps in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span><span class="kver">6.0</span></p>
+    <h1>Scale Steps</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The project scale as a numbered ladder: hand it an integer, get that scale degree back as a pitch. <a href="scale.html">Scale</a> corrects notes that wander; <code>Scale Steps</code> lets you compose with the rungs directly.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Scale Steps</code>, added in Bitwig 6.0, is Scale’s deliberate sibling. Both read the <b>project key signature</b> — the project-wide key and scale that the 6.0 pitch modules follow. But where Scale takes a continuous pitch and rounds it to the nearest allowed note, Scale Steps addresses the scale <em>by step index</em>: feed it slowly changing integers and it walks the scale, degree by degree.</p>
+  <p>The difference is a ramp versus elevator buttons. Scale rounds your position on a ramp to the nearest floor; Scale Steps is pressing the buttons — third floor, fourth, second — while the building decides what altitude each floor actually sits at.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>, and set the project key signature.</li>
+    <li>Add a <a href="phasor.html"><code>Phasor</code></a>, set very slow — eight bars — into a <a href="data-tables.html"><code>Steps</code></a> data table.</li>
+    <li>Draw a handful of flat levels into the table.</li>
+    <li>Cable Steps → <code>Scale Steps</code> → the Sine’s pitch input.</li>
+    <li>Hold a note: the drone walks your drawn line through the project scale, degree by degree, and cannot miss.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 8 bars","c":"phs"},{"n":"Steps","c":"phs","k":"phase"},{"n":"Scale Steps","c":"pit","k":"mod"},{"n":"Sine","c":"osc","k":"pitch"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Scale Steps trades in <b>scale degrees</b> — positions within the scale (first note, third note, fifth note) rather than absolute pitches. Degree thinking decouples the line from the harmony: “degree 1, up to 3, settle on 2” is a shape you state once and re-color forever, because which pitches those degrees name is the project’s decision. Change the project key or mode and the contour survives while every note inside it moves.</p>
+  <p>Each step up the integer input is one step up the scale, so <em>distance is under your control</em> in a way chance never offers. Adjacent integers give stepwise motion — guaranteed smooth, which is the essence of voice-leading; a leap happens only because your data says so. Compare <a href="dice.html">Dice</a> through Scale, which may jump anywhere inside its confined range: chance chooses distances, indexes obey them.</p>
+  <p>Integer sources live all over the phase-and-data family: a Steps table read by a slow Phasor (a drawn score), an <a href="phase-counter.html">Ø Counter</a> making staircases from a wrapping ramp (one value higher every N cycles), a <a href="shift-register.html">Shift Register</a> echoing one stream of decisions down a line of taps.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s Tectonic Drift variant is the flagship: swap the recipe’s Dice → Scale voices for Steps tables → Scale Steps, and the ever-shifting chord becomes <b>composed voice-leading instead of chance</b> — the same patch topology with a score where the dice were. One very slow Phasor into several Steps tables, each feeding its own Scale Steps, is a chord progression living inside the patch: minutes long, looping, always in key.</p>
+  <p>Ø Counter → Scale Steps is the ritual version — the drone climbs one degree every N cycles, a slow processional that reads as intent rather than accident. And a Shift Register between the integer source and several Scale Steps modules turns one line into a canon: the same decision arriving at each voice a little later.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Degrees choose the note; Transpose chooses the register.</b> Place voices with <a href="transpose.html">Transpose</a> at −12, −24, or +12 after Scale Steps and keep the integer data purely about harmony. Patches built that way retune cleanly and read clearly months later.</p>
+  <p><b>Re-mode the piece.</b> Changing the project scale re-voices every degree line at once — a progression written against minor becomes the same gesture in another mode, with no data edited. Contour is yours; color is the project’s.</p>
+  <p><b>Mix the siblings.</b> Scale Steps carries the composed spine; Dice → <a href="scale.html">Scale</a> adds in-key accidents around it. Composed plus chance is the mixture that reads as machinery with intent.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch utility (scale-degree indexer)</li>
+    <li><b>Key controls</b> — the integer input; the project key signature</li>
+    <li><b>Sounds like</b> — nothing alone; it is the difference between wandering and walking</li>
+    <li><b>Pairs with</b> — <a href="scale.html">Scale</a>, <a href="data-tables.html">Data tables</a>, <a href="phasor.html">Phasor</a>, <a href="shift-register.html">Shift Register</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="scale.html">← Scale</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="root-key.html">Root Key →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

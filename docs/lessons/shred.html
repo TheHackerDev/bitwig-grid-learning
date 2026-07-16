@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shred — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Shred in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span><span class="kver">5.1</span></p>
+    <h1>Shred</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">When Wavefolder is too polite. Shred’s transfer curve is dense with teeth: one pass scatters a plain tone into high-order harmonic debris — the shaper to reach for when the brief says ruin, not warmth.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Shred</code>, added in Bitwig 5.1, is a non-linear folder built for complex mangling. Where <a href="wavefolder.html">Wavefolder</a> creases a waveform the way you would fold sheet steel — a few clean bends, each adding orderly brightness — Shred runs it through the toothed rollers. Its curve is dense and jagged, and the output spectrum is correspondingly scattered: clumps of high harmonics where you expected a tidy series.</p>
+  <p>It sits at the far end of the shaper family: past <a href="saturator.html">Saturator</a>’s warmth, past Wavefolder’s clang, one step short of <a href="noise.html">Noise</a>.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <a href="amplify.html"><code>Amplify</code></a> → <code>Shred</code> → <code>Audio Out</code>, with a <a href="scopes.html"><code>Spectrum</code></a> after Shred. Hold a low note.</li>
+    <li>Raise the Amplify slowly. A Wavefolder would sprout harmonics one at a time; Shred throws them in handfuls, high and uneven.</li>
+    <li>Swap the Sine for <a href="swarm.html"><code>Swarm</code></a>: instant grinding roar. Now back the Amplify off until it merely smolders — the useful range is narrower than the dramatic range.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Swarm","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Shred","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Segments · loop","c":"mov","to":1,"port":"gain","label":"long arc"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A waveshaper is a fixed <em>transfer curve</em> — a mapping from each input sample value to an output value — and the harmonics it adds are dictated by that curve’s shape. A gentle S adds a few low-order harmonics. Every additional inflection — every kink, fold, or tooth — raises both the order and the number of harmonics generated at once. Shred’s curve packs many of them close together, so even moderate drive produces a spectrum that is dense, high, and only loosely related to the input’s own series.</p>
+  <p>Complex inputs raise the stakes further through <em>intermodulation</em>: a nonlinear curve does not process partials separately, so every pair of partials in the input also spawns sum and difference tones. Through a curve this convoluted those products multiply until pitch identity dissolves — the noise-adjacent zone, and Shred reaches it fast. The corollary: feed it simple material (a sine, a dark filtered layer) when you want pitched grind, and rich material only when you want the cloud.</p>
+  <p>Drive discipline matters most here. The curve is fixed, so the Amplify in front decides how deep into the teeth the waveform reaches: below the first tooth Shred can be surprisingly mild, and a few percent later it is an avalanche. Trim the input through an <a href="attenuate.html">Attenuate</a> and consider mapping it to a remote control — it is the whole instrument.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Grit stage, trouble layer, and the mix bus almost never. The reference recipes reach for Wavefolder when they want struck metal (Rust Choir, Feedback Furnace); swap Shred into the same position when the patch should sound <em>damaged</em> rather than struck — the Rust Choir folder swap turns bell metal into grinding.</p>
+  <p>Multiband is the professional move: split with <a href="crossover.html">Crossover</a>, keep the lows clean, fold the mids, shred the highs. The top band becomes static and air while the foundation stays load-bearing. And mix in parallel with <a href="blend.html">Blend</a>: a dry bed with twenty percent Shred reads as corrosion; one hundred percent reads as an accident.</p>
+  <p>For a long arc, give the input Amplify to a looping <a href="segments.html">Segments</a> drawn over minutes — the Rust Choir drive-curve trick, with harsher material.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Pitched noise layer.</b> Full drive on a static sine yields a steady wideband roar that is still tuned. Glide the sine’s pitch slowly and the entire cloud glides with it — a noise layer that obeys the key.</p>
+  <p><b>Post-carving.</b> Dense scatter loves a resonant band-pass after it: an <a href="svf.html">SVF</a> in band-pass mode, key-tracked, turns indiscriminate debris into a roar you can tune.</p>
+  <p><b>In feedback, it compounds.</b> Each pass through a <a href="long-delay.html">Long Delay</a> loop re-shreds the loop’s history, so density snowballs toward pitched noise within seconds. Attenuate hard, high-pass the loop, keep the <a href="saturator.html">Saturator</a> ceiling — and expect to prefer the two seconds before saturation to the destination.</p>
+  <p><b>Glass control.</b> Harmonics this dense crowd the top octaves and can turn to glassy hash. A one-pole <a href="one-pole-filters.html">Low-pass</a> after Shred sheds the glass and keeps the grind.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (dense non-linear folder)</li>
+    <li><b>Key controls</b> — input drive via <a href="amplify.html">Amplify</a>; everything else is the curve</li>
+    <li><b>Sounds like</b> — Sheet metal through toothed rollers, miked close</li>
+    <li><b>Pairs with</b> — <a href="wavefolder.html">Wavefolder</a>, <a href="crossover.html">Crossover</a>, <a href="blend.html">Blend</a>, <a href="svf.html">SVF</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="howl.html">← Howl</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="cheby.html">Cheby →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

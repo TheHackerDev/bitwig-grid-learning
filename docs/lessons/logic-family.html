@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample / Hold · Latch · logic gates — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Sample / Hold · Latch · logic gates in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Sample / Hold · Latch · logic gates</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The event-logic toolkit: <code>Sample / Hold</code> freezes a value on command, <code>Latch</code> turns a momentary gate into a held state, and the logic gates — AND, OR, XOR and kin — combine trigger streams by rule. Truth-table thinking, made musical.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>If the drone is the machinery, these modules are the control cabinet: the relays and interlocks that decide <em>when</em> things happen. Three vocabulary words first, because everything here trades in them. A <b>value</b> is a level on a wire. A <b>gate</b> is an on/off signal that stays on — a button held down. A <b>trigger</b> is an instant — the button’s click.</p>
+  <p><code>Sample / Hold</code> photographs its input: on each trigger it stores the input’s current value and holds it until the next trigger. <code>Latch</code> is a one-bit memory for states: a momentary gate flips it on, and on it stays. The gates combine two event streams into one according to a rule — AND passes only when both inputs are high, OR when either is, XOR when exactly one is, NOT inverts.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="noise.html"><code>Noise</code></a> into <code>Sample / Hold</code>’s input.</li>
+    <li>Make a slow clock — a <a href="phasor.html"><code>Phasor</code></a> reading a <a href="data-tables.html"><code>Triggers</code></a> pattern — and cable it to the S&amp;H trigger.</li>
+    <li>S&amp;H output → <a href="attenuate.html"><code>Attenuate</code></a> (~0.1) → a <a href="sine.html"><code>Sine</code></a>’s pitch, ideally through <a href="scale.html"><code>Scale</code></a>. A stepped random melody: you have hand-built clocked randomness — the circuit the <a href="sh-lfo.html">S/H LFO</a> packages for you.</li>
+    <li>Now insert <a href="chance.html"><code>Chance</code></a> (25%) between clock and trigger. Values change only when the dice agree — your first two-condition machine.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Sample / Hold is a clock-controlled camera.</b> What it photographs decides the flavor: Noise in gives uniform random steps; a slow <a href="lfo.html">LFO</a> in gives its shape quantized into stairs; a drifting <a href="sh-lfo.html">S/H LFO</a> in lets you freeze the weather at chosen moments. Use it whenever you want to supply your own clock and your own material — the prepackaged S/H LFO covers the common case, this covers every other.</p>
+  <p><b>Latch is state, not event.</b> A trigger says “now”; a latch remembers “since then.” The manual’s canonical use: latch a single played note into an infinite drone gate — tap the key once and the patch sustains untouched while envelopes see a note that never ends. Its input-switching cousin is <a href="select-toggle.html">Toggle</a>, which flips a signal <em>routing</em> rather than a gate state.</p>
+  <p><b>Gates are sentences.</b> Read them aloud and the truth table writes the music: AND is “only when both” — a slow clock AND a Chance stream means events that keep the clock’s discipline but skip unpredictably. OR is “either machine can fire it” — merge two sparse trigger patterns into one denser, less regular one. XOR is “one but not both” — two clocks at close rates XORed produce an interference pattern of gaps, rhythm that breathes without randomness. NOT turns silence into the event.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>A drone is weather; events make it a place. Machine Room’s clank branch — <a href="phasor.html">Phasor</a> → Triggers → <a href="chance.html">Chance</a> → <a href="pluck.html">Pluck</a> — is already an AND machine in spirit (“pattern says maybe, dice decide”). The logic gates let you compose stricter grammar: gate the clank stream with a very slow square-ish LFO through AND and the clanks come in shifts — the factory works for forty seconds, rests for forty. The manual’s formula: <b>clank only when slow-clock AND chance agree.</b></p>
+  <p>Sample / Hold earns its place at section boundaries: let a value wander freely (slewed S/H LFO), then sample it once per scene — each section locks its own version of the patch’s mood, held like a stage set until the next change. Latch, meanwhile, is the performance module: latch the gate, put the keyboard down, and the drone holds all night while you ride macros.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate S&amp;H is a downsampler.</b> Clock it at a few kilohertz against an audio input and the held steps alias into gritty digital debris — the hand-built cousin of <a href="bit-8.html">Bit-8</a>’s rate reduction, with your choice of clock jitter.</p>
+  <p><b>XOR as a texture.</b> Two <a href="pulse.html">Pulse</a> waves at close frequencies through XOR produce a seething difference-pattern — broken-circuit distortion that is pure industrial signage. Attenuate it and treat it as a noise-adjacent source.</p>
+  <p><b>State machines.</b> Latches feeding gates feeding latches build genuine sequential logic — a patch that will not fire event B until event A has happened. Two or three states is usually plenty; label everything with <a href="value.html">Value</a>-style discipline or the cabinet becomes unreadable.</p>
+  <p><b>Click hygiene.</b> Gates and latches switch instantly, and instant level changes click. Where the click is not the point, shape the moment with <a href="pluck.html">Pluck</a>, an AD, or a <a href="window.html">Window</a> before it reaches audio (the same rule as <a href="select-toggle.html">hard switching</a>).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Random and Logic utilities (event toolkit)</li>
+    <li><b>Key controls</b> — trigger/clock inputs; the truth table you choose</li>
+    <li><b>Sounds like</b> — Nothing; it is the relay cabinet deciding when the machines act</li>
+    <li><b>Pairs with</b> — <a href="chance.html">Chance</a>, <a href="dice.html">Dice</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="select-toggle.html">Select / Toggle</a>, <a href="shift-register.html">Shift Register</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="sum-product.html">← Sum / Product</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="audio-in.html">Audio In →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

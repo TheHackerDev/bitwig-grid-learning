@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Data tables — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on The Data tables in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>The Data tables</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Six lookup tables — Pitches, Steps, Gates, Triggers, Probabilities, Accents — that hold whatever you draw and play it back wherever a ramp points. Clock them in bars and they are sequencers; clock them in minutes and they are the score of the whole drone.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The Data tables are the passive half of The Grid’s read-head pattern (see <a href="concept-phase.html">Phase is time</a>). Each is a row of steps you draw by hand; a phase input decides which step is being read right now; the module outputs that step’s value. No table has a clock of its own — nothing advances until the ramp moves. The <a href="phasor.html">Phasor</a> is the transport, the table is the tape.</p>
+  <p>The right mental picture is the player piano: the punched roll holds the music and does nothing; the motor pulls it past the read bar at whatever speed the evening calls for. Six kinds of roll are available — five of them long-standing, plus Accents, added in Bitwig 5.3.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with a <a href="sine.html"><code>Sine</code></a> into <code>Audio Out</code>. Add a <code>Pitches</code> table, draw a four-note shape, and drive it with a tempo-synced <code>Phasor</code> at one bar; cable the table into the Sine’s pitch. Hold a note: a looping figure.</li>
+    <li>Slow the Phasor to eight bars: the riff becomes a phrase. Same drawing, new meaning.</li>
+    <li>Insert an <code>SVF</code> before the output, then fan the same Phasor into a <code>Steps</code> table and cable it through an <a href="attenuate.html"><code>Attenuate</code></a> to the filter’s cutoff: melody and timbre now follow one clock, one score.</li>
+    <li>Slow the Phasor until a cycle lasts minutes. You are no longer sequencing — you are composing the drone’s lifetime.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>One pattern, six payloads:</p>
+  <table class="knob-table">
+    <tr><th>Table</th><th>Each step holds</th><th>Feed it to</th></tr>
+    <tr><td>Pitches</td><td>A note, as a calibrated pitch value</td><td>Oscillator pitch inputs — melodies, chord tones, root journeys</td></tr>
+    <tr><td>Steps</td><td>A free value</td><td>Anything, via <a href="attenuate.html">Attenuate</a> — the general-purpose automation row</td></tr>
+    <tr><td>Gates</td><td>An on/off held state</td><td><a href="amplify.html">Amplify</a> and envelope gate inputs — rhythm as sustain</td></tr>
+    <tr><td>Triggers</td><td>A momentary event</td><td>AD or <a href="pluck.html">Pluck</a> envelopes, <a href="dice.html">Dice</a> re-rolls — rhythm as impacts</td></tr>
+    <tr><td>Probabilities</td><td>A per-step chance</td><td>Alongside gate and trigger patterns, so each step has its own likelihood</td></tr>
+    <tr><td>Accents</td><td>A per-step emphasis</td><td>Depth and level controls — so the twentieth hit isn’t the first hit again</td></tr>
+  </table>
+  <p>The read-head rules do the rest. <em>What</em> the table plays is the drawing; <em>how</em> it plays is entirely the ramp’s business: forward (<a href="phasor.html">Phasor</a>), backward (<a href="phase-reverse.html">Ø Reverse</a>), out-and-back (<a href="phase-mirror.html">Ø Mirror</a>), staggered (<a href="phase-wrap.html">Ø Wrap</a>), one step per bar (<a href="phase-counter.html">Ø Counter</a>), or in any order at all (<a href="step-access.html">Step Access</a>). Draw once; perform the reading.</p>
+  <p>Because a Grid cable fans out freely, one very slow Phasor can read several tables at once. Draw them as companions and you have a multi-row score — the manual’s <b>Phasor+Data score</b>: a pitch row, a filter row, an event row, all in lockstep, looping over minutes. It is an automation lane that lives inside the patch and travels with it.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 4 min","c":"phs"},{"n":"Steps","c":"phs","k":"phase"},{"n":"Attenuate","c":"utl","k":"mod"},{"n":"SVF","c":"fil","k":"mod"}]'></div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The evolution score is the headline: a Phasor at 0.01–0.05 Hz into two or three tables gives the drone a composed arc — the brain above the five-stage pipeline, drawn instead of recorded. Machine Room shows the event side: a quarter-note Phasor reads a sparse Triggers pattern, <a href="chance.html">Chance</a> passes a quarter of the hits, and Pluck turns the survivors into struck metal — a machine doing things, never a loop you can predict. Tectonic Drift’s composed variant swaps its dice for a slow Steps table feeding <a href="scale-steps.html">Scale Steps</a>: voice-leading you wrote, walking the project key degree by degree.</p>
+  <p>Probabilities and Accents are the humanizers. Chance per step keeps a pattern surprising inside a drawn plan; emphasis per step keeps repetition from sounding like a stamp. Sparse, weighted, uneven — that is the difference between a factory and a metronome.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Polymetric scores.</b> Companion tables at the same loop length make a score; tables geared to different lengths (via <a href="phase-scaler.html">Ø Scaler</a>) make polymeter — rows that drift against each other and realign rarely. The slow-LFO lattice, in drawn form.</p>
+  <p><b>Audio-rate reads.</b> A Steps table read by a pitch-tracked Phasor is a step-drawn waveform — a harsh, buzzy digital oscillator, industrial by birth. Draw jagged and asymmetric; nobody else’s patch will sound like it.</p>
+  <p><b>Jitter the head.</b> Add a whisker of slewed <a href="sh-lfo.html">S/H LFO</a> into the read ramp through an Attenuate and quantized reads gain a human timing wobble — the score played by someone tired.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Data modules (phase-read lookup tables)</li>
+    <li><b>Key controls</b> — the drawing itself; the ramp decides everything else</li>
+    <li><b>Sounds like</b> — Whatever you drew, at whatever speed time is running today</li>
+    <li><b>Pairs with</b> — <a href="phasor.html">Phasor</a>, <a href="step-access.html">Step Access</a>, <a href="phase-counter.html">Ø Counter</a>, <a href="window.html">Window</a>, <a href="chance.html">Chance</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="window.html">← Window</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="svf.html">SVF →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

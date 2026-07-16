@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Triangle in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Triangle</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Only the odd harmonics, and those fading fast: the triangle sits between a sine’s purity and a square’s buzz. In drone work it is the warm hum you slide under harsher content — body without brightness.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Triangle</code> module generates a triangle wave — a tone that rises in a straight line, falls in a straight line, and repeats. It sounds soft, round, and faintly hollow: the hum of a plant room heard through a thick wall. You get the pitch and a hint of body, and nothing sharp survives the masonry.</p>
+  <p>Spectrally it is one step up from a <a href="sine.html">Sine</a>. A sine is the fundamental alone; a triangle adds the odd harmonics — the 3rd, 5th, and 7th multiples of the fundamental — at rapidly shrinking volume. A square (<a href="pulse.html">Pulse</a> at 50% width) has the same odd-only family but loud; a <a href="sawtooth.html">Sawtooth</a> has everything. Triangle is the quiet member of the family, and that reticence is exactly its job.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> and replace the default oscillator with <code>Triangle</code>, cabled to <code>Audio Out</code>.</li>
+    <li>Hold a low note (C2 or so). Warm, modest, slightly hollow.</li>
+    <li>Swap a <a href="sine.html"><code>Sine</code></a> in and back. The triangle adds a faint glow above the fundamental — presence without edge.</li>
+    <li>Add a <code>Spectrum</code> module after it: one tall spike, then small spikes at 3×, 5×, 7× the fundamental. That is the odd-harmonic ladder, each rung far shorter than the last.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Like every Grid oscillator, Triangle is a phase ramp feeding a waveform lookup (see <a href="concept-phase.html">Phase is time</a>). Two properties of the shape decide everything you hear.</p>
+  <p><b>Symmetry cancels the even harmonics.</b> The second half of a triangle cycle is an upside-down mirror of the first half. Any wave with that property loses its even harmonics (2nd, 4th, 6th…), keeping odd ones only. Even harmonics land on sweet intervals — the octave, the octave-plus-fifth — so a spectrum without them reads as hollow and woody rather than full. The low register of a clarinet is the acoustic cousin.</p>
+  <p><b>Gentle corners keep it quiet up top.</b> A triangle has no cliff edges like a saw’s reset, and its harmonics fall off with the square of their number: the 3rd harmonic sits near one-ninth of the fundamental’s level, the 5th near one twenty-fifth. A square’s odd harmonics fall only in simple proportion — one-third, one-fifth — which is why a square buzzes where a triangle hums.</p>
+  <table class="knob-table">
+    <tr><th>Waveform</th><th>Spectrum</th><th>Character</th></tr>
+    <tr><td><a href="sine.html">Sine</a></td><td>Fundamental only</td><td>Pure, unreal</td></tr>
+    <tr><td>Triangle</td><td>Odd harmonics, fading fast</td><td>Warm, hollow, humming</td></tr>
+    <tr><td><a href="pulse.html">Square</a></td><td>Odd harmonics, strong</td><td>Hollow but buzzy, insistent</td></tr>
+    <tr><td><a href="sawtooth.html">Sawtooth</a></td><td>Every harmonic</td><td>Bright, brassy, full</td></tr>
+  </table>
+  <p>The practical consequence: filters find little to carve on a triangle, but shapers love it. A nearly bare spectrum means whatever a <a href="wavefolder.html">Wavefolder</a> or <a href="cheby.html">Cheby</a> adds arrives clean, unmuddied by existing content.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Triangle is the manual’s <b>warm hum layer</b> — a sources-stage voice between the <a href="sub.html">Sub</a> foundation and the trouble layer, filling the low-mids with body while combs, folders, and ring-mod own the top. Because it barely reaches into the upper spectrum, it never competes with the industrial material above it; that restraint is the point. The Foundry Bed recipe chooses a triangle-ish shape for its Sub for the same reason — glow, not glare.</p>
+  <p>Two Triangles a few cents apart make a slow mechanical throb: with almost no harmonics to shimmer, you hear the fundamentals beating cleanly — more machine-idle than string section. Add a slow <a href="lfo.html">LFO</a> into an <a href="amplify.html">Amplify</a> and this one humble layer can carry a whole patch’s low-mid weight, breathing.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Fold it.</b> A triangle into a <a href="wavefolder.html">Wavefolder</a> is the classic evolving-drone voice: folding a nearly bare wave grows harmonics smoothly and dramatically as drive rises. Swell the input level over minutes (an Amplify plus a slow modulator) and the layer writes its own timbral arc.</p>
+  <p><b>Overtone design on a quiet canvas.</b> Through <a href="cheby.html">Cheby</a>, the sparse spectrum takes surgical overtone placement well — specific harmonics dialed in for bell-adjacent color without a ring modulator.</p>
+  <p><b>Sub-audio triangle.</b> Below ~20 Hz the module is a smooth, pitch-tracking LFO — vibrato that speeds up as the patch plays higher, for free.</p>
+  <div class="gotcha"><b>Gotcha</b> — don’t hang a dramatic filter sweep on a triangle. Sweeps read on harmonic-rich sources; on a triangle most of the “sweep” is just a volume dip. For the vowel gesture, reach for <a href="sawtooth.html">Sawtooth</a> or <a href="swarm.html">Swarm</a>.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (audio source)</li>
+    <li><b>Key controls</b> — pitch input (pre-corded to the note); deliberately little else to manage</li>
+    <li><b>Sounds like</b> — Plant-room hum through a thick wall</li>
+    <li><b>Pairs with</b> — <a href="sub.html">Sub</a>, <a href="wavefolder.html">Wavefolder</a>, <a href="sine.html">Sine</a>, <a href="amplify.html">Amplify</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="sine.html">← Sine</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="sawtooth.html">Sawtooth →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

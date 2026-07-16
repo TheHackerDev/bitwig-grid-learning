@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bias — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Bias in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Bias</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Adds a fixed offset to whatever passes through: <code>Bias</code> slides a signal’s center up or down. Paired with <a href="attenuate.html">Attenuate</a> it forms the grammar of controlled modulation — any modulator’s range mapped onto exactly the range a target wants.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Bias</code> performs one arithmetic act: output equals input plus a constant. If <a href="attenuate.html">Attenuate</a> is the valve that decides how much a signal swings, Bias is the shim under the machine that decides <em>where</em> that swing is centered. Neither changes the shape of the motion; together they decide its size and its resting place — which is most of what “musical modulation” means.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Take a bed with an <a href="lfo.html"><code>LFO</code></a> breathing a filter cutoff — Foundry Bed’s opening move.</li>
+    <li>Insert an <code>Attenuate</code> at 10%: the sweep becomes a polite ±0.1 wobble around the knob’s base setting.</li>
+    <li>Now insert <code>Bias</code> after the Attenuate and raise it slowly. The same small breathing relocates upward — the drone breathes around a brighter center.</li>
+    <li>Play the Bias amount like a control: you are sliding a window of motion across the filter’s range without touching the motion itself.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The chain Attenuate-then-Bias computes <code>out = in × a + b</code> — a straight line, and the whole trick. To map a bipolar modulator (−1…+1) onto any target corridor from <em>lo</em> to <em>hi</em>: set the Attenuate to half the corridor’s width, and Bias to its center. Concretely:</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Attenuate amount</td><td>Half-width of the swing: a = (hi − lo) ⁄ 2</td><td>An LFO confined to ±0.1 → set 0.1</td></tr>
+    <tr><td>Bias amount</td><td>Center of the swing: b = (hi + lo) ⁄ 2</td><td>Center the ±0.1 swing on 0.4 → set 0.4</td></tr>
+  </table>
+  <p>Worked examples worth memorizing:</p>
+  <p><b>Pitch corridor.</b> Pitch runs 0.1 per octave, so <a href="dice.html">Dice</a> (±1) → Attenuate 0.1 → Bias 0 confines random pitch to ±1 octave around the note. Slide Bias to +0.1 and the same randomness lives an octave higher.</p>
+  <p><b>Polarity conversion.</b> A unipolar envelope (0…1) through Bias −0.5 becomes a bipolar ±0.5 — a note-synced modulator that pushes below the resting point as well as above. The reverse (bipolar to unipolar) is Attenuate 0.5 then Bias +0.5.</p>
+  <p>Order matters: scale first, then offset. Offsetting first means the Attenuate also shrinks your offset, and the arithmetic stops matching the knobs.</p>
+  <div class="tip"><b>Tip</b> — Bias is a Level utility, so it has the <b>Stereo-ize</b> inspector option: the offset inverts on the right channel. A tiny Stereo-ize’d Bias on a pitch cable detunes left against right — static width from one module.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s rule that every modulation cable passes through an Attenuate has a corollary: <b>add a Bias whenever the resting point matters.</b> Tectonic Drift is the reference case — each voice’s Dice output runs through Attenuate and Bias to confine wandering to ±1 octave before <code>Scale</code> quantizes it into key. Random, but fenced.</p>
+  <p>Bias amounts also make quiet, powerful macros: a “register” knob that slides where the filter breathes, a “tension” offset that recenters a folder’s drive. Because Bias never touches the motion, these macros stay smooth under any modulation happening on top.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Asymmetric folding.</b> Deliberate DC into a nonlinear stage is a timbre control: Bias an oscillator’s signal before a <a href="wavefolder.html">Wavefolder</a> or <a href="rectifier.html">Rectifier</a> and the waveform folds off-center, generating a different (often meaner) harmonic set. Modulate <em>the bias</em> slowly and the spectrum itself tilts.</p>
+  <p><b>Then clean up.</b> What enters as deliberate DC must not leave as accidental DC: follow the nonlinearity with a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz, and never let an offset circulate in a <a href="long-delay.html">feedback loop</a>.</p>
+  <p><b>Phase caution.</b> Offsetting a 0…1 phase ramp pushes it out of range; for shifting read positions, <a href="phase-wrap.html">Ø Wrap</a> is Bias-plus-wrapping and is the correct tool.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Level utility (constant offset)</li>
+    <li><b>Key controls</b> — offset amount; Stereo-ize option</li>
+    <li><b>Sounds like</b> — Nothing; it decides where a motion is centered</li>
+    <li><b>Pairs with</b> — <a href="attenuate.html">Attenuate</a>, <a href="dice.html">Dice</a>, <a href="value.html">Value</a>, <a href="wavefolder.html">Wavefolder</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="attenuate.html">← Attenuate</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="amplify.html">Amplify →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

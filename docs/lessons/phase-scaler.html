@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Scaler — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Scaler in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Scaler</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">One ramp in, a geared copy out: Ø Scaler multiplies a phase signal’s rate — ×2, ×0.5, ×1.5 — so a single Phasor can drive a whole gearbox of read heads that never, ever drift apart.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Scaler</code> takes a phase ramp — the 0-to-1 clock signal from <a href="concept-phase.html">Phase is time</a> — and outputs the same ramp running at a multiple of the speed: twice as fast, half as fast, one and a half times.</p>
+  <p>Picture a machine shop run from one motor by belts and pulleys: one shaft turns, and every wheel geared to it spins at its own fixed ratio — some faster, some slower, all locked. The <a href="phasor.html">Phasor</a> is the motor; Ø Scaler is the pulley.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with a <a href="sine.html"><code>Sine</code></a> into <code>Audio Out</code>. Add a <code>Phasor</code>, set it pitch-tracked, and cable it into the Sine’s phase input. Hold a low note — an ordinary sine.</li>
+    <li>Add a second Sine and a <code>Mixer</code> so both oscillators reach the output.</li>
+    <li>Cable the same Phasor through <code>Ø Scaler</code> at ×2 into the second Sine’s phase input: an octave above, welded to the root.</li>
+    <li>Try ×1.5 — a perfect fifth. Try ×0.5 — an octave below. Change the note; the whole chord moves as one.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Multiplying a ramp’s rate multiplies the frequency of whatever reads it, and frequency ratios are intervals: ×2 is an octave up, ×1.5 a perfect fifth, ×3 an octave plus a fifth, ×0.5 an octave down. Because every copy is derived from the one master, the relationship is exact and permanent. Two free-running Phasors agree only on average; a geared copy realigns with its master at every shared cycle boundary. Detune-free stacks, guaranteed.</p>
+  <p>Below audio rate the same arithmetic builds structure instead of harmony. A ×1.5 copy against the master is a three-against-two polyrhythm. An eight-bar evolution ramp through ×0.5 yields a sixteen-bar layer — sections inside sections. Slow the master and the entire structure slows with it, ratios intact.</p>
+  <p>Grain Static shows the signature use: the grain clock runs around 8 Hz, and a ×0.5 copy drives the <a href="wavetable.html">Wavetable</a>’s phase input. The table read completes once per <em>two</em> grains, so each grain scans a chunk of the table and consecutive grains pick up where the last left off.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 8 Hz","c":"phs"},{"n":"Ø Scaler ×0.5","c":"phs","k":"phase"},{"n":"Wavetable","c":"osc","k":"phase"},{"n":"Amplify","c":"utl"}]'></div>
+  <div class="tip"><b>Tip</b> — Reach for Ø Scaler when relationships must hold; reach for separate Phasors at mutually prime rates when you want drift that never repeats.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Gear the brain. One master timeline can be read at several speeds at once: the master ramp scans a long <a href="data-tables.html">Steps</a> score while a faster geared copy reads a Gates or Triggers table for events — everything derived, everything aligned, one rate control over the whole score.</p>
+  <p>At audio rate, gearing builds phase-locked partial stacks: one pitch-tracked Phasor into three Sines at ×1, ×2, and ×3 is a small additive organ whose overtones can never beat against each other — unnaturally still, which for industrial beds is a feature.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Non-integer gears at audio rate.</b> Ratios like ×1.41 or ×2.76 give inharmonic partials that are nevertheless locked — stable clang with no slow beating. Foundry metal that holds perfectly still is rarer, and stranger, than foundry metal that wobbles.</p>
+  <p><b>Gear trains.</b> Scalers in series multiply: ×1.5 into ×1.5 is ×2.25. Chains of modest ratios reach unusual relationships while keeping every intermediate ramp available for its own reader.</p>
+  <p><b>Slower than the master.</b> A ×0.25 copy of your main timeline schedules “movements” that each contain several loops of the faster material — musical form produced by arithmetic instead of arrangement.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (rate multiplier)</li>
+    <li><b>Key controls</b> — the ratio (×2, ×0.5, ×1.5…)</li>
+    <li><b>Sounds like</b> — Nothing itself; downstream, octaves, fifths, and polyrhythms locked to one clock</li>
+    <li><b>Pairs with</b> — <a href="phasor.html">Phasor</a>, <a href="wavetable.html">Wavetable</a>, <a href="window.html">Window</a>, <a href="data-tables.html">Data tables</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phasor.html">← Phasor</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-skew.html">Ø Skew →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

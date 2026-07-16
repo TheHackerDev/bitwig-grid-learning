@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio In — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Audio In in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">I/O &amp; meters</span></p>
+    <h1>Audio In</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The intake hatch: outside audio into the patch. In an FX Grid it carries the track’s signal; in a Poly Grid it turns an instrument into something that plays recordings through synthesis. Either way, it is how the real world gets into The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Audio In</code> is an I/O module that brings audio from outside the device into the patch. In an <a href="fx-grid.html">FX Grid</a> it is the track input — whatever the chain delivers arrives here. A <a href="poly-grid.html">Poly Grid</a> can also pull audio in, making it an instrument with an audio input: notes supply pitch and gate context while the recording supplies raw material.</p>
+  <p>Once inside, the signal is a stereo, audio-rate signal like every other (<a href="concept-signals.html">Everything is a stereo signal</a>): filter it, fold it, measure it, feed it to a furnace. The Grid does not care that it used to be a room.</p>
+  <p>One boundary to know: no sample-playback module exists inside The Grid (as of 6.1). Audio In streams whatever is routed to the device, live — it does not store or trigger clips. It is the door, not a player.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Loop a machine-room recording — or any textured audio — on an audio track.</li>
+    <li>Add an <code>FX Grid</code>. The recording is already on the <code>Audio In</code> module.</li>
+    <li>Cable Audio In → <a href="wavefolder.html"><code>Wavefolder</code></a> (low fold) → <code>Audio Out</code>. The room, clangorized.</li>
+    <li>Swap the Wavefolder for a <a href="comb.html"><code>Comb</code></a> with high feedback, tuned by a <a href="pitch.html"><code>Pitch</code></a> module. The room now rings at the note you picked. Audio In does not care what you do with it — that is the point.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>In an FX Grid the module simply carries the device’s input. In a Poly Grid it enables the resonator trick: key a <a href="comb.html">Comb</a> to the held note and excite it with the recording — noise from the world, tuning from the keyboard. Insert an <a href="amplify.html">Amplify</a> gated by an <a href="adsr.html">ADSR</a> right after Audio In and the recording becomes <em>playable</em>: each note opens a window onto the stream, with an attack and a release.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Audio In","c":"utl"},{"n":"Amplify","c":"utl"},{"n":"Comb","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"ADSR","c":"mov","to":1,"port":"control","label":"per note"}'></div>
+  <p>Gain-stage on arrival. Outside audio owes nothing to the Grid’s nominal ±1: put a <a href="scopes.html">Meter</a> on the input, trim with an <a href="attenuate.html">Attenuate</a>, and only then hit level-sensitive stages — a Wavefolder’s whole character depends on how hard it is fed.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The reference move is Recipe 4’s stated variant: feed Audio In into the Feedback Furnace’s Sum instead of the Union seed. The furnace eats your recordings — every lap folds, shifts, and filters the room a little further from the literal (<a href="concept-feedback.html">Feedback needs a Long Delay</a>). The FX-Grid edition of Grain Static granulates the stream directly, with <a href="mod-delay.html">Mod Delay</a> micro-reads windowed into grains.</p>
+  <p>And beneath all the synthesis, the real room earns its keep as a plain layer: a quiet bed of actual machinery under a synthesized hum sells the fiction — Machine Room, over a machine room.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>The recording as modulator.</b> A <a href="follower.html">Follower</a> on Audio In extracts the material’s loudness contour — the room’s own dynamics open filters and duck layers. Cross-coupling with the world.</p>
+  <p><b>Pitch from the world.</b> <a href="zero-crossings.html">Zero Crossings</a> estimates pitch from the incoming signal — tune oscillators and combs to a found drone, and verify by eye with the 6.1 <a href="tuner.html">Tuner</a>.</p>
+  <p><b>Silence handling.</b> A streamed input means silence in, silence out. For unattended pieces, keep an in-patch source — or a furnace loop with memory — running under the input so the drone survives gaps in the material.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — I/O module (audio input)</li>
+    <li><b>Key controls</b> — few; routing and gain-staging are the real controls</li>
+    <li><b>Sounds like</b> — Whatever the world sends</li>
+    <li><b>Pairs with</b> — <a href="fx-grid.html">FX Grid</a>, <a href="audio-out.html">Audio Out</a>, <a href="follower.html">Follower</a>, <a href="zero-crossings.html">Zero Crossings</a>, <a href="comb.html">Comb</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="logic-family.html">← Sample / Hold · Latch · logic gates</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="audio-out.html">Audio Out →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

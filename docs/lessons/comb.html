@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comb — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Comb in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>Comb</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A few milliseconds of delay, fed back into itself — and suddenly noise has a pitch. Comb is The Grid’s metallic resonator: the singing pipe, the struck girder, the module that turns air into infrastructure.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Comb</code> is a very short delay line with feedback, packaged as a filter. Its name comes from its frequency response: a row of evenly spaced peaks, like the teeth of a comb. Its sound comes from somewhere older — blow across a length of pipe and it sings at pitches set by the pipe’s length; strike a girder and it rings at frequencies set by its dimensions. The Comb’s delay time <em>is</em> that length. Set it, feed the module almost anything, and the input takes on the resonant character of a physical object.</p>
+  <p>Nearly every piece of metal in this manual — ringing pipework, struck girders, singing rails — starts here.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="noise.html"><code>Noise</code></a> (a dark color) into <code>Comb</code> into <code>Audio Out</code>, and hold a note.</li>
+    <li>Raise the feedback toward 85%: the hiss gathers itself into a pitched, metallic ring.</li>
+    <li>Sweep the comb’s frequency — the metal changes size, from small whistling pipes down to something industrial.</li>
+    <li>Key-track it, so the tuning follows the note you play. The room’s plumbing is now an instrument.</li>
+    <li>Flip the feedback negative: a hollower, almost square-like tone appears, roughly an octave down.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Comb","c":"fil"},{"n":"Attenuate","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"S/H LFO · slew","c":"mov","to":1,"port":"feedback","label":"85–95%"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Mix a signal with a delayed copy of itself and interference does the rest. Any frequency whose cycle fits a whole number of times into the delay arrives back in phase and is reinforced; frequencies halfway between arrive inverted and cancel. The result is a series of peaks at 1/T, 2/T, 3/T and so on, where T is the delay time — and evenly spaced peaks are exactly what a harmonic series is. That is why a comb has a <em>pitch</em>: a 4 ms delay puts peaks at 250 Hz and its multiples, and the ear hears a tone. Tuning the delay time is tuning the pitch; shorter delay, higher note.</p>
+  <p><b>Feedback</b> sends the delayed signal around again. Each pass re-applies the interference, so the peaks sharpen from a gentle coloration into true resonances, and the feedback amount becomes a ring-time control: around 50% is a metallic tint, 85–95% is sustained singing, and toward 100% the ring approaches self-sustain. This loop is also the core of physical modeling — a click fired through a tuned feedback delay is the classic plucked-string algorithm (Karplus–Strong).</p>
+  <p><b>Negative feedback</b> inverts the signal on every pass, which moves the reinforced frequencies to the odd series in between. The tone turns hollow and square-ish and sits roughly an octave below the positive setting — a different object made of the same delay.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Frequency</td><td>The delay time, expressed as the pitch it rings at</td><td>Key-tracked to the root</td></tr>
+    <tr><td>Feedback amount</td><td>Ring time — coloration to self-sustained singing</td><td>85–95%, and modulate it</td></tr>
+    <tr><td>Feedback polarity</td><td>Positive is bright metal; negative is hollow, an octave-ish down</td><td>Positive for pipes, negative for wood-and-concrete</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Comb is the trouble layer’s resident metallurgist — the character filter of stage two. Machine Room’s air branch is the canonical patch: <code>Noise</code> (dark) into a Comb key-tracked to the root at ~85% feedback, through an <a href="attenuate.html">Attenuate</a> into the mix — steam and ringing pipework behind the hum. Its brain move is just as canonical: a slewed <a href="sh-lfo.html">S/H LFO</a> at 0.05 Hz drifts the feedback between 85 and 95%, so the pipes swell into song and subside without ever repeating.</p>
+  <p>What you feed it decides what object you get. Sustained noise reads as wind through the structure. Short excitation — a <a href="pluck.html">Pluck</a>-gated burst of noise — reads as the structure being struck: the same wiring as Machine Room’s clank branch, with Comb swapped in for <a href="ripple.html">Ripple</a> when the metal should ring in tune rather than shriek. Tune combs to the root or fifth for infrastructure that sings along; pull them slightly off for wrongness. When you want combs as ambience rather than a voice, <a href="blur.html">Blur</a> is a ready-made bank of four.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Wobble the tuning.</b> A slow LFO on the frequency gives tape-warble metal; push the modulation to audio rate and the resonator grows clangorous sidebands. Depths stay tiny — the comb is touchy about its length.</p>
+  <p><b>Karplus–Strong voice.</b> Sparse triggers through <a href="pluck.html">Pluck</a>, a click of noise into a key-tracked Comb at 95%+ feedback: plucked-cable melodies inside the drone. <a href="tuner.html">Tuner</a> confirms what the metal actually rings at.</p>
+  <p><b>Comb in the furnace.</b> Inside a <a href="long-delay.html">Long Delay</a> feedback loop, a comb stamps its harmonic series onto every pass — the regeneration grows teeth; detuned against the key, the loop turns grindingly inharmonic. Loop rules apply (<a href="concept-feedback.html">feedback discipline</a>): feedback inside feedback accumulates level fast.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (tuned short-delay resonator)</li>
+    <li><b>Key controls</b> — frequency (key-trackable), feedback amount, feedback polarity</li>
+    <li><b>Sounds like</b> — Wind made to sing through pipework; a girder, when struck</li>
+    <li><b>Pairs with</b> — <a href="noise.html">Noise</a>, <a href="pluck.html">Pluck</a>, <a href="blur.html">Blur</a>, <a href="ripple.html">Ripple</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="one-pole-filters.html">← Low-pass / High-pass (one-pole)</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="all-pass.html">All-pass →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

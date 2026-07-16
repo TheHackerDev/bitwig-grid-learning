@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S/H LFO — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on S/H LFO in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>S/H LFO</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The S/H LFO rolls dice on a clock: a new random value at every tick, output as steps or smoothed into glide. Run it slow in slewed mode and it becomes the manual’s most important motion source — the signal that makes a drone wander instead of cycle.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>S/H stands for sample and hold, the oldest trick in analog randomness: take a noise source, and at each tick of a clock, sample its current value and hold it until the next tick. The Grid’s <code>S/H LFO</code> packages the noise, the clock, and the hold into one module — a clocked random generator. Its rate can be free-running or tempo-synced, its output unipolar (0 to 1) or bipolar (swinging both ways around zero), retriggerable or free, and — like the <a href="lfo.html">LFO</a> — per-voice or shared across all voices.</p>
+  <p>The output has two personalities. <b>Stepped</b> jumps squarely to each new value: a staircase. <b>Slewed</b> glides toward each new value — and at slow rates the corners disappear, leaving a curve that eases toward one level, lingers, and moves on.</p>
+  <p>Watch the pressure needle on an old boiler. It doesn’t sweep back and forth like a metronome; it drifts toward a reading, sits, then drifts somewhere new. That needle is a slewed S/H LFO, and it is what aging machinery actually does.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Audio Out</code>; hold a low note.</li>
+    <li>Add <code>S/H LFO</code> at about 0.1 Hz — one decision every ten seconds — and cable it through an <a href="attenuate.html"><code>Attenuate</code></a> (~10%) into the filter’s cutoff.</li>
+    <li>Leave the output stepped. The brightness now jumps to a new setting every ten seconds.</li>
+    <li>Switch the output to slewed. The same decisions become drift — hold the note for two minutes and notice the motion never repeats and never quite rests.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The deep difference from an <a href="lfo.html">LFO</a> is that an LFO’s future is fully known: a 0.05 Hz sine will be at exactly this value again in twenty seconds, forever. A sample-and-hold sequence has no future to know — each tick draws a fresh value unrelated to the last. An LFO <em>cycles</em>; an S/H LFO <em>wanders</em>. Over a drone’s timescales that is the difference between a pendulum and weather, and the ear learns a pendulum faster than you would hope.</p>
+  <p>Slew is what makes the wandering musical. In stepped mode every tick is an event — audible as a jump at most destinations. Slew replaces the jump with travel toward the new target, and when the glide time is a large fraction of the clock interval, the output is always en route and never arrives: pure drift, no steps, no repeats.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Rate</td><td>Clock speed, free (Hz) or tempo-synced</td><td>0.03–0.2 Hz, free-running</td></tr>
+    <tr><td>Stepped / slewed</td><td>Jump to each new value, or glide toward it</td><td>Slewed for drift; stepped for staircase moves</td></tr>
+    <tr><td>Polarity</td><td>Unipolar 0…1 or bipolar around zero</td><td>Bipolar, so drift orbits the target’s set point</td></tr>
+    <tr><td>Mono / poly</td><td>One shared stream, or one per voice</td><td>Poly — stacked voices wander apart</td></tr>
+  </table>
+  <p>Depth lives on the cable, as always: route it through an <a href="attenuate.html">Attenuate</a>, plus a <a href="bias.html">Bias</a> when the target needs its own center.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Comb","c":"fil"},{"n":"Mixer","c":"utl"}]'
+    data-mod='{"n":"S/H LFO · 0.05 Hz","c":"mov","to":1,"port":"feedback","label":"85–95%"}'></div>
+  <p>Every recipe in the manual carries at least one slewed S/H LFO. Foundry Bed eases a pulse width by a few percent; Rust Choir drifts one ring-mod partner ±3 cents so the metal’s beating slowly changes; Machine Room walks a comb’s feedback between 85 and 95% — the hookup above — and Feedback Furnace nudges its delay time ±20 ms for tape-like pitch smear. Grain Static lets the grain rates themselves breathe. The pattern: pick the parameter that represents the machine’s <em>condition</em> — wear, load, temperature — and let it wander a few percent.</p>
+  <p>Division of labor inside the brain: the <a href="lfo.html">LFO</a> supplies motion that should feel cyclic — breathing, rotation, tides — while the slewed S/H LFO supplies motion that should feel like circumstance. Swap one or two members of your slow-LFO lattice for S/H LFOs and even the lattice’s theoretical repetition dissolves.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Drift-of-drift.</b> An S/H LFO on another modulator’s rate — an LFO’s, a <a href="phasor.html">Phasor</a>’s — makes the speed of change itself wander: machinery under varying load, one abstraction deeper.</p>
+  <p><b>Per-voice weather.</b> In poly mode with voice stacking, every stacked voice gets its own private wander — a four-voice drone becomes four slightly different opinions of the same patch.</p>
+  <p><b>Audio-rate abuse.</b> Push the clock into the audible range and you have classic sample-and-hold noise: stepped output at a few hundred Hz into a filter cutoff or pitch input is vintage computer chatter; slewed at the same rates is a drunken siren.</p>
+  <p><b>One decision, eight echoes.</b> Where the S/H LFO makes a stream of decisions, a <a href="shift-register.html">Shift Register</a> spreads each decision across eight delayed taps — patch both and the same random walk ripples through the machine in time.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Random module (clocked random modulation source)</li>
+    <li><b>Key controls</b> — rate/sync, stepped–slewed output, polarity, mono/poly</li>
+    <li><b>Sounds like</b> — Nothing by itself; it is the weather over the patch</li>
+    <li><b>Pairs with</b> — <a href="attenuate.html">Attenuate</a>, <a href="lfo.html">LFO</a>, <a href="dice.html">Dice</a>, <a href="shift-register.html">Shift Register</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="lfo.html">← LFO</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="chance.html">Chance →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

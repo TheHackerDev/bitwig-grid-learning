@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-cords: the patch that’s already wired — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pre-cords: the patch that’s already wired in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Foundations</span></p>
+    <h1>Pre-cords: the patch that’s already wired</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Delete every cable in a Poly Grid, drop in one oscillator, and it still plays — in tune, out the output. Faded stubs on unconnected ports are pre-cords, the default connections that are already wired. Reading them is the difference between a psychic patch and a legible one.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>A <b>pre-cord</b> is a default connection on an unconnected input: until you patch something real into the port, it quietly receives a sensible signal. The Grid draws pre-cords as faded stubs on the port — hover a port and it tells you what its pre-cord delivers.</p>
+  <p>Think of benches in a well-run workshop: power, air, and light are simply there when you arrive. You run your own line only when the default supply is wrong for the job. The Grid pre-plumbs the boring 90% of connections — which note you are playing, whether it is held, where the output goes — so patching starts at the interesting part.</p>
+  <p>The defaults that matter: <b>oscillator pitch inputs follow the played note</b>; <b>envelope gate inputs follow the note gate</b>; and <b>a lone oscillator’s output finds the device output</b>. This is why a <a href="poly-grid.html">Poly Grid</a> makes sound with a single module in it.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>, delete everything, and add one <a href="sine.html"><code>Sine</code></a> — cabled to nothing. Hold a note: it plays, in tune, through the device output. Three pre-cords are doing all the work.</li>
+    <li>Hover the Sine’s pitch input and read the stub: the played note.</li>
+    <li>Cable a <a href="value.html"><code>Value</code></a> into that pitch input. The keyboard goes dead — a real cable replaces the pre-cord entirely.</li>
+    <li>Delete the cable. The stub fades back in and the keyboard returns.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The rule: <b>a pre-cord applies until you patch something real into the port — and then it is gone, replaced rather than summed.</b> This one rule explains almost every “psychic” patch and every patch that suddenly dies. Wire an LFO into an oscillator’s pitch input and the note vanishes from that oscillator: the LFO did not add vibrato, it became the entire tuning. To modulate <em>around</em> the note, make the implicit explicit — take <a href="pitch-in.html">Pitch In</a> (the played pitch as a module), add the attenuated wobble to it with <a href="sum-product.html">Sum</a>, and cable that into the pitch input.</p>
+  <div class="gotcha"><b>Gotcha</b> — Patching into a pre-corded port silently removes its default. If a patch goes quiet or stops tracking the keyboard right after you add a cable, you have displaced a pre-cord that was doing the work. Hover the port and check what it used to receive.</div>
+  <p>Pre-cords are also the map of the note’s context. <a href="pitch-in.html">Pitch In</a> and <a href="gate-in-out.html">Gate In</a> exist for the moment you want to <em>process</em> that context instead of merely receiving it — transpose the pitch before the oscillators see it, latch the gate, or use the gate to fire things that are not envelopes.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Pitch In","c":"pit"},{"n":"Transpose +7","c":"pit","k":"pitch"},{"n":"Pulse","c":"osc","k":"pitch"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Foundry Bed leans on the defaults — its <a href="swarm.html">Swarm</a> and <a href="sub.html">Sub</a> simply follow the note (Sub’s pre-cords track pitch too; parking it an octave down needs only its octave offset, no cable). But the recipe’s fifth-interval layer runs the note through <a href="transpose.html">Transpose</a> first: explicit pitch processing, the first override you learn. The pattern scales — root, +7, +12, −12 layers all fed from one Pitch In through Transposes, or a <a href="scale.html">Scale</a> inserted before the oscillators so generative drift stays in key, Tectonic Drift style.</p>
+  <p>Gates follow the same logic. The envelope pre-cord is what lets a looping one-bar clip drive an entire patch. When a drone must run unattended without a clip, override deliberately: <a href="gate-in-out.html">Gate In</a> → <a href="logic-family.html">Latch</a> → the envelope’s gate input. One tapped note, infinite sustain.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Debug by hovering, not by re-patching.</b> When something re-triggers or tracks the keyboard unexpectedly, hover every input of the offending module before blaming your cables. Pre-cords never appear in the visible cable run; the stub is the only witness.</p>
+  <p><b>Silence has a checklist.</b> A patch that stops sounding usually broke one of the three big defaults: an oscillator’s pitch got hijacked, an envelope’s gate got hijacked, or the output pre-cord stopped applying once you added more modules and never wired <code>Audio Out</code> explicitly.</p>
+  <p><b>Legibility discipline.</b> In patches you will reopen months later, wire the load-bearing paths explicitly even where pre-cords would do. Reserve the defaults for context plumbing; make the musical decisions visible.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Core concept; default connections</li>
+    <li><b>Key ideas</b> — faded stubs; hover to read; replaced, never summed</li>
+    <li><b>Sounds like</b> — The reason an empty-looking patch already plays</li>
+    <li><b>Pairs with</b> — <a href="poly-grid.html">Poly Grid</a>, <a href="pitch-in.html">Pitch In</a>, <a href="gate-in-out.html">Gate In / Gate Out</a>, <a href="concept-signals.html">Everything is a stereo signal</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="concept-phase.html">← Phase is time</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="concept-feedback.html">Feedback needs a Long Delay →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

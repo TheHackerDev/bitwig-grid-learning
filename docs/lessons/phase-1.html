@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase-1 — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Phase-1 in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Phase-1</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A phase-distortion oscillator in the Casio CZ lineage: it bends the clock that reads a simple waveform, and that bend alone walks the tone from mellow hum to snarling, resonant glare — no filter involved.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Phase-1</code> makes sound by <b>phase distortion</b>, the technique behind the mid-1980s Casio CZ synthesizers. Every oscillator is a steady 0→1 ramp reading a stored shape (see <a href="concept-phase.html">Phase is time</a>); Phase-1 warps that ramp — hurrying through part of each cycle, lingering through the rest — under a single <b>distortion amount</b>. At zero the tone is mellow and round; raised, the same stored wave is read into bright, resonant snarl.</p>
+  <p>Picture a turntable whose motor finishes every revolution exactly on time but accelerates and brakes <em>within</em> it. Same groove, same speed on average — completely different sound coming off the needle.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Phase-1</code> → <code>Audio Out</code> and hold a low note. With distortion at zero: soft, almost sine-like.</li>
+    <li>Sweep the distortion amount up by hand. The tone brightens like a filter opening, with a resonant emphasis riding the sweep.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.02 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> into the distortion amount and let it breathe.</li>
+    <li>For contrast, A/B against <a href="sawtooth.html"><code>Sawtooth</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a>: a similar gesture, a different animal.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phase-1","c":"osc"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.02 Hz","c":"mov","to":0,"port":"distortion","label":"slow sweep"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>When the read ramp speeds up, the waveform’s features get compressed into less time — slopes steepen, corners sharpen — and sharper features mean more high harmonics. Where the ramp slows down, features stretch and soften. Crucially, the warped ramp still completes exactly one lap per cycle, so the pitch never moves; only the shape of each cycle changes, which is to say the timbre. This is arithmetic on time itself — the same family of tricks as <a href="phase-skew.html">Ø Skew</a> and <a href="phase-bend.html">Ø Bend</a>, packaged inside the oscillator behind one control.</p>
+  <p>Casio’s goal was analog filter sweeps without filters, and the resemblance is real: rising distortion sounds like a swept cutoff with a resonant peak. The differences are worth knowing. Nothing here rings — there is no feedback circuit, so no resonance runaway and no self-oscillation. The emphasis is welded to the waveform rather than sitting at an independent frequency you can park. And because it is just an oscillator, the sweep is stable, exactly repeatable, and cheap.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Distortion amount</td><td>The mellow → snarling morph; the module’s entire personality</td><td>Base low; modulated over minutes</td></tr>
+    <tr><td>Pitch input</td><td>Pre-corded to the played note</td><td>Root, or a fifth up as a color layer</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Phase-1 is a body layer with <b>evolution built in</b>. Give the distortion amount a very slow LFO — or better, a looping <a href="segments.html">Segments</a> arc drawn over two or three minutes — and the layer’s harmonic content evolves by itself, before the patch’s real filter does anything at all.</p>
+  <p>That enables the two-motion trick: a slow phase-distortion sweep on the oscillator <em>plus</em> an independent cutoff motion on a downstream <a href="low-pass-mg.html">Low-pass MG</a> gives one layer two uncorrelated brightness trajectories, aligning and diverging over minutes — complex evolution from two modules and two cables. It slots into any recipe’s body role: in a Foundry Bed-style bed it replaces <a href="swarm.html">Swarm</a> when you want motion to come from timbre rather than detune width, and a downstream <a href="vowels.html">Vowels</a> turns a slow sweep into a moaning formant drift.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate abuse.</b> Every Grid input runs at audio rate, including this one: push the distortion amount from an oscillator instead of an LFO and phase distortion becomes waveshaping — sidebands, snarl, ring-mod-adjacent hash. Keep the depth low and the layer quiet.</p>
+  <p><b>Build your own PD.</b> A <a href="phasor.html">Phasor</a> through <a href="phase-skew.html">Ø Skew</a> or <a href="phase-bend.html">Ø Bend</a> into any oscillator’s phase input recreates the trick modularly — and extends it to waves Phase-1 doesn’t contain: warp a <a href="scrawl.html">Scrawl</a> drawing or a <a href="wavetable.html">Wavetable</a> read with the same bent clock.</p>
+  <p><b>Two Phase-1s, cents apart.</b> Detune a pair slightly and offset their distortion amounts: beating plus spectral mismatch makes a churning two-voice bed that neither module produces alone.</p>
+  <div class="gotcha"><b>Gotcha</b> — high distortion is genuinely bright, and on high roots it glares. A gentle low-pass after it (even a <a href="one-pole-filters.html">one-pole</a>) civilizes the top without dulling the sweep.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (phase distortion)</li>
+    <li><b>Key controls</b> — distortion amount, pitch input</li>
+    <li><b>Sounds like</b> — A filter sweep performed by the oscillator itself</li>
+    <li><b>Pairs with</b> — <a href="concept-phase.html">Phase is time</a>, <a href="phase-skew.html">Ø Skew</a>, <a href="scrawl.html">Scrawl</a>, <a href="low-pass-mg.html">Low-pass MG</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="swarm.html">← Swarm</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="bite.html">Bite →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

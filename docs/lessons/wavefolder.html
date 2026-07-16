@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavefolder — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Wavefolder in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Wavefolder</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Clippers throw the top of the wave away; the Wavefolder bends it back down into the signal. The harmonics it adds don’t just accumulate — they <em>move</em>. One sine and one folder is very nearly a complete industrial instrument — hence, everywhere in this manual.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Wavefolder</code> is a waveshaper — a module that runs the signal through a fixed transfer curve mapping every incoming sample value to an outgoing one — and its rule is <b>reflection</b>. When the waveform rises past the fold point, the excess is sent back down into range, like sheet steel too wide for the press, folded back over itself. Where a clipper leaves a flat top, a folder leaves a new crease — a valley inside the peak. Push harder and the folds themselves fold: the wave corrugates.</p>
+  <p>This is the West Coast tradition in one module — the Buchla and Serge school that <em>grows</em> harmonics from a plain wave by folding, rather than starting bright and carving away with filters. In this manual it is the signature shaper: Rust Choir’s clang, Feedback Furnace’s in-loop mutation engine.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Wavefolder</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Raise the fold amount slowly from zero. Harmonics sprout one by one; a <code>Spectrum</code> module (<a href="scopes.html">Scopes</a>) shows them appear <em>and slide</em>.</li>
+    <li>Fix the fold at a moderate value, insert an <a href="amplify.html"><code>Amplify</code></a> before the folder, and sweep its level instead. Same transformation — input level and fold amount are two handles on the same door.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.03 Hz into that Amplify’s control and keep holding. The patch now evolves by itself.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A <b>clipper</b> replaces everything beyond its ceiling with the ceiling: information up there is erased, and rising drive brightens the spectrum along one fixed road toward square-ish buzz. A <b>folder</b> reflects the excess, so the waveform gains new peaks and valleys inside every cycle — more direction changes, strong upper partials. The crucial difference: as input level moves, the fold points travel through the waveform, and each partial’s energy rises, falls, and trades places — harmonics <em>migrate</em> rather than pile up. Clipping converts amplitude into density; folding converts it into a timbral trajectory.</p>
+  <p>This yields the manual’s favorite trick, <b>drive-as-melody</b>: with a folder in the path, level stops meaning “louder” and starts meaning “where in the journey.” Feed it a slowly swelling sine — a long envelope or slow LFO on the input <a href="amplify.html">Amplify</a> — and the tone writes its own line.</p>
+  <p>Folders reward simple, smooth input. A sine has one peak per cycle, so it folds into clean, bell-adjacent spectra; a bright sawtooth or full mix has many partials folding at once and turns to hash. The rule: the simpler the input, the more musical the fold — why <a href="sine.html">Sine</a> plus Wavefolder counts as a complete instrument.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Fold amount</td><td>How far past the fold point material reflects — corrugation depth</td><td>15–30% for clang; deep folds only on lone sines</td></tr>
+    <tr><td>Input level (via <a href="amplify.html">Amplify</a> upstream)</td><td>Where on the timbral journey the signal sits — the real performance control</td><td>Modulate this, slowly, always</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The folder owns stage three of the pipeline, <b>grit</b> — and doubles as a source, since a folded sine is a legitimate trouble layer. Rust Choir folds its whole body-plus-metal mix at a gentle ~20% into <a href="blur.html">Blur</a>; intensity rides a 90-second <a href="segments.html"><code>Segments</code></a> loop driving the Amplify on the folder’s input — a long written arc. For struck metal, an <a href="adsr.html">ADSR</a> into the same Amplify gives West Coast plucks — notes that bloom and darken without a filter.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Wavefolder","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Segments · 90 s","c":"mov","to":1,"port":"level","label":"drive arc"}'></div>
+  <p>Feedback Furnace patches a gentle Wavefolder <em>inside</em> its <a href="long-delay.html">Long Delay</a> loop: every revolution refolds the accumulated signal — fresh harmonics every pass — while <a href="freq-shift-plus.html">Freq Shift+</a> spirals them upward. Folding inside feedback is why that patch continuously becomes rather than is (see <a href="concept-feedback.html">Feedback</a>). Keep in-loop folds shallow and the <a href="saturator.html">Saturator</a> ceiling in place — a folder adds energy, never limits it.</p>
+  <div class="gotcha"><b>Gotcha</b> — folding eats bass. Reflection converts a fundamental’s weight into upper partials — a folded low layer thins exactly when it sounds most dramatic. Split with <a href="crossover.html">Crossover-2</a>, fold the mids and highs, leave the <a href="sub.html">Sub</a> untouched.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Asymmetry via Bias.</b> A small DC offset from <a href="bias.html">Bias</a> shifts the wave against the fold points so the halves fold differently — even harmonics join the odd. Follow with a High-pass (<a href="one-pole-filters.html">one-pole filters</a>); the offset survives as DC.</p>
+  <p><b>Audio-rate drive.</b> An oscillator into the input Amplify’s control is amplitude modulation into a folder: the sidebands get folded too. At inharmonic ratios, foundry-grade metal — the wilder cousin of <a href="sum-product.html">Product</a> ring modulation.</p>
+  <p><b>Attitude siblings.</b> When Wavefolder is too polite, the family continues: <a href="soar.html">Soar</a> folds softly and lifts quiet detail, <a href="howl.html">Howl</a> is unstable and feral, <a href="shred.html">Shred</a> mangles outright. Prototype with Wavefolder, then recast.</p>
+  <p><b>Aliasing budget.</b> Deep folds mint very high partials that can reflect off the digital frequency ceiling as unpitched grit. Keep depth moderate on high notes, or darken after the fold — folder-then-<a href="low-pass-mg.html">low-pass</a> tames what folding created.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (wavefolder)</li>
+    <li><b>Key controls</b> — fold amount; the input Amplify</li>
+    <li><b>Sounds like</b> — sheet steel corrugating in slow motion; a sine becoming a foundry</li>
+    <li><b>Pairs with</b> — <a href="sine.html">Sine</a>, <a href="amplify.html">Amplify</a>, <a href="segments.html">Segments</a>, <a href="soar.html">Soar</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="hard-clip.html">← Hard Clip</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="soar.html">Soar →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

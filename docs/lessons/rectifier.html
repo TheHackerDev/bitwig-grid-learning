@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectifier — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Rectifier in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Rectifier</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Delete or flip half of the waveform and a pure tone becomes electricity at work. Rectifier is the shaper behind the Machine Room hum — the octave-doubling, even-harmonic sound of transformers and motors.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Rectifier</code> scales the positive and negative halves of a signal independently — each half anywhere from untouched through silenced to inverted. The extremes are the classical rectifications: <em>half-wave</em> (one half deleted) and <em>full-wave</em> (the negative half flipped up to join the positive).</p>
+  <p>Here the analogy is the literal referent: in electronics a rectifier converts alternating current to direct current, and a power supply full-wave rectifies 50 Hz mains into 100 Hz ripple — the doubled buzz that is the voice of every substation and idling machine. This module does the same to audio, on purpose.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Rectifier</code> → <code>Audio Out</code>, with a <a href="scopes.html"><code>Spectrum</code></a> after the Rectifier.</li>
+    <li>Fix the Sine near 50 Hz with a <a href="pitch.html"><code>Pitch</code></a> module — this drone ignores the keyboard.</li>
+    <li>Set the Rectifier to full-wave: the tone jumps an octave to 100 Hz and even harmonics stack above it. That is a transformer.</li>
+    <li>Ease back toward half-wave: the original 50 Hz returns underneath the buzz — a bigger, older machine.</li>
+    <li>Finish with a one-pole <a href="one-pole-filters.html"><code>High-pass</code></a> at 20–30 Hz — rectification shifts the signal’s average off zero, and the offset has to go.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Rectifier","c":"shp"},{"n":"High-pass","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Pitch · 50 Hz","c":"pit","to":0,"port":"pitch","label":"fixed"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Half-wave</b> passes one polarity and silences the other; the spectrum keeps the original fundamental and gains even harmonics — twice and four times the frequency — plus a DC component. <b>Full-wave</b> folds the negative half upward (the absolute value): every cycle now makes two identical humps, the period halves, and the pitch doubles; the spectrum holds only even multiples of the original, and the original fundamental vanishes. The general law at work: any process that treats a waveform’s two halves differently — any <em>asymmetry</em> — adds even harmonics.</p>
+  <p>The second consequence is <b>DC offset</b>: pushed to one side of zero, the output’s average is no longer zero. DC is inaudible and entirely real — it eats headroom, biases downstream shapers into lopsided behavior, thumps when levels change, and accumulates into disaster inside a <a href="concept-feedback.html">feedback loop</a>. The rule is absolute: a High-pass at 20–30 Hz after Rectifier, always.</p>
+  <p>A family heresy: Rectifier’s curve is made of straight lines through zero, so unlike every other shaper, <em>input level does not change its timbre</em> — a whisper and a roar get the same treatment, only scaled. The color controls are the two half-levels: silenced for half-wave, inverted for full-wave, anywhere between for adjustable asymmetry.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The Machine Room recipe is built on this module: Sine fixed at ~50 Hz → Rectifier (full-wave) → low-pass around 800 Hz is the hum bed, with an <a href="amplify.html">Amplify</a> throbbing at 0.3 Hz as the load of unseen machinery. Swap the fixed Pitch for <a href="root-key.html">Root Key</a> and the hum follows the project key.</p>
+  <p>Beyond the recipe: rectify a slowly beating pair of sines and the beat survives as a mechanical surge inside the octave-up buzz — a motor under varying load. Partial rectification (one half slightly reduced) on a <a href="triangle.html">Triangle</a> bed adds even-harmonic warmth with no octave jump — asymmetry as seasoning. On paper it sits at the grit stage; in practice it lives directly on one oscillator, a source-maker rather than a mix processor.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Envelope followers, demystified.</b> An envelope follower is conceptually a rectifier plus smoothing. Build one from parts — Rectifier (full-wave) into a one-pole <a href="one-pole-filters.html">Low-pass</a> at 1–10 Hz — and choose the smoothing yourself; the stock <a href="follower.html">Follower</a> is this circuit with the wiring hidden.</p>
+  <p><b>Self-ring-modulation.</b> Full-wave rectification multiplies the signal by its own polarity — ring modulation by a square locked to the input’s frequency, which is why rectified and <a href="sum-product.html">Product</a> spectra feel like cousins; Product with a free second oscillator is the unlocked version.</p>
+  <p><b>Moving asymmetry.</b> Crossfade between the clean signal and the rectified copy with a <a href="blend.html">Blend</a> under very slow LFO control: the octave buzz tides in and out, and with it the even harmonics — a machine leaning into and out of its work (high-pass after, as ever).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (half/full-wave rectification)</li>
+    <li><b>Key controls</b> — independent positive and negative half levels</li>
+    <li><b>Sounds like</b> — A substation on a quiet night: 100 Hz and its overtones through concrete</li>
+    <li><b>Pairs with</b> — <a href="sine.html">Sine</a>, <a href="pitch.html">Pitch</a>, <a href="one-pole-filters.html">One-pole filters</a>, <a href="sum-product.html">Sum / Product</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="cheby.html">← Cheby</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="quantizer.html">Quantizer →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

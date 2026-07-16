@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select / Toggle — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Select / Toggle in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Select / Toggle</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Two switches, no fades. <code>Select</code> routes one of several inputs to its output according to a control signal; <code>Toggle</code> flips between two inputs each time a trigger arrives. Hard cuts are how machinery changes state — and how a drone grows sections.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>Where <a href="blend.html">Blend</a> is a mixing valve, these are relays. <code>Select</code> is a rotary selector: the value at its control input chooses which input passes, and everything else is simply not connected. <code>Toggle</code> is a flip-flop — a pull-cord switch that alternates between its two inputs on every pulse, remembering its state between pulses.</p>
+  <p>A crossfade says the two states are related; a cut says a decision was made. Industrial music runs on decisions.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, split a <a href="sawtooth.html"><code>Sawtooth</code></a> into two branches: one through a dark <a href="low-pass-mg.html"><code>Low-pass MG</code></a>, one through a <a href="wavefolder.html"><code>Wavefolder</code></a>.</li>
+    <li>Both branches into <code>Select</code>, Select into <code>Audio Out</code>. Hold a note and flip the selection by hand: a clean cut between calm and aggro.</li>
+    <li>Add a slow <a href="phasor.html"><code>Phasor</code></a> (four bars or so) into <a href="phase-counter.html"><code>Ø Counter</code></a>, and cable the counter’s stepped output into Select’s control.</li>
+    <li>Walk away. The patch now changes state on its own schedule — sections without an automation lane.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A switch routes exactly one chosen input to the output; the choice itself is a signal, so anything can make it — a stepped counter, a gate, a <a href="dice.html">Dice</a> roll, a hand on a mapped knob. Select reads a continuous control and treats its range as zones, one per input. Toggle listens for triggers and keeps a one-bit memory of which input is live; its cousin <a href="logic-family.html">Latch</a> does the same trick for gate states rather than routings.</p>
+  <p>The defining behavior is the discontinuity. At the instant of switching, the output jumps from one waveform’s current value to another’s — a step, which contains energy at every frequency. That is the click you hear on a hard cut. You have three honest options:</p>
+  <p><b>Keep it.</b> A click is a transient, and transients read as mechanism — the relay clack is often exactly the gesture an industrial patch wants.</p>
+  <p><b>Mask it.</b> Switch <em>before</em> something resonant or smearing — a <a href="comb.html">Comb</a>, <a href="blur.html">Blur</a>, a slow filter — and the tail rings through the seam.</p>
+  <p><b>Remove it.</b> Duck the output around the switching moment with a <a href="window.html">Window</a> driven by the same clock, or smooth the control path with <a href="phase-lag.html">Ø Lag</a> so the change lands gently.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Drones need sectional form — the manual’s rule is that <em>something</em> should change every 30–60 seconds — and Select driven by Ø Counter is the cheapest section machine there is: every N cycles of a slow Phasor, a new scene. Switch audio branches for hard scene changes, or, more subtly, switch <em>modulators</em>: the same filter cutoff driven by a drawn <a href="segments.html">Segments</a> arc in scene one and a slewed <a href="sh-lfo.html">S/H LFO</a> in scene two changes the patch’s personality without changing its sound source.</p>
+  <p>Toggle earns its keep on random events: pass sparse triggers through <a href="chance.html">Chance</a> into a Toggle and the machine occasionally re-routes itself — Machine Room’s “a machine doing things, not a loop” principle applied to signal flow.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Random scene choice.</b> <a href="dice.html">Dice</a> into Select’s control picks a random input on every trigger — quantize the randomness with the same <a href="attenuate.html">Attenuate</a>-and-<a href="bias.html">Bias</a> range discipline you use everywhere else, so all zones stay reachable.</p>
+  <p><b>Audio-rate switching.</b> Drive Toggle’s trigger or Select’s control at audio rate and the output chops between sources hundreds of times a second — a brutal gating-modulation hybrid full of aliased edge. Very industrial; keep levels down and a <a href="saturator.html">Saturator</a> after.</p>
+  <p><b>Clicks as excitation.</b> Route the switching clicks into a keytracked Comb or <a href="ripple.html">Ripple</a>: every scene change strikes the patch’s metalwork. The bug becomes the bell.</p>
+  <p><b>Switch the space stage.</b> Alternating between two delay treatments mid-drone reads as the room itself changing — startling, and cheap.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Mix utilities (signal-controlled switch; trigger flip-flop)</li>
+    <li><b>Key controls</b> — Select: control input choosing the active input; Toggle: trigger input</li>
+    <li><b>Sounds like</b> — A relay clack between two worlds</li>
+    <li><b>Pairs with</b> — <a href="phase-counter.html">Ø Counter</a>, <a href="logic-family.html">Latch &amp; logic gates</a>, <a href="blend.html">Blend</a>, <a href="window.html">Window</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="mixer.html">← Mixer</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="lr-mix.html">LR Mix →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

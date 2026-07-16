@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard Clip — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Hard Clip in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Hard Clip</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Everything past the line becomes the line. Hard Clip is the bluntest tool in The Grid — dense odd harmonics, genuine digital hostility, and the one promise no soft shaper can make: the signal will not exceed this level.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Hard Clip</code> is a waveshaper — a fixed transfer curve mapping every input sample to an output sample — whose curve is a straight line that simply stops. Any sample beyond the ceiling is set <em>to</em> the ceiling: flat-top clipping. Picture a planer: whatever rises above the blade’s height is removed, dead flat, no negotiation. Where <a href="saturator.html">Saturator</a> resists by degrees, Hard Clip legislates.</p>
+  <p>It leads two lives here: a sound — the flat, buzzing hostility of overdriven digital systems — and an absolute safety ceiling for feedback patches.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <a href="amplify.html"><code>Amplify</code></a> → <code>Hard Clip</code> → <code>Audio Out</code>, with an <code>Oscilloscope</code> after the clipper (<a href="scopes.html">Scopes</a>).</li>
+    <li>Hold a low note and raise the Amplify’s level from quiet.</li>
+    <li>Watch the tops flatten and march toward a square wave while the buzz blooms.</li>
+    <li>Back off until only the tips clip — the honest working zone for most material.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Sharp corners make dense spectra. A fully clipped sine approaches a square wave: odd harmonics — third, fifth, seventh — at amplitudes falling only as 1/n, a series so slow to decay it stays audible dozens of partials up. That is the buzz. Between clean and square, the flat sections grow with drive and the spectrum brightens steadily toward the same destination — where <a href="wavefolder.html">Wavefolder</a> reorganizes as level moves, Hard Clip only accumulates.</p>
+  <p>Above the ceiling, all level differences are erased — a flat top is flat dynamics. Destruction or welding, depending on intent: swells die, but detuned layers whose peaks hit the same ceiling fuse into a single slab.</p>
+  <p>Now the honest part: <b>aliasing</b>. The series a hard edge generates does not stop at the <b>Nyquist frequency</b> — half the sample rate, the highest frequency digital audio can represent. Harmonics above it fold back down as <em>inharmonic</em> partials, unrelated to the note and moving the wrong way as you play upward. At moderate drive on dark material, negligible; at extreme drive on bright, high sources, plainly audible unpitched grit. Sometimes that is the aesthetic — broadcast-from-the-ruins territory, kin to <a href="bit-8.html">Bit-8</a> and <a href="quantizer.html">Quantizer</a> — but it is never in key. Know which side of the line your patch is on; for loud without grit, <a href="push.html">Push</a> is the substitute.</p>
+  <div class="gotcha"><b>Gotcha</b> — clipping is a loudness machine. Flattening tops raises average level dramatically; an engaged Hard Clip always “wins” a casual comparison. Level-match before judging, and keep monitors low while you set it up (see <a href="concept-metering.html">Metering</a>).</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Job one is the <b>ceiling of last resort</b>. Feedback discipline runs: loop through a <a href="long-delay.html">Long Delay</a>, gain on a dedicated <a href="attenuate.html">Attenuate</a>, a High-pass DC block, Saturator or Hard Clip as ceiling (see <a href="concept-feedback.html">Feedback</a>). Choose it when the experiment wants a wall rather than a cushion — Feedback Furnace’s controlled-runaway move, loop gain past 1.0, needs a mathematical guarantee only a hard ceiling gives. The loop rails against the limit, and the railing becomes the sound: flat, roaring, transmitter-like. Glorious and dangerous; master limiter on.</p>
+  <p>Job two is <b>welding</b>: a detuned stack or body-plus-trouble mix driven modestly into Hard Clip fuses into one aggressive mass — grit-stage material for a drone past warmth. Keep the <a href="sub.html">Sub</a> out (split with <a href="crossover.html">Crossover-2</a>): clipping bass trades clean low weight for midrange harmonics — audible on small speakers, gone as foundation.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Asymmetry via Bias.</b> A small DC offset from <a href="bias.html">Bias</a> before the clipper makes one side of the wave clip first — even harmonics join the odd. The offset survives as DC: follow with a High-pass (<a href="one-pole-filters.html">one-pole filters</a>), doubly so near feedback.</p>
+  <p><b>Clip, then filter.</b> The filter before decides what gets clipped; a dark filter after planes off the fizz and fold-back grit. A clipper between two filters is the controlled version of an uncontrollable module.</p>
+  <p><b>Control-signal abuse.</b> Everything in The Grid is a signal, so heavily clipping a slow bipolar <a href="lfo.html">LFO</a> squares it: an instant pseudo-gate for an <a href="amplify.html">Amplify</a> tremolo, without a second modulator.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (hard clipper)</li>
+    <li><b>Key controls</b> — drive; the Amplify feeding it</li>
+    <li><b>Sounds like</b> — an overloaded transmitter: flat, buzzing, absolutely bounded</li>
+    <li><b>Pairs with</b> — <a href="saturator.html">Saturator</a>, <a href="push.html">Push</a>, <a href="bit-8.html">Bit-8</a>, <a href="attenuate.html">Attenuate</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="heat.html">← Heat</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="wavefolder.html">Wavefolder →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

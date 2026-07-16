@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Scale in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span><span class="kver">6.0</span></p>
+    <h1>Scale</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A quantizer for pitch: whatever wanders in, only notes of the project key come out. This is the module that turns random voltage into music — and the reason a Bitwig 6 generative drone can drift for an hour without one wrong note.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Scale</code>, added in Bitwig 6.0, snaps any pitch signal to the <b>project key signature</b> — the 6.0 feature that sets a key and scale once, project-wide, for every device that cares to follow. Feed Scale a wandering, random, or hand-drawn pitch and it outputs the nearest note the project’s key allows.</p>
+  <p>Think of a drill jig clamped over the workpiece: your hand can wander anywhere, but the bit only ever lands in the template’s holes. The wandering is yours; the holes belong to the project.</p>
+  <p>The module holds no scale of its own — every Scale in every Grid device reads the same project setting, so changing the project key retunes them all at once, instantly, mid-drone.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>, and set the project key signature — A minor will do.</li>
+    <li>Hold a note, and cable an <a href="lfo.html"><code>LFO</code></a> (slow triangle, ~0.1 Hz) through an <a href="attenuate.html"><code>Attenuate</code></a> at ~10% into the Sine’s pitch input: a seasick glissando, music to nobody.</li>
+    <li>Insert <code>Scale</code> between the Attenuate and the pitch input. The smear becomes a slow melody in A minor.</li>
+    <li>Change the project key while it plays. The melody follows, immediately.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"LFO · 0.1 Hz","c":"mov"},{"n":"Attenuate","c":"utl","k":"mod"},{"n":"Scale","c":"pit","k":"mod"},{"n":"Sine","c":"osc","k":"pitch"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Pitch quantization</b> is the mapping of a continuous value onto the nearest member of an allowed set. The input keeps gliding; the output holds one note, then jumps to the next allowed one as the input crosses the boundary between them. Continuous in, stepped out — a staircase fitted to the key.</p>
+  <p>Why generative drones need it: a random voltage is a probability, not a melody. Unquantized, it lands between notes and reads as detuned mess; quantized, the same randomness becomes choice among sanctioned options. Chance decides <em>which</em> note — the key decides <em>which notes exist</em>. The manual’s evolution toolbox calls this “random, but civilized,” and its canonical form is <a href="dice.html">Dice</a> → Scale: a new random value on each trigger, corrected into the key before anyone hears it.</p>
+  <p>Two habits make it musical. <b>Confine the range first</b>: an <a href="attenuate.html">Attenuate</a> and <a href="bias.html">Bias</a> before Scale squeeze the wandering into a window — ±1 octave, say — which is the spread control of a generative voice. <b>Slew afterward, not before</b>: a slew placed after Scale (the recipes use Ø Lag) turns the staircase’s jumps into glissandi between real notes, while slewing before merely changes when the jumps happen.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Scale is the core of the <b>Tectonic Drift</b> recipe: three voices, each <a href="dice.html">Dice</a> → Attenuate + Bias → Scale → slew → <a href="wavetable.html">Wavetable</a> pitch, re-rolled by slow triggers at unrelated rates. Three voices re-choosing in-key notes on different clocks make an ever-shifting chord that cannot leave the key. Under them, <a href="root-key.html">Root Key</a> pins a static sub — drift over bedrock, which is what keeps a long drone listenable.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Dice","c":"mov"},{"n":"Scale","c":"pit","k":"mod"},{"n":"Ø Lag","c":"phs","k":"pitch"},{"n":"Wavetable","c":"osc","k":"pitch"}]'></div>
+  <p>A slewed <a href="sh-lfo.html">S/H LFO</a> through Scale is the same idea without triggers: continuous random drift converted into stepped, in-key wandering. And at the arrangement level the project key itself becomes a performance control — change it once per section and every Scale (and Root Key) module in every patch follows. One click modulates the entire piece.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Transpose order.</b> <a href="transpose.html">Transpose</a> before Scale gets quantized afterward and stays in key. Transpose after Scale shifts the finished result and can leave the key — parallel planing, a deliberate outside color. Both are legitimate; know which one you patched.</p>
+  <p><b>Boundary chatter.</b> An input hovering at the border between two allowed notes flips back and forth between them. Reduce the modulation depth, smooth the source, or keep the trill as texture — but choose, because at drone timescales an accidental trill is very audible.</p>
+  <p><b>Sparser is calmer.</b> The fewer notes the project scale allows, the more often the same ones recur. Sparse scales give a generative voice gravity and repetition; dense ones give it restlessness. Choose the project scale as a density control, not just a color.</p>
+  <p><b>Fast abuse.</b> Everything in The Grid runs at audio rate, Scale included: a fast random source in gives an in-key trill-arpeggio shimmer out — ornament rather than melody, useful very quietly over a static bed.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch utility (key-signature quantizer)</li>
+    <li><b>Key controls</b> — the project key signature itself; range set upstream with Attenuate + Bias</li>
+    <li><b>Sounds like</b> — random voltage walking in and behaving itself</li>
+    <li><b>Pairs with</b> — <a href="dice.html">Dice</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="root-key.html">Root Key</a>, <a href="scale-steps.html">Scale Steps</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="zero-crossings.html">← Zero Crossings</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="scale-steps.html">Scale Steps →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

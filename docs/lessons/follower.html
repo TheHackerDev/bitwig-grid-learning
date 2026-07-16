@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follower — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Follower in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>Follower</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Follower listens to audio and outputs its loudness as a control signal — an envelope nobody programmed, extracted live from the sound itself. It is how the layers of a patch stop being parallel tracks and start behaving like coupled machinery.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>An envelope follower answers one question continuously: how loud is this signal right now? Feed it audio and it outputs the loudness contour as a signal you can patch anywhere. Where <a href="adsr.html">ADSR</a> generates an envelope from a gate, <code>Follower</code> extracts one from sound — swells, hits, and silences arrive as rises, spikes, and falls on a cable. The module also carries an amplifier normalled to its detector, so it can sit directly in an audio path when that is convenient; for the techniques below, the envelope output is the star.</p>
+  <p>Unscrew the needle from a VU meter and solder it to another machine’s throttle — that is Follower. Or picture the foreman who watches one machine and adjusts a second accordingly. Either way, the patch starts to supervise itself.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Build two layers into a <code>Mixer</code> → <code>Audio Out</code>: a bed (<code>Swarm</code> → <code>Low-pass MG</code>) and a trouble layer (<code>Noise</code> → key-tracked <a href="comb.html"><code>Comb</code></a> with high feedback, through an <code>Attenuate</code>).</li>
+    <li>Add <code>Follower</code> and feed it the bed’s audio, tapped after its filter.</li>
+    <li>Cable the Follower’s envelope through an <a href="attenuate.html"><code>Attenuate</code></a> (~10%) into the trouble layer’s comb feedback.</li>
+    <li>Let the bed swell — its lattice LFO on the cutoff will do it, or ride its mixer level by hand. When the bed breathes in, the metal wakes. That is cause and effect, and you can hear it.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Envelope detection is rectification plus smoothing. Audio swings both ways around zero, and loudness is the size of the swing — so the follower discards polarity and smooths what remains into a contour. All the design lives in the smoothing, and it is a genuine tradeoff. Track fast, and the contour still carries ripple at the source’s own frequency: follow a 50 Hz hum with milliseconds of smoothing and your “loudness” wobbles at 100 Hz, which turns into growl at whatever it modulates. Track slow, and the contour lags — hits arrive late and swells get flattened. Asymmetric smoothing — fast attack, slow release, in compressor language — reacts quickly and lets go reluctantly, which suits event detection.</p>
+  <p>For drone cross-coupling, err slow in both directions: you want the tide, not the waves.</p>
+  <p>This is also sidechain thinking with the covers off. A compressor is just a detector wired to a gain element; here they are separate modules — Follower as the detector, <a href="amplify.html">Amplify</a> as the gain it drives — which means the “compressor” can duck or excite <em>anything</em>: cutoff, fold drive, delay mix, pitch. As always, depth and direction live on the cable: a negative <a href="attenuate.html">Attenuate</a> turns excitation into ducking.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This is the manual’s cross-coupling technique. Follower on layer A → Attenuate → a parameter of layer B, and the two canonical moves: the bed’s swells <em>open the trouble layer’s filter</em> — the machine works harder as the furnace roars — and the clank branch <em>ducks the hum</em> — Follower on the clanks, through an inverting Attenuate, into the hum’s Amplify, so every strike pushes the room back. Two cross-couplings are enough to make a patch feel <em>causal</em>: machinery with interacting parts, rather than layers sharing a bus.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"SVF","c":"fil"},{"n":"Mixer","c":"utl"}]'
+    data-mod='{"n":"Follower (bed)","c":"mov","to":1,"port":"cutoff","label":"x0.1"}'></div>
+  <p>Rust Choir’s “evolve it” move is cross-tuning: Follower on the saw body → the ring-mod partner’s pitch attenuator, so the drone’s own swells re-tune the metal. Dynamics and intonation become one system; the patch bends under its own weight.</p>
+  <div class="gotcha"><b>Gotcha</b> — Keep depths small; cross-coupling loves to oscillate. If A drives B and B — even indirectly, through the mix — drives A, you have built a slow control-loop oscillator, and the patch begins pumping on a rhythm nobody chose. Occasionally that is a gift. When it isn’t, halve every depth and reintroduce one coupling at a time.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>A governor for the furnace.</b> Follower on a <a href="concept-feedback.html">feedback</a> loop’s output, through an inverting Attenuate, nudging the loop-gain Attenuate downward: blooms now self-limit. That is automatic gain control — the Feedback Furnace gets a thermostat.</p>
+  <p><b>Let the world conduct.</b> In an <a href="fx-grid.html">FX Grid</a>, <a href="audio-in.html">Audio In</a> → Follower turns a field recording’s dynamics into the patch’s controller — a real machine’s duty cycle playing your filters.</p>
+  <p><b>Ripple as timbre.</b> Deliberately under-smooth a tonal source and the contour carries its fundamental as ripple; a tiny dose into a filter cutoff adds a growl correlated with the source — a detection artifact promoted to timbre.</p>
+  <p><b>Who is winning.</b> Follow two layers and subtract one from the other (invert with Attenuate, add with <a href="sum-product.html">Sum</a>): the result says which layer currently dominates. Drive a <a href="blend.html">Blend</a> between the patch’s calm and aggressive branches with it.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Envelope module (audio-driven detector with normalled amplifier)</li>
+    <li><b>Key controls</b> — smoothing response (attack and release behavior)</li>
+    <li><b>Sounds like</b> — Nothing; it is how one layer hears another</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="attenuate.html">Attenuate</a>, <a href="audio-in.html">Audio In</a>, <a href="blend.html">Blend</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="segments.html">← Segments</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="delay.html">Delay →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

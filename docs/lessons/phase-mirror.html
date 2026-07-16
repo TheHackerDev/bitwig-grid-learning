@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Mirror — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Mirror in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Mirror</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Mirror folds a climbing ramp into a triangle: the read head travels out, then travels back. The wrap-around jump disappears — and with it, the click every loop otherwise threatens to make.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Mirror</code> takes a phase ramp (see <a href="concept-phase.html">Phase is time</a>) and folds it: instead of climbing to 1 and snapping back to 0, the output climbs to 1 and walks back down. Whatever reads it is scanned forward, then backward, alternating forever.</p>
+  <p>Think of the bed of a metal planer: the workpiece slides under the cutter, then slides back, machining in both directions. Nothing ever jumps home — the motion simply reverses.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>, delete the default oscillator, and cable a <a href="phasor.html"><code>Phasor</code></a> at about 110 Hz straight into <code>Audio Out</code>. Hold a note: a bright buzz — a raw ramp is a sawtooth.</li>
+    <li>Insert <code>Ø Mirror</code> between them. The buzz turns mellow and hollow: a folded ramp is a triangle, and you just heard the difference between a saw’s full harmonic series and a triangle’s sparse, fast-fading odd harmonics.</li>
+    <li>Add an <code>Oscilloscope</code> and compare: ramp versus tent.</li>
+    <li>Slow the Phasor to 0.05 Hz and imagine that tent as a journey — out for ten seconds, home for ten. That is a scan you will use.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Two consequences follow from the fold, and they are the whole module.</p>
+  <p><b>The seam vanishes.</b> A wrapping ramp has one discontinuity per cycle — the snap from 1 to 0 — and anything it reads can tick there unless the material happens to match at both ends. The mirrored ramp is continuous everywhere. Whatever it scans — a <a href="wavetable.html">Wavetable</a>, a <a href="data-tables.html">Steps</a> score, a <a href="window.html">Window</a> — is entered and left smoothly. Mirror is the structural de-clicker; <a href="phase-lag.html">Ø Lag</a> is the cosmetic one.</p>
+  <p><b>Half of everything plays backward.</b> The return pass reads the material in reverse. Symmetric material does not care; asymmetric material — anything with an attack end and a tail end — behaves differently on the way back (see <a href="phase-reverse.html">Ø Reverse</a> for why). At audio rate that turns a saw-shaped read into a triangle-shaped one; at scan rates it turns a drawn score into a palindrome.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Ping-pong scanning is the signature move. A slow mirrored ramp on a wavetable read sweeps out and back like a tide — and, crucially, there is no reset moment. Drones die at reset moments; the listener hears the machinery of the loop instead of the weather of it. The same logic applies to the evolution score: a mirrored master timeline turns a four-minute <a href="data-tables.html">Steps</a> arc into an eight-minute there-and-back with the loop point hidden inside the turn.</p>
+  <p>In Grain Static territory, mirrored grain reads play each grain forward then backward — seamless micro-loops, a noticeably softer cloud.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Skew before Mirror</b> makes leaning triangles — the saw-to-triangle continuum in between, dialable, with pitch pinned throughout (<a href="phase-skew.html">Ø Skew</a>).</p>
+  <p><b>Palindromes trade novelty for seamlessness.</b> Each mirrored loop contains its own retrograde, so the material repeats twice as often as you drew it. If a score starts feeling too symmetric, mirror only some tables and let others wrap normally — the seam hides where the mirrored layers cover it.</p>
+  <p><b>Free triangle versions of everything.</b> Any ramp-driven read gains a darker, rounder sibling by dropping Mirror in the cable — one module, no new oscillator, useful when a layer is right but too bright.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (fold to triangle)</li>
+    <li><b>Key controls</b> — the fold itself; feed it any ramp</li>
+    <li><b>Sounds like</b> — Ping-pong instead of loop; saw becomes triangle</li>
+    <li><b>Pairs with</b> — <a href="phasor.html">Phasor</a>, <a href="wavetable.html">Wavetable</a>, <a href="phase-reverse.html">Ø Reverse</a>, <a href="data-tables.html">Data tables</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-bend.html">← Ø Bend</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-reverse.html">Ø Reverse →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

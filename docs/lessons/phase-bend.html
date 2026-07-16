@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Bend — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Bend in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Bend</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The curved cousin of Ø Skew: Bend bows the whole ramp instead of creasing its middle. Gentler harmonics, smoother scans — the polite way to warp time.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Bend</code> curves a phase ramp continuously. Where <a href="phase-skew.html">Ø Skew</a> creases the ramp like folded sheet metal — two straight slopes meeting at a moved midpoint — Bend bows it like a plank under load: one smooth arc from 0 to 1, no corner anywhere.</p>
+  <p>The effect on time is the same family (see <a href="concept-phase.html">Phase is time</a>): each cycle still takes exactly as long, but the read head lingers in one region and hurries through the other. The difference between the two modules is manners — a kink versus a curve.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="phasor.html"><code>Phasor</code></a> (pitch-tracked) → <code>Ø Bend</code> → the phase input of a <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>. Hold a note.</li>
+    <li>Sweep the bend amount: the sine warms and brightens gradually — harmonics arrive in a softer wave than Skew delivers.</li>
+    <li>Swap Ø Bend for Ø Skew and back again. Crease versus bow: same idea, different temper.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Standard spectrum theory says sharp corners in a waveform sustain strong high harmonics, while smooth curvature rolls them off quickly. A read driven by a kinked ramp inherits the kink; a read driven by a bowed ramp inherits only curvature. Bend therefore adds color before it adds edge — the tone leans and thickens but stops short of Skew’s buzz, no matter how far you push. When you want a drone’s harmonics to swell like heat rather than bite like teeth, this is the warp.</p>
+  <p>On slow ramps, Bend is a dwell control. A bowed scan across a <a href="wavetable.html">Wavetable</a> lingers near one end of the table and sweeps through the rest — the difference between a camera panning at constant speed and one that eases in and out. The loop length never changes; only where the attention goes.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Bend suits the manual’s small-motion philosophy — many shallow modulations beat one deep one. Wobble its amount gently from a slow <a href="lfo.html">LFO</a> through an <a href="attenuate.html">Attenuate</a> on an oscillator or wavetable phase input and the drone breathes harmonically without anything so obvious as a filter sweep. It is timbre motion below the threshold of “an effect happening.”</p>
+  <p>On the master evolution timeline, a bowed ramp re-paces your whole drawn score: the same four-minute arc eases out of its climax instead of marching through it — one module instead of redrawing every table.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Bend after Skew.</b> Crease plus bow gives asymmetric curved warps — a catalog of ramp shapes from two small modules, each shape a different steady-state timbre from the same oscillator.</p>
+  <p><b>Bent windows.</b> Ø Bend ahead of a <a href="window.html">Window</a> reshapes fade character — envelopes that bloom late or spill early, without touching the window shape itself.</p>
+  <p><b>Pushed to the wall,</b> any warp steepens one end of the ramp. If a bent read ever ticks at the wrap seam, smooth it with <a href="phase-lag.html">Ø Lag</a> or gate the seam with a Window — the standard phase-family first aid.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (continuous curve warp)</li>
+    <li><b>Key controls</b> — bend amount and direction</li>
+    <li><b>Sounds like</b> — The polite end of phase warping; color without buzz</li>
+    <li><b>Pairs with</b> — <a href="phase-skew.html">Ø Skew</a>, <a href="wavetable.html">Wavetable</a>, <a href="phasor.html">Phasor</a>, <a href="phase-lag.html">Ø Lag</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-skew.html">← Ø Skew</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-mirror.html">Ø Mirror →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

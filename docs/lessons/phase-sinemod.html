@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Sinemod — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Sinemod in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Sinemod</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Sinemod adds a sine-shaped wiggle to a phase ramp’s steady climb — phase modulation without patching a second oscillator. One module takes a hum from clean to snarling.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Sinemod</code> perturbs a phase ramp: on top of the steady rise it adds a small sinusoidal back-and-forth, so the read head trembles around its path — slightly ahead, slightly behind, over and over. That trembling read is <b>phase modulation</b> (PM), the technique behind the classic digital FM synths, delivered here as one module in the phase chain (see <a href="concept-phase.html">Phase is time</a>).</p>
+  <p>Think of a worn bearing. The shaft still turns at exactly its speed, but it shivers as it goes. The rotation is your pitch; the shiver is the snarl.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="phasor.html"><code>Phasor</code></a> (pitch-tracked) → <code>Ø Sinemod</code> → the phase input of a <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Raise the wiggle’s depth: clean sine, then bright, then clangorous metal.</li>
+    <li>Change the wiggle’s rate relative to the note: near simple ratios the tone stays brassy and harmonic; awkward in-between settings turn it bell-like and inharmonic.</li>
+    <li>Back the depth off to a whisker. Not an effect anymore — just an oscillator that sounds slightly alive.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor","c":"phs"},{"n":"Ø Sinemod","c":"phs","k":"phase"},{"n":"Sine","c":"osc","k":"phase"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Gentle PM theory. Wiggling the read position is equivalent to wiggling the instantaneous frequency — PM and FM are near-twins. The result is <b>sidebands</b>: new partials at the carrier frequency plus and minus multiples of the wiggle rate. Depth decides how many sidebands appear, which the ear hears as brightness; the ratio between wiggle rate and ramp rate decides where they land. Whole-number ratios stack them on the harmonic series — brassy, tonal. Non-integer ratios scatter them between harmonics — bells, clangs, the manual’s beloved 1:1.41 and 1:2.76 territory.</p>
+  <p>The drone-critical property is <b>pitch stability</b>. The wiggle averages to zero, so the ramp’s mean rate — the perceived pitch — never moves. You can push a drone deep into snarl and it will not drift out of tune, which is exactly why the concept chapter recommends modulating phase rather than frequency.</p>
+  <p>Versus patching audio into an oscillator’s phase input: same math, one module. Sinemod deletes the second oscillator — the modulator lives inside.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Ø Sinemod is a one-module trouble layer. Insert it into any voice’s phase path, set an inharmonic ratio, and modulate the depth slowly — a 90-second <a href="segments.html">Segments</a> arc on depth is an intensity ramp in the Rust Choir manner, hum to grind and back. Under it, keep the consonant foundation the pipeline asks for; the sidebands supply the machine on top.</p>
+  <p>On grain engines, a touch of Sinemod on the wavetable read head adds per-grain shimmer — Grain Static with a metallic edge. And at tiny depths on any static oscillator it is simply animation: the difference between a tone and a tone with current running through it.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Series Sinemods behave like operator stacks:</b> each stage modulates an already-modulated read, and brightness multiplies fast. Halve every depth you were about to use.</p>
+  <p><b>Sub-audio Sinemod on an evolution timeline</b> makes the score breathe forward and back. Push the depth far enough and time momentarily reverses — tables re-read a few steps backward. Usually interesting, occasionally exactly wrong; audition before you commit.</p>
+  <p><b>Depth is the danger knob.</b> Like Feedback Furnace’s loop gain, Sinemod depth deserves its own labeled control mapped to a remote — one knob from clean to feral is a performance instrument, not a setting.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (sinusoidal phase modulation)</li>
+    <li><b>Key controls</b> — wiggle depth; wiggle rate relative to the ramp</li>
+    <li><b>Sounds like</b> — FM-style metal grown from one module; a bearing about to fail</li>
+    <li><b>Pairs with</b> — <a href="sine.html">Sine</a>, <a href="phasor.html">Phasor</a>, <a href="wavetable.html">Wavetable</a>, <a href="segments.html">Segments</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-formant.html">← Ø Formant</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-counter.html">Ø Counter →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

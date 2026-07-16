@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheby — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Cheby in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Cheby</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Most shapers answer “more.” Cheby answers “which.” Its polynomial curves convert a sine into specific harmonics — dial overtones in and out like drawbars, and design bell and metal spectra on purpose.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Cheby</code> is a waveshaper built on Chebyshev polynomials — transfer curves with a property close to a magic trick: pass a full-scale sine through the nth curve and out comes the nth harmonic, alone. Blend curves and you are mixing exact overtones, not distorting.</p>
+  <p>Think of a tonewheel organ’s drawbar rail: each bar adds one overtone at a chosen strength — a spectrum you <em>set</em>, not hope for. Cheby is that rail, implemented as distortion: surgical overtone design for bell and metal tones.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> → <code>Cheby</code> → <code>Audio Out</code>, with a <a href="scopes.html"><code>Spectrum</code></a> after Cheby. Hold a note.</li>
+    <li>With the sine at full level, raise the harmonic amounts one at a time and watch: single spikes appear exactly on harmonics two, three, four — the whole argument.</li>
+    <li>Insert an <a href="amplify.html"><code>Amplify</code></a> before Cheby and lower it: the spikes smear and the spectrum slides toward the fundamental — a feature, explained below.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sine","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Cheby","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"ADSR","c":"mov","to":1,"port":"gain","label":"spectral decay"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The nth Chebyshev polynomial answers a precise question: what curve turns a full-scale sine into exactly the nth harmonic? (The second gives the octave, the third the twelfth.) Because the curves are matched to the sine’s own shape, the distortion lands entirely on one overtone instead of spraying across the series, and a blend of them is additive synthesis by other means: an amount per harmonic, a printed mixture.</p>
+  <p>The fine print defines the instrument. The conversion is exact only at <em>full scale</em> — the edges of The Grid’s nominal −1…+1 range; below that, each polynomial leaks a mixture of lower harmonics and the output slides toward the fundamental. Input level is not loudness here but a spectral morph control: an envelope on the input gain gives bright overtones at the attack, sinking to a pure fundamental in the tail — struck metal, where high partials die first.</p>
+  <p>Second caveat: Cheby is calibrated for sines. Complex sources intermodulate — every pair of partials breeds sum and difference products — and the surgical promise fades into ordinary distortion. Feed it a <a href="sine.html">Sine</a>, or nearly-sine material such as a heavily low-passed layer.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Harmonic amounts</td><td>Which overtones the curve produces at full scale</td><td>Two or three, not all — sparse reads as metal</td></tr>
+    <tr><td>Input level (Amplify before)</td><td>Spectral morph: full = the printed recipe, lower = darker</td><td>Modulate this, slowly</td></tr>
+  </table>
+  <div class="gotcha"><b>Gotcha</b> — even-numbered harmonics come from even-symmetric curves, which also emit a DC offset (a constant push off zero) that varies with input level — modulate the drive with evens in the blend and the patch thumps subsonically. A <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz after Cheby ends the problem.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Cheby builds the <em>harmonic</em> kind of metal — overtone stacks that read as struck or bowed rather than the inharmonic foundry clang of ring modulation. In a Rust Choir-style patch it is the civilized counterpart: keep the <a href="sum-product.html">Product</a> pair for the feral partials and add a Cheby voice for the tuned bell above them; the two metals disagree beautifully. For motion, hand the input Amplify to the brain: a slow <a href="lfo.html">LFO</a> tide is drawbars pushed by weather; a <a href="follower.html">Follower</a> coupling — bed swells brightening the Cheby voice — makes the overtones answer the room.</p>
+  <p>It sits at the grit stage but behaves like a source designer: place it on its own sine voice, not on the mix.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Drawbar drone.</b> Split one Sine into parallel Chebys, one harmonic each, each with its own slow level LFO — a hand-built additive organ with per-partial evolution, cheaper than the stacked-sine organ in the <a href="sine.html">Sine</a> lesson.</p>
+  <p><b>Beating input.</b> Two sines a few hertz apart make a tone whose level ripples at the beat rate; through Cheby the ripple becomes spectral flutter — the recipe breathes at 3 Hz. Machine shimmer, free.</p>
+  <p><b>Full-scale discipline.</b> Anything upstream that changes level — filters above all — changes the recipe too: a filter before Cheby makes every cutoff move double as a spectral morph. Sometimes that is the patch.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (Chebyshev polynomial shaper)</li>
+    <li><b>Key controls</b> — per-harmonic amounts; input level, the hidden morph control</li>
+    <li><b>Sounds like</b> — A bell being designed rather than struck</li>
+    <li><b>Pairs with</b> — <a href="sine.html">Sine</a>, <a href="amplify.html">Amplify</a>, <a href="adsr.html">ADSR</a>, <a href="one-pole-filters.html">One-pole filters</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="shred.html">← Shred</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="rectifier.html">Rectifier →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

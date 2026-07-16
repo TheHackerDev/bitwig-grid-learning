@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sub — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Sub in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Sub</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A purpose-built foundation oscillator: six waveforms, an octave offset, and pre-cords that already follow the note. The layer you feel more than hear — and every drone in this manual stands on one.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Sub</code> is a companion sub-oscillator: a source designed to sit <em>under</em> a main stack. You pick one of its six waveform options, set the octave offset, and it is done — its pitch input is pre-corded to follow the played note, so it lands already tuned one or two octaves below whatever the patch plays (see <a href="concept-pre-cords.html">Pre-cords</a>).</p>
+  <p>Think of a building’s foundation. Nobody photographs it, nobody hums along to it, and if you remove it, everything above turns to cardboard. A drone without a sub layer sounds thin in ways listeners can’t name; with one, the same patch acquires physical weight.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Start from any bed — say <a href="swarm.html"><code>Swarm</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a>, the Foundry Bed opening.</li>
+    <li>Add <code>Sub</code> and a <a href="mixer.html"><code>Mixer</code></a>: bed into channel 1, Sub into channel 2, Mixer to <code>Audio Out</code> — the Sub bypasses the filter.</li>
+    <li>Set the Sub to −1 octave and hold a low note. Pull its channel down and back up: the floor vanishes and returns.</li>
+    <li>Step through the six waveforms and pick by feel — rounder shapes give pure weight, slightly brighter ones add a touch of audible pitch. Foundry Bed uses a triangle-ish one.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Functionally, Sub collapses an oscillator plus a <a href="transpose.html">Transpose</a> and the pitch bookkeeping into one box with an octave switch. The pre-cord means zero cables before it is musical — drop it into any patch and the foundation follows the song.</p>
+  <p>The deeper lesson is how hearing works down there. Below roughly 120 Hz the ear stops resolving waveform detail and starts registering weight; subtle timbral differences blur, but level and solidity read loud and clear. Consequences: one clean sub layer outperforms three stacked ones (low layers drift in and out of phase and carve unpredictable holes in each other), and low frequencies that differ between left and right collapse badly on real playback systems — which is why the manual’s stereo strategy is blunt: <b>keep the sub mono</b>, and let everything above ~300 Hz drift apart.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Waveform (six options)</td><td>How much audible color rides the weight</td><td>Round for pure floor; triangle-ish for glow</td></tr>
+    <tr><td>Octave offset</td><td>How far below the stack it sits</td><td>−1 for weight, −2 for tectonic rumble</td></tr>
+    <tr><td>Pitch input</td><td>Pre-corded to the played note</td><td>Leave it; or feed a fixed <a href="pitch.html">Pitch</a></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Sub is the <b>foundation</b> of the sources stage, and its special privilege is skipping the rest of the pipeline. Foundry Bed routes it straight to the Mixer, around the filter, so resonance never thins the floor. Machine Room parks one an octave under its 50 Hz hum, at a small level. Tectonic Drift builds the idea into architecture: <a href="root-key.html">Root Key</a> → Transpose (−24) → Sub, a static anchor under three generative voices — drift over bedrock, which is what keeps minutes of wandering listenable.</p>
+  <p>Keep it out of the <b>space stage</b>. Chorus, <a href="blur.html">Blur</a>, and delays smear phase, and smeared lows mean mud plus mono-collapse trouble. If the patch shares one output path, split with <a href="crossover.html">Crossover-2</a>: lows stay dry and centered, everything above goes to the wash.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Fixed-pitch patches.</b> The pre-cord follows the keyboard — in a drone pinned by a <a href="pitch.html">Pitch</a> module (Machine Room’s hum ignores the keys entirely), patch that same Pitch into the Sub’s pitch input, or the foundation will wander off with the keyboard while the hum stays put.</p>
+  <p><b>Cross-couple the floor.</b> A <a href="follower.html">Follower</a> on the clank or trouble branch, inverted and small, into an <a href="amplify.html">Amplify</a> on the Sub: events momentarily duck the floor, and the patch starts to feel causal — load on a motor rather than layers on a timeline.</p>
+  <p><b>One sub to rule.</b> If both −1 and −2 tempt you, keep the second far quieter; two loud low octaves beat against each other. And watch a real meter (<a href="concept-metering.html">Metering</a>) — sub content eats headroom invisibly, and your final <a href="saturator.html">Saturator</a> will tell you about it too late.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (sub-oscillator companion)</li>
+    <li><b>Key controls</b> — waveform select, octave offset, pitch input (pre-corded)</li>
+    <li><b>Sounds like</b> — The building’s foundation: felt in the chest, absent from memory</li>
+    <li><b>Pairs with</b> — <a href="crossover.html">Crossover-2</a>, <a href="mixer.html">Mixer</a>, <a href="root-key.html">Root Key</a>, <a href="concept-pre-cords.html">Pre-cords</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="pulse.html">← Pulse</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="union.html">Union →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

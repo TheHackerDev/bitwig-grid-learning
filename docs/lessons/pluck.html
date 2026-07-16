@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluck — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pluck in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>Pluck</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Pluck is a decay envelope with the amplifier built in: trigger in, audio through, a struck event out. Aim a burst of noise through it at a resonant filter and The Grid does physical modeling without admitting it.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Pluck</code> is an envelope voiced like a plucked string — sharp onset, natural die-away — wrapped around its own amplifier, so audio can pass through the module and be shaped directly. One box does what <a href="ad-ar.html">AD</a> plus <a href="amplify.html">Amplify</a> do in two: envelope and gain stage, pre-married.</p>
+  <p>Think of the hammer action in a piano, or a mallet meeting a girder. The contact lasts milliseconds; everything you actually hear is the object ringing afterward. Pluck is the contact. The module you put after it is the object.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Noise</code> → <code>Pluck</code> → <a href="ripple.html"><code>Ripple</code></a> → <a href="attenuate.html"><code>Attenuate</code></a> → <code>Audio Out</code>.</li>
+    <li>Play a note. Pluck’s gate is pre-corded to the note gate, so each note-on strikes one burst of noise into the filter.</li>
+    <li>Raise Ripple’s resonance — Machine Room uses its Fire mode, pushed hard — until each strike leaves a long metallic ring.</li>
+    <li>Sweep Pluck’s decay: a few milliseconds is a tick with a pure ring; around 100 ms, a mallet thud; toward a second, a scrape.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>This is <b>exciter–resonator</b> synthesis, the poor man’s physical modeling. Nearly every struck or plucked sound in the world is a brief, broadband excitation driving a resonant body; the body filters the burst down to the frequencies it likes and rings them out. Noise is the perfect exciter because it contains every frequency — the resonator, a <a href="comb.html">Comb</a> or Ripple, decides which survive. When the excitation is much shorter than the ring, the ear stops hearing “noise, then filter” and starts hearing <em>material</em>: steel, glass, pipework. The contact’s length and hardness are Pluck’s decay; the object’s size and metal are the resonator’s tuning and resonance.</p>
+  <p>Machine Room writes the same branch with the amplifier exposed — Chance → Pluck → Amplify gating Noise → Ripple — which is exactly the architecture Pluck’s built-in amp collapses into one module. When you want only the control shape, with no audio passing through, reach for <a href="ad-ar.html">AD</a> instead.</p>
+  <p>Strike force is level. An <a href="attenuate.html">Attenuate</a> between Pluck and the resonator sets how hard the object is hit, and resonators driven harder do not just get louder — Ripple in particular moves toward breakup, which is the difference between tapping a tank and kicking it.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Pluck","c":"mov"},{"n":"Ripple","c":"fil"},{"n":"Attenuate","c":"utl"}]'
+    data-mod='{"n":"Chance · 25%","c":"mov","to":1,"port":"trigger","label":"gate"}'></div>
+  <p>The hookup above is Machine Room’s clank branch: quarter-note Phasor → sparse Triggers → <a href="chance.html">Chance</a> at 25% → Pluck → Noise into Ripple → Attenuate → Mixer. The events never land on a grid you can predict, and against the steady hum they read as a machine doing things. Keep the branch’s Attenuate conservative — sparse events read louder than they meter, precisely because they are rare.</p>
+  <p>Rust Choir’s “evolve it” step drops the identical branch on top of its ring-mod choir, and Machine Room’s suggests a <a href="long-delay.html">Long Delay</a> (dotted-eighth, ~40% feedback) after the clanks: factory echo. Tune the resonator with intent — key-track a Comb so strikes belong to the drone’s root, or mistune deliberately for the wrong-pipe dissonance the style loves.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Feed the furnace.</b> Route the clank branch into a feedback loop — Feedback Furnace’s summing input — and every strike circulates: folded, frequency-shifted, filtered, and back again. One clank becomes a minute of consequences.</p>
+  <p><b>Exciter color.</b> Darker <code>Noise</code> settings are duller mallets. A short tonal blip in place of noise gives the knock a pitch — transformer thump rather than struck pipe.</p>
+  <p><b>Past percussion.</b> Retrigger Pluck faster than its decay can close and the strikes fuse; a dense trigger stream turns it into a chopper on whatever flows through — the clank branch becomes a grain branch.</p>
+  <div class="gotcha"><b>Gotcha</b> — High-resonance strikes spike. A pushed Ripple pinged hard can jump far past the bed’s level; keep the master limiter on while you tune the branch. The manual’s safety card applies to more than feedback.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Envelope module with built-in amplifier</li>
+    <li><b>Key controls</b> — decay time, trigger input, level into the resonator</li>
+    <li><b>Sounds like</b> — The moment of contact; the module after it does the singing</li>
+    <li><b>Pairs with</b> — <a href="ripple.html">Ripple</a>, <a href="comb.html">Comb</a>, <a href="chance.html">Chance</a>, <a href="ad-ar.html">AD / AR</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="ad-ar.html">← AD / AR</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="segments.html">Segments →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chance — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Chance in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>Chance</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Chance is a coin flip on a trigger wire: events go in, only some come out. It is how a patch stops sounding like a programmed loop and starts sounding like a machine that occasionally does things.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Chance</code> is a probability gate. A trigger — a brief pulse meaning “now” — arrives at its input, the module rolls a die, and the trigger either passes or vanishes. The probability setting is the odds: at 100% everything passes and the module is a wire; at 25% roughly one event in four survives, and you cannot know which.</p>
+  <p>Think of a worn contactor in a factory panel: the clock tells it to close on every beat, but the mechanism only sometimes obeys. The schedule stays regular; the machine doesn’t. That gap between schedule and behavior is what Chance manufactures.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Noise</code> → <a href="pluck.html"><code>Pluck</code></a> → <code>Audio Out</code>; hold a note. The note gate fires Pluck’s pre-cord, so you hear one soft noise tap.</li>
+    <li>Add a <a href="phasor.html"><code>Phasor</code></a> synced to quarter notes, reading a <a href="data-tables.html"><code>Triggers</code></a> table with a handful of active steps; cable the table into Pluck’s trigger input. A steady tapping.</li>
+    <li>Insert <code>Chance</code> between the table and Pluck, probability 100%. Nothing changes — yet.</li>
+    <li>Drop it to 25%. The pattern dissolves into occasional taps. At 5%, every event is news.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Each roll is independent — the module has no memory, no quota, no sense of fairness. Statistics does the composing: streaks and droughts are normal, so you get three clanks in quick succession and then a minute of nothing. Perfectly regular events read as a sequencer; dense uniform randomness reads as noise; <em>rare, clustered</em> events read as intention — a machine attending to its own business. That reading is the whole point.</p>
+  <p>The arithmetic is worth internalizing: average event rate equals incoming trigger rate times probability. A quarter-note stream at 25% averages one event per bar — but only on average, which is precisely its charm. A whole-note clock at 100% gives the same density and none of the life. Probability turns event <b>density</b> into a musical parameter, one you can set per section — and, since it is a control like any other, modulate: a slow <a href="sh-lfo.html">S/H LFO</a> or <a href="segments.html">Segments</a> arc on the probability gives the machine busy shifts and quiet shifts.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 1/4","c":"phs"},{"n":"Triggers","c":"phs","k":"phase"},{"n":"Chance · 25%","c":"mov","k":"gate"},{"n":"Pluck","c":"mov","k":"gate"}]'></div>
+  <p>Machine Room’s clank branch is the canonical use, drawn above: quarter-note Phasor → sparse Triggers → Chance at 25% → Pluck gating Noise into <a href="ripple.html">Ripple</a>. The struck-metal events never land on a grid you can predict, and against the steady hum they read as work being done, not a loop being played. Rust Choir’s “evolve it” step borrows the identical branch for pings over its ring-mod choir.</p>
+  <p>Chance also belongs in front of <a href="dice.html">Dice</a> in Tectonic Drift-style generative voices: thin the re-choice triggers and pitches renew at irregular intervals instead of on a schedule. In the five-stage pipeline, Chance lives in the brain — it emits no values, only permissions.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Probability arithmetic.</b> Two Chances in series multiply — 50% into 50% is 25% — and merged streams add density. For conditions rather than odds, the <a href="logic-family.html">logic modules</a> let a clank fire only when the slow clock AND the dice agree.</p>
+  <p><b>Per-step odds.</b> The Probabilities <a href="data-tables.html">data table</a> gives every step its own chance — composed unpredictability. Chance is one knob for the whole stream; Probabilities is a knob per slot.</p>
+  <p><b>Geiger textures.</b> Feed it a dense trigger stream at very low probability: random pulse thinning yields radiation-counter crackle, a usable industrial texture on its own once attenuated into the mix.</p>
+  <div class="gotcha"><b>Gotcha</b> — At very low probability, silence is not a bug. At 2% on quarter notes you may wait minutes for an event. Verify the patching at 100% first, then dial down and trust the dice.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Random module (probability gate for triggers)</li>
+    <li><b>Key controls</b> — probability</li>
+    <li><b>Sounds like</b> — Nothing itself; it decides when other things may sound</li>
+    <li><b>Pairs with</b> — <a href="pluck.html">Pluck</a>, <a href="dice.html">Dice</a>, <a href="data-tables.html">Data tables</a>, <a href="logic-family.html">Logic</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="sh-lfo.html">← S/H LFO</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="dice.html">Dice →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

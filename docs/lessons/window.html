@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Window in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Window</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Window reads a phase ramp and answers with a shaped fade — up, over, and down, once per cycle. It is why grains don’t click, choppers don’t thump, and anything periodic can breathe instead of slam.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Window</code> is a Data-category module with one job: give it a phase ramp (see <a href="concept-phase.html">Phase is time</a>) and it outputs an amplitude <b>window</b> — a fade shape, such as a raised cosine, that rises from silence, peaks, and returns to silence exactly once per cycle. Cable that into an <a href="amplify.html">Amplify</a>’s control input and whatever audio passes through gets a smooth open-and-close per cycle.</p>
+  <p>It is a camera shutter: the mechanism opens, exposes, and closes in one motion, and the quality of the result depends on that motion being smooth. Slam a shutter and the whole camera shakes; slam a gain and the whole spectrum does.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <code>Swarm</code> → <code>Amplify</code> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Cable a <a href="phasor.html"><code>Phasor</code></a> at 2 Hz straight into the Amplify’s control: chopped, but ugly — each wrap slams the gain shut, one tick per cycle.</li>
+    <li>Insert <code>Window</code> between Phasor and Amplify: the chop becomes a smooth pulse. Same rhythm, zero clicks.</li>
+    <li>Speed the Phasor toward 8 Hz: texture-zone flutter. You are one wavetable away from a grain voice.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Why fades kill clicks.</b> An instantaneous level jump is a broadband event: a discontinuity contains energy across the whole spectrum at once, and the ear files that under “click.” Spreading the same transition over even a few milliseconds shrinks its bandwidth drastically, and the click dissolves into the tone. Windowing is simply the discipline of never changing level except through a fade.</p>
+  <p><b>Shape is a spectral tradeoff.</b> A gentle window — long, soft slopes; the raised cosine is the classic — keeps the sidebands tight: smooth, safe, but it also swallows more of each cycle, so less of the source’s steady character survives. Duller. A sharper window — fast edges, long open plateau — lets more source through and sprays more spectrum around it: brighter, buzzier, click-adjacent. There is no free shape; you choose where each patch element sits on the smooth-to-bright line. DSP engineers make the same trade before every spectral analysis — here you make it with your ears.</p>
+  <p><b>Periodic gain is amplitude modulation.</b> Below roughly 10 Hz a windowed Amplify reads as rhythm: tremolo, breathing, chop. Push the driving ramp toward audio rate and the on-off itself becomes timbre — sidebands around the carrier, ring modulation’s polite cousin. It is the same pitch-versus-rhythm border every phase signal crosses, and Window rides it gracefully in both directions.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p><b>The grain envelope.</b> Grain Static is Window’s showpiece: a Phasor in the 7–12 Hz grain zone, leaned slightly by <a href="phase-skew.html">Ø Skew</a>, feeds Window (raised cosine), which shapes the Amplify on each grain voice — while a geared copy of the same clock reads the <a href="wavetable.html">Wavetable</a>. Window is the entire difference between a grain cloud and a machine gun. Per-voice <a href="phase-wrap.html">Ø Wrap</a> offsets keep the grains from pulsing together.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Wavetable","c":"osc"},{"n":"Amplify","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Phasor → Window","c":"phs","to":1,"port":"control","label":"grain env"}'></div>
+  <p><b>The click-free gate for anything periodic.</b> A tempo-synced Phasor at one to four bars through Window is composed breathing on any layer. And when a warped ramp ticks at its wrap point, a Window closed over the seam mutes the exact moment of the jump — the gate trick from the concept chapter.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Overlapped windows crossfade perfectly.</b> Window two branches from ramps half a cycle apart (via Ø Wrap) and they hand the signal back and forth; raised-cosine fades that overlap by half sum to a steady level — the reason crossfade loops work, and a seamless round-robin between two sources for the price of two modules.</p>
+  <p><b>Reversed windows swell.</b> Through <a href="phase-reverse.html">Ø Reverse</a>, the fade-out becomes a fade-in: reversed-tape grains, inhaling gates.</p>
+  <p><b>Window as waveform.</b> Drive it from a pitch-tracked Phasor at audio rate and the window shape <em>is</em> the waveform — a dark, hollow tone, since any periodic read at audio rate is an oscillator. A soft flute hiding in a utility module.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Data module (phase-to-amplitude window)</li>
+    <li><b>Key controls</b> — the window shape, from gentle to sharp</li>
+    <li><b>Sounds like</b> — Nothing; it is the shape of every fade you don’t notice</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="phasor.html">Phasor</a>, <a href="phase-skew.html">Ø Skew</a>, <a href="phase-wrap.html">Ø Wrap</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="step-access.html">← Step Access</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="data-tables.html">The Data tables →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

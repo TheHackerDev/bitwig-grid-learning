@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Blend in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Blend</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A two-input crossfader: one control slides the output from all of input A, through every mixture, to all of input B. Patch a calm branch into one side and an aggressive branch into the other, and you own the simplest macro-evolution in The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Blend</code> takes two signals and outputs a weighted mix of them, set by a single blend position. Think of a hot-and-cold mixing valve: two pipes in, one pipe out, one lever deciding the proportion. Where a <a href="mixer.html">Mixer</a> gives every layer its own fader, Blend deliberately couples two levels to one control — as one rises, the other falls.</p>
+  <p>That coupling is the point. A drone patch usually contains more good material than it should play at once; Blend lets two whole treatments coexist and hands the choice between them to one knob — or, better, to a modulator.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, add a <a href="sawtooth.html"><code>Sawtooth</code></a> and split its output into two branches.</li>
+    <li>Branch A, the calm one: <a href="low-pass-mg.html"><code>Low-pass MG</code></a>, dark, cutoff around 300 Hz.</li>
+    <li>Branch B, the aggro one: <a href="wavefolder.html"><code>Wavefolder</code></a> with a healthy fold amount.</li>
+    <li>Both branches into <code>Blend</code>, Blend into <code>Audio Out</code>. Hold a low note and drag the blend position by hand: one control now walks the patch from purring to snarling.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.01 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> into the blend position and let it ride the lever for you.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Wavefolder","c":"shp"},{"n":"Blend","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.01 Hz","c":"mov","to":2,"port":"blend","label":"morph"}'></div>
+  <p>The diagram shows the aggro branch; the calm branch — the same Sawtooth through the dark filter — enters Blend’s other input.</p>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A crossfader is a weighted sum: as the position moves, input A’s share falls while input B’s rises. Because every Grid cable is a stereo, audio-rate signal, the inputs can be anything — two audio treatments, two pitch lines, two competing modulators. Crossfading between an <a href="lfo.html">LFO</a> and an <a href="sh-lfo.html">S/H LFO</a>, for instance, gives you a “how random is the weather” control for whatever they drive.</p>
+  <p><b>The midpoint is a mix, not a hole.</b> Halfway, both branches sound at partial level. If they are close relatives (one oscillator through two filters) they reinforce; if unrelated, the middle can feel slightly soft. Either way it is a legitimate destination — often the best-sounding setting in the patch. Park there and modulate around it.</p>
+  <p><b>The position is a signal.</b> This is what separates Blend from an ordinary knob. A looping <a href="segments.html">Segments</a> curve drawn over two minutes turns the crossfade into a composed arc; an envelope makes it respond to playing; a <a href="follower.html">Follower</a> on another layer lets one sound push the patch toward its darker self.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Blend is the front door to <b>parallel-branch architecture</b>, the manual’s favorite structural trick: one source, two treatments, one fader. Build the color and grit stages twice — once polite, once feral — and crossfade between whole personalities instead of modulating ten parameters separately. The arrangement rule that a drone should change noticeably every 30–60 seconds is often satisfied by this single module riding a very slow modulator.</p>
+  <p>It also serves as a mix knob for effects: dry signal into A, the same signal through <a href="blur.html">Blur</a> or a comb bank into B, and Blend becomes the wet/dry control for a chain that has none. Map the position to a remote control and it is a performance macro — the one fader you ride live while the patch handles the rest.</p>
+  <p>For hard scene changes rather than smooth morphs, reach for <a href="select-toggle.html">Select / Toggle</a> instead. Blend is the geological option; Select is the relay clack.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Chained blends.</b> Two Blends give three branches: A↔B into one, its output against C in the next. With separate slow modulators on each position, the patch wanders a triangle of states rather than a line.</p>
+  <p><b>Audio-rate crossfading.</b> Drive the position with an oscillator and Blend becomes a waveform interpolator — the output whips between two timbres thousands of times a second, producing AM-like sidebands colored by both inputs. Keep an <a href="attenuate.html">Attenuate</a> on that modulation and a <a href="saturator.html">Saturator</a> after it; this gets rude fast.</p>
+  <p><b>Blend the brains, not the audio.</b> Crossfade between two complete modulation signals feeding one destination — a drawn Segments arc versus a random walk — and you can dial composition against chance, per section.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Mix utility (two-input crossfader)</li>
+    <li><b>Key controls</b> — blend position (and whatever you patch into it)</li>
+    <li><b>Sounds like</b> — Nothing itself; it is the lever between two versions of your patch</li>
+    <li><b>Pairs with</b> — <a href="segments.html">Segments</a>, <a href="lfo.html">LFO</a>, <a href="mixer.html">Mixer</a>, <a href="select-toggle.html">Select / Toggle</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="freq-shift-plus.html">← Freq Shift+</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="mixer.html">Mixer →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

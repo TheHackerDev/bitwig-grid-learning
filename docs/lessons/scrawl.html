@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrawl — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Scrawl in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Scrawl</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The oscillator you draw: one cycle in a curve editor, played forever. Jagged, asymmetric shapes give an industrial drone the one thing no preset can — a waveform that exists nowhere else.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Scrawl</code> plays a waveform you draw by hand in a curve editor. The drawing <em>is</em> the cycle, repeated at the played pitch — like filing your own cam profile for a machine: every notch and burr you leave in the metal turns up in the motion, revolution after revolution.</p>
+  <p>For industrial work this is a signature tool. Factory waveforms are clean by design; the aesthetic here rewards shapes with wear built in — a step that shouldn’t be there, a lean to one side. Scrawl lets you put the damage directly into the source.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Scrawl</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Draw a smooth hill: soft, dark, nearly a <a href="sine.html">sine</a>.</li>
+    <li>Add one vertical cliff anywhere in the curve: buzz — real brightness arrives.</li>
+    <li>Drag the second half of the drawing out of mirror-symmetry with the first: the hollowness fills in and the tone turns reedier.</li>
+    <li>Keep a <code>Spectrum</code> module open while you draw — it is the fastest Fourier lesson available.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Every pen move has a spectral consequence, and four rules cover most of them.</p>
+  <table class="knob-table">
+    <tr><th>Drawing move</th><th>Spectral result</th><th>Drone use</th></tr>
+    <tr><td>Smooth curves</td><td>Harmonics die away fast — dark</td><td>Warm beds under harsher layers</td></tr>
+    <tr><td>Corners and cliffs</td><td>Slowly fading harmonics — bright</td><td>Saw-like mass, industrial edge</td></tr>
+    <tr><td>Broken symmetry</td><td>Even harmonics return</td><td>Reedy, vocal color; shaper fuel</td></tr>
+    <tr><td>Small ripples on a slope</td><td>Emphasis near one harmonic region</td><td>Drawn-in, formant-like resonance</td></tr>
+  </table>
+  <p>The reasoning: sharp features need high harmonics to exist, so a cliff (like a saw’s reset) sustains energy far up the spectrum while an unbroken curve keeps it low — budget sharpness the way you budget distortion. Symmetry is the even/odd switch: when the second half-cycle is an inverted mirror of the first, even harmonics cancel and you get the hollow square-and-triangle family; break the mirror and the octave-flavored even partials return, fuller and reedier. And <em>n</em> small ripples across the cycle add energy near the <em>n</em>th harmonic — resonance you drew rather than filtered for.</p>
+  <p>One more rule hides in the ink. <b>Area is DC:</b> a drawing that spends more area above the center line than below carries a constant offset. You cannot hear DC, but it eats headroom, biases every shaper after it, and must never circulate in a feedback loop.</p>
+  <div class="gotcha"><b>Gotcha</b> — asymmetric drawings lean. If the meter sits off-center or a downstream shaper clips one-sided when you didn’t ask, put a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz after Scrawl — mandatory before any <a href="concept-feedback.html">feedback</a> path.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Scrawl is the <b>fingerprint move</b>. Drop it into the Foundry Bed body slot — Scrawl → <a href="low-pass-mg.html">Low-pass MG</a> — and you get the familiar breathing bed with overtones nobody else owns. It is also premium shaper bait: an asymmetric wave hits <a href="heat.html">Heat</a> or a <a href="wavefolder.html">Wavefolder</a> unevenly, folding into dense grit that tracks your drawing. Draw smooth-but-asymmetric when heavy folding comes later (the folder will supply the top end); save the cliffs for waves played dry.</p>
+  <p>And remember the curve is a macro: one redraw re-voices every layer fed from the module — a timbre decision, not a mix decision.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Warped reads.</b> Like every Grid oscillator, Scrawl is a lookup read by a phase ramp (<a href="concept-phase.html">Phase is time</a>) — so read it yourself: <a href="phasor.html">Phasor</a> → <a href="phase-skew.html">Ø Skew</a> → Scrawl’s phase input plays your shape with bending time, phase distortion applied to a wave that never existed before (see <a href="phase-1.html">Phase-1</a>). Swap in <a href="phase-formant.html">Ø Formant</a> and the drawing compresses inside each cycle — a vowel-like moving emphasis on your own material.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor","c":"phs"},{"n":"Ø Skew","c":"phs","k":"phase"},{"n":"Scrawl","c":"osc","k":"phase"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.01 Hz","c":"mov","to":1,"port":"skew","label":"slow warp"}'></div>
+  <p><b>PM with an arbitrary carrier.</b> An audio-rate sine into Scrawl’s phase input is phase modulation where the carrier is your drawing — metallic PM families no DX preset bank contains. Awkward frequency ratios (1:2.76, per the Rust Choir logic) push it toward bell metal.</p>
+  <p><b>When one drawing isn’t enough.</b> Scrawl holds a single cycle; morphing <em>between</em> shapes over minutes is <a href="wavetable.html">Wavetable</a>’s table-position job. For a quick approximation, crossfade two differently drawn Scrawls with a <a href="blend.html">Blend</a> and a very slow modulator.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (drawn waveform)</li>
+    <li><b>Key controls</b> — the waveform curve editor; pitch input (pre-corded)</li>
+    <li><b>Sounds like</b> — Whatever you filed into the cam — ideally something slightly wrong</li>
+    <li><b>Pairs with</b> — <a href="concept-phase.html">Phase is time</a>, <a href="phase-formant.html">Ø Formant</a>, <a href="wavetable.html">Wavetable</a>, <a href="transfer.html">Transfer</a>, <a href="heat.html">Heat</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="bite.html">← Bite</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="wavetable.html">Wavetable →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

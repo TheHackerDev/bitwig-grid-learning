@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Skew — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Skew in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Skew</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Skew drags the midpoint of a phase ramp earlier or later, so time inside each cycle accelerates and then brakes. The pitch never moves; the waveform leans.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Skew</code> warps a phase ramp — the 0-to-1 read position from <a href="concept-phase.html">Phase is time</a> — by moving where its halfway point lands. The ramp still starts each cycle at 0 and ends at 1, but the middle arrives early (fast start, slow finish) or late (slow start, sprint at the end).</p>
+  <p>Picture an off-center cam: a lopsided wheel, still exactly one revolution per cycle, but the follower rises quickly and falls slowly. Same period, redistributed time.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="phasor.html"><code>Phasor</code></a> (pitch-tracked) → <code>Ø Skew</code> → the phase input of a <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Sweep the skew away from center: the pure sine leans and hardens, growing a full series of harmonics.</li>
+    <li>Add a <code>Spectrum</code> after the Sine and watch the harmonics sprout as you push further.</li>
+    <li>Notice what does not change: the pitch. The cycle length is untouched — only the schedule inside it moved.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Warping inside the cycle is the timbre lever, and it works because of a split The Grid makes explicit: pitch is the <em>rate</em> of the ramp, timbre is the <em>shape</em> of the read. Skew leaves the rate alone and reshapes the read. A sine driven by a skewed ramp becomes a lopsided hump — the same landmark values visited on a bent schedule — and lopsided means new harmonics. More skew, sharper lean, brighter tone; the extremes press one side of the waveform toward a hard edge and buzzy, saw-adjacent territory.</p>
+  <p>Below audio rate, skew reshapes journeys instead of waveforms. A skewed scan across a <a href="wavetable.html">Wavetable</a> dwells at one end of the table and hurries past the other. A skewed evolution timeline spends most of each loop in its calm region and rushes through the peak — the phase-domain sibling of putting a <a href="bend-pinch.html">Bend / Pinch</a> curve on an LFO.</p>
+  <p>Grain Static uses the small end of the dial: a slight skew after the grain clock leans every grain, so the <a href="window.html">Window</a> envelope and the table read both become asymmetric — attack-heavy or tail-heavy grains from one move.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Skew is waveshape morphing without a filter and without a shaper — a third door to slow timbral motion. Modulate its amount from an <a href="lfo.html">LFO</a> at 0.01–0.05 Hz through an <a href="attenuate.html">Attenuate</a> and a static oscillator flexes harmonically over minutes, no cutoff sweep in sight. Aim it at the body or trouble layer of the five-stage pipeline; leave the Sub foundation unskewed so the low end stays honest.</p>
+  <p>Because the pitch anchor is absolute, skew tolerates being pushed hard mid-drone: the tone can lurch from mellow to snarling and the tuning never smears — the drone equivalent of changing gears without changing speed.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Order matters.</b> Skew into <a href="phase-mirror.html">Ø Mirror</a> is not Mirror into Skew — phase warps do not commute. Audition both orders; the leaning-triangle family lives in one of them.</p>
+  <p><b>Audio-rate skew modulation</b> is phase distortion proper — the trick the <a href="phase-1.html">Phase-1</a> oscillator packages as its distortion amount. Doing it by hand with Skew gives you the same snarl on any phase-driven source.</p>
+  <p><b>Watch the seam.</b> Heavy skew steepens one edge of the ramp; if the read starts clicking at the wrap, soften it with <a href="phase-lag.html">Ø Lag</a> or gate the moment with a Window.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (midpoint warp)</li>
+    <li><b>Key controls</b> — skew amount and direction (where the midpoint lands)</li>
+    <li><b>Sounds like</b> — A sine leaning into a snarl; time with a limp</li>
+    <li><b>Pairs with</b> — <a href="phase-bend.html">Ø Bend</a>, <a href="phase-mirror.html">Ø Mirror</a>, <a href="phasor.html">Phasor</a>, <a href="window.html">Window</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-scaler.html">← Ø Scaler</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-bend.html">Ø Bend →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

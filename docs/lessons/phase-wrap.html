@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ø Wrap — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Ø Wrap in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Phase &amp; data</span></p>
+    <h1>Ø Wrap</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Ø Wrap slides a phase ramp forward or back in time and folds the overflow into 0–1 — same clock, different o’clock. Time-shifted copies of one ramp are the cheapest stereo width and the fastest canon in The Grid.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Ø Wrap</code> adds an offset to a phase signal (see <a href="concept-phase.html">Phase is time</a>) and wraps the result back into the 0-to-1 range. The output is the same ramp arriving earlier or later in the cycle: offset by half a cycle and it runs exactly opposite the original; by a quarter, one beat behind.</p>
+  <p>It is shift work. The plant runs on one 24-hour clock, but the crews start at different hours — the same schedule, staggered so the furnace is never unattended. Ø Wrap staffs your patch in shifts.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <code>Swarm</code> → <code>Amplify</code> → <code>Audio Out</code>. Hold a low note.</li>
+    <li>Cable a tempo-synced <a href="phasor.html"><code>Phasor</code></a> at one bar through a <a href="window.html"><code>Window</code></a> into the Amplify’s control input: the layer swells once per bar.</li>
+    <li>Add a <code>Sub</code> through a second <code>Amplify</code>, and a <code>Mixer</code> to sum both layers.</li>
+    <li>Cable the same Phasor through <code>Ø Wrap</code> (half a cycle) into a second Window, then into the Sub’s Amplify: the two layers now trade places — one inhales as the other exhales, forever, from one clock.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Phase arithmetic is clock arithmetic: 0.9 plus 0.3 is 1.2, which wraps to 0.2 — ten o’clock plus four hours. Because the offset lives in cycle fractions, it stays musical at every speed: a quarter-cycle shift of a four-bar ramp is one bar; the same shift of an 8 Hz grain clock staggers grains by a few dozen milliseconds.</p>
+  <p>The point of offsets is several readers on one clock — all locked, none simultaneous. Grain Static gives each duplicated grain voice its own Ø Wrap offset so the grains stop landing together and the cloud shimmers instead of pulsing. Score readers offset by a bar turn one drawn melody into a round. And the manual’s stereo playbook lists per-side phase offsets outright: decorrelate the two channels of one modulation motion and the drone widens with no chorus in sight.</p>
+  <p>One more property earns a warning and a technique at once: a static offset is inaudible on a steady ramp, but a <em>moving</em> offset is not — sliding the offset speeds or slows the read while it slides. Slow drift of the offset makes staggered voices breathe apart and realign.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 8 bars","c":"phs"},{"n":"Ø Wrap +0.25","c":"phs","k":"phase"},{"n":"Pitches","c":"phs","k":"phase"},{"n":"Sine","c":"osc","k":"pitch"}]'></div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Decorrelation for free: any periodic motion driven from one Phasor — tremolo, filter breathing, grain envelopes, gate patterns — can be dealt out to layers at different offsets. The patch stops sounding like one pump and starts sounding like interlocking machinery: the press comes down as the conveyor pauses.</p>
+  <p>Canon scores: duplicate a <a href="data-tables.html">Pitches or Steps table</a> and offset the copy’s read by a quarter of the loop. One drawing becomes counterpoint; with <a href="phase-reverse.html">Ø Reverse</a> on a third copy, a small fugue engine hangs off a single clock.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Breathing canons.</b> Modulate the offset very slowly and very slightly: the staggered voices drift toward and away from each other, tightening into unison and relaxing into echo over minutes.</p>
+  <p><b>The full canon toolkit.</b> Wrap for stagger, Reverse for retrograde, <a href="phase-scaler.html">Ø Scaler</a> ×0.5 for augmentation — species counterpoint, foundry edition, all derived from one Phasor and one drawn table.</p>
+  <p><b>Audio-rate offset modulation is phase modulation</b> by another name — wiggle the offset with an audio signal and sidebands appear. <a href="phase-sinemod.html">Ø Sinemod</a> packages the sine-shaped version of exactly this move.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Phase module (offset and wraparound)</li>
+    <li><b>Key controls</b> — the offset, in fractions of a cycle</li>
+    <li><b>Sounds like</b> — Nothing solo; downstream, one machine running in staggered shifts</li>
+    <li><b>Pairs with</b> — <a href="phasor.html">Phasor</a>, <a href="window.html">Window</a>, <a href="phase-reverse.html">Ø Reverse</a>, <a href="data-tables.html">Data tables</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-reverse.html">← Ø Reverse</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phase-formant.html">Ø Formant →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

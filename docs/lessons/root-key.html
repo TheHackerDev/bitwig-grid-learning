@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Key — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Root Key in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span><span class="kver">6.0</span></p>
+    <h1>Root Key</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The project’s root note as a pitch signal — the one cable in a generative patch that is guaranteed to be in tune with the piece. Cable it low, leave it still, and everything above it is free to drift.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Root Key</code>, added in Bitwig 6.0, outputs the current project root — the tonic of the project key signature, the note the key is named after — as a pitch signal. Like <a href="pitch.html">Pitch</a> it emits a constant; unlike Pitch, you do not choose it. The project does, and when the project key changes, the signal follows.</p>
+  <p>It is a surveyor’s benchmark: the one mark on site that everything else is measured from. Move the benchmark and the whole drawing shifts coherently — no individual measurement has to be redone.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="sub.html"><code>Sub</code></a> → <code>Audio Out</code>. Hold a note — it follows the keyboard through its pre-cord (the default wiring to the played note).</li>
+    <li>Cable <code>Root Key</code> into the Sub’s pitch input. It now sits on the project root no matter what you play.</li>
+    <li>Insert <a href="transpose.html"><code>Transpose</code></a> at −24 between them: the root, two octaves down — foundation register.</li>
+    <li>Change the project key while it sounds. The floor moves with the piece.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Root Key","c":"pit"},{"n":"Transpose −24","c":"pit","k":"pitch"},{"n":"Sub","c":"osc","k":"pitch"},{"n":"Mixer","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Mechanically it is a constant on a pitch-calibrated cable — 0.1 per octave (<a href="concept-pitch-calibration.html">Pitch calibration</a>) — read from the project key signature rather than from a knob. Pitch is manual and local; Root Key is centralized and global: one setting, any number of readers, all agreeing, across every Grid device in the project. It also cannot disagree with <a href="scale.html">Scale</a>, because both consult the same setting — anchor and drifting voices share one definition of “in tune.”</p>
+  <p>The design idea it serves is the <b>anchor principle</b>. The ear measures motion against stillness: generative drift over a fixed root reads as evolution; drift over drift reads as mush; stillness over stillness reads as a test tone. The manual states it flatly — evolution with an anchor is what makes long drones listenable — and Root Key is that sentence in module form: bedrock that is always the correct bedrock.</p>
+  <div class="tip"><b>Tip</b> — Root Key faithfully reports a wrong setting. Set the project key signature deliberately before you blame the patch.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p><b>Tectonic Drift’s sub anchor.</b> Root Key → Transpose −24 → a static Sub voice under three <a href="dice.html">Dice</a> → Scale voices that re-choose notes for minutes on end. The three drift; the fourth never moves; the whole reads as geology.</p>
+  <p><b>Machine Room, following the piece.</b> The recipe’s evolution note is to replace the fixed <a href="pitch.html">Pitch</a> under the mains-hum sine with Root Key, so the room retunes itself to whatever key the project is in.</p>
+  <p><b>Resonators without notes.</b> An FX Grid has no played pitch, but Root Key still knows the project: tune a <a href="comb.html">Comb</a> bank from it and your found-sound processing lands in the track’s key automatically.</p>
+  <p><b>Key changes as arrangement.</b> Change the project key once per section: anchors and Scale voices move together, and the entire piece modulates with one click — the tectonic shift the recipe is named for.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Consonant stacks that survive modulation.</b> Root Key fanned through parallel Transposes (root, +7, +12) is a bedrock chord that follows every key change intact — an interval stack with a project-supplied foundation.</p>
+  <p><b>Keep the anchor boring.</b> Mono, un-modulated, and out of the space stage (the recipes split the lows off before Blur and friends). Any drift you add to the anchor demotes it to just another voice — and then nothing is holding the floor.</p>
+  <p><b>Lean the floor.</b> <a href="blend.html">Blend</a> between Root Key and a hand-set Pitch, swept very slowly, lets the foundation itself lean toward an outside note and back — tension at the tectonic level. Use it rarely; it spends the patch’s one guarantee.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch utility (project-root source)</li>
+    <li><b>Key controls</b> — none on the module; the project key signature is the control</li>
+    <li><b>Sounds like</b> — nothing; it is the ground the machine stands on</li>
+    <li><b>Pairs with</b> — <a href="scale.html">Scale</a>, <a href="transpose.html">Transpose</a>, <a href="sub.html">Sub</a>, <a href="scale-steps.html">Scale Steps</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="scale-steps.html">← Scale Steps</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="pitch-class.html">Pitch Class →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

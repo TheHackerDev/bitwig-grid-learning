@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LR Mix — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on LR Mix in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>LR Mix</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The pan control of The Grid: <code>LR Mix</code> adjusts the left-right balance of any signal. Small module, big consequence — where a layer stands on the stereo stage decides whether your drone is a wall or a room.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>LR Mix</code> leans a stereo signal’s balance toward the left or right channel. Think of placing machines on a factory floor: the hum by the far wall, the pipework overhead on the left, the press somewhere right of center. Every Grid cable already carries a stereo pair (see <a href="concept-signals.html">signals &amp; stereo</a>), so panning here is not adding a dimension — it is re-weighting one that was always present.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Open any layered drone — the Foundry Bed patch works — and insert <code>LR Mix</code> on one layer, just before the <a href="mixer.html"><code>Mixer</code></a>.</li>
+    <li>Push its balance left. The layer relocates; the drone stops being a mono slab.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at around 0.02 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (10% or so) into the balance control.</li>
+    <li>Listen for a minute: the layer now wanders the room slowly enough that you notice the motion only when you stop looking for it.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Balance re-weights the two channels of the pair: lean left and the right channel’s share falls. It is a level operation, not a delay or a phase trick, so it is clean, mono-safe, and free.</p>
+  <p>The distinction worth learning early: <b>panning is placement, width is disagreement.</b> LR Mix decides where a sound stands; it cannot make a sound wide. Width comes from the two channels carrying <em>different</em> content — the Stereo-ize option on level utilities, <a href="phase-wrap.html">Ø Wrap</a> phase offsets per side, or mid/side surgery with <a href="stereo-split-merge.html">Stereo Split / Merge</a>. A drone mix wants both: decorrelation for size, placement for order.</p>
+  <p>To pan two layers in opposition from one modulator, fan one LFO through two Attenuates — one positive, one negative — into two LR Mix balances. The layers see-saw around a stable center: interacting machinery from a single source.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s stereo doctrine: <b>sub and foundation stay centered</b> (low frequencies carry no useful direction and eat headroom when they wander); everything above roughly 300 Hz may drift apart. Concretely — hum center, air and texture wide, clanks and events placed off-center where they read as coming from <em>somewhere</em>. Machine Room benefits from exactly this: keep the 50 Hz hum in the middle, park the comb-and-steam branch to one side, let the clank branch answer from the other.</p>
+  <p>Grain Static leans on LR Mix hardest: each grain voice gets its own, spreading four windowed voices into a cloud that occupies the whole stage. Give each voice’s balance a slightly different slow modulation depth and the cloud breathes sideways.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Distance, not just direction.</b> A pan move alone reads as “slid sideways”; pair the balance change with a small level dip and a touch of high-frequency roll-off (one <a href="one-pole-filters.html">one-pole low-pass</a>) and the layer reads as moving <em>away</em>. Three modules, real depth of field.</p>
+  <p><b>Audio-rate panning.</b> Wiggle the balance at audio rate and you are amplitude-modulating each channel in opposition — a fizzy, spatial shimmer with sidebands. Depths beyond a few percent collapse into gimmick; keep it homeopathic.</p>
+  <p><b>Mono discipline.</b> Anything you place must survive summation — check the mono collapse of the finished drone (see <a href="stereo-split-merge.html">Stereo Split / Merge</a> for the how and the why). Placement survives a mono fold-down; disagreement does not.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Mix utility (stereo balance)</li>
+    <li><b>Key controls</b> — balance position; its modulation depth</li>
+    <li><b>Sounds like</b> — Nothing; it is where on the factory floor the machine stands</li>
+    <li><b>Pairs with</b> — <a href="stereo-split-merge.html">Stereo Split / Merge</a>, <a href="attenuate.html">Attenuate</a>, <a href="lfo.html">LFO</a>, <a href="mixer.html">Mixer</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="select-toggle.html">← Select / Toggle</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="stereo-split-merge.html">Stereo Split / Stereo Merge →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

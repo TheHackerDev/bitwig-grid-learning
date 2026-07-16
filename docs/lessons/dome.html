@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dome — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Dome in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span><span class="kver">5.3</span></p>
+    <h1>Dome</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">An expert-only prism. Dome performs a Hilbert transform — splitting audio into two copies a quarter-cycle apart — and hands you the signal’s magnitude and phase as patchable outputs. This is the mathematics inside every frequency shifter, unboxed.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Dome</code>, added in Bitwig 5.3, sits in the filter category but is not a filter you sweep — it makes no sound of its own. It computes a <b>Hilbert transform</b>: a copy of the input with every frequency component shifted by 90 degrees — a quarter cycle. The original is the <b>real</b> part, the shifted copy the <b>imaginary</b> part; together they form the analytic signal, and from that pair Dome derives two further views — <b>magnitude</b>, how strong the signal is at this instant, and <b>phase</b>, where in its cycle it is.</p>
+  <p>The analogy is a quadrature encoder: one sensor on a rotating shaft tells you it turns; a second, a quarter-turn around, tells you which way and exactly where. Dome bolts that second sensor onto audio. This is the manual’s most abstract module; read <a href="concept-phase.html">Phase is time</a> first.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sine.html"><code>Sine</code></a> into <code>Dome</code>, and cable the magnitude output to an <a href="scopes.html"><code>Oscilloscope</code></a>.</li>
+    <li>Hold a note: the wiggling sine becomes a flat line — magnitude reads the envelope, not the waveform.</li>
+    <li>Add a slow tremolo before Dome (an <a href="lfo.html"><code>LFO</code></a> into an <a href="amplify.html"><code>Amplify</code></a>): the flat line traces it exactly.</li>
+    <li>Scope the phase output instead: a relentless ramp, once per cycle — the signal’s own timing, recovered as a phase signal.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Shift a sine a quarter-cycle and you get a cosine; do that to every component at once and you have the Hilbert transform. Alone, the shifted copy sounds identical to the input — the ear ignores absolute phase. The power is the pairing: together they specify the signal completely — instantaneous strength and cycle position, computable at every sample.</p>
+  <p><b>Magnitude</b> is the smooth outline of the waveform. A conventional envelope follower rectifies and smooths, trading lag against ripple; magnitude is the geometric answer — instant on near-sine material, wiggling at the partials’ beat rate on complex material. <b>Phase</b> is a ramp through each cycle for a clean tone — a phasor recovered from audio; on complex input it turns chaotic.</p>
+  <p>This is the door to frequency shifting: rotate an analytic signal’s phase at a constant rate and every partial moves by the same fixed Hz — not the same <em>ratio</em> — so harmonic spectra turn inharmonic. That is why frequency shifting sounds like bell metal while <a href="pitch-shift.html">Pitch Shift</a>, which multiplies frequencies, preserves harmony. <a href="freq-shift-plus.html">Freq Shift+</a> packages the operation behind one knob; Dome is the operation itself.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Honestly: most patches want Freq Shift+, not Dome — Feedback Furnace’s spiraling +0.7 Hz smear is this mathematics pre-packaged. Reach for Dome when you want the pieces. Magnitude is an envelope at signal precision — a sharper <a href="follower.html">Follower</a> for cross-coupling, one layer’s instantaneous strength re-coloring another. The phase output is a phase signal like any other: feed it to an oscillator’s phase input (<a href="sine.html">Sine</a> has one) and the oscillator re-traces the source’s cycle — a stripped, monophonic re-synthesis: clean on near-sine sources, mayhem on complex ones.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Chaos, correlated.</b> On complex input the phase output jumps unpredictably — but never randomly; it is derived from the music. Through an <a href="attenuate.html">Attenuate</a> at low depth, it is a free chaos modulator still related to what you hear.</p>
+  <p><b>Know when to stop.</b> If a patch needs Dome, you will know. Nothing else in this manual requires it — exactly why it is worth patching once, slowly, scope open.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter category; analysis module (Hilbert transform)</li>
+    <li><b>Key controls</b> — the outputs: real/imaginary pair, magnitude, phase</li>
+    <li><b>Sounds like</b> — Nothing by itself; the mathematics under every frequency shifter</li>
+    <li><b>Pairs with</b> — <a href="freq-shift-plus.html">Freq Shift+</a>, <a href="pitch-shift.html">Pitch Shift</a>, <a href="concept-phase.html">Phase is time</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="vowels.html">← Vowels</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="saturator.html">Saturator →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

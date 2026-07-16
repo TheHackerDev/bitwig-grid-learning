@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segments — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Segments in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>Segments</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Segments is the envelope you draw yourself: any number of stages, any shape, in a curve editor. Looped, it becomes this manual’s instrument of long-form drama — a two- to four-minute automation lane that lives inside the patch and travels with it.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Segments</code> is a multi-segment envelope. Instead of the fixed grammar of <a href="adsr.html">ADSR</a>, you draw the contour — breakpoints, curves, plateaus, cliffs — and the module plays your drawing. Four play modes decide what happens when the read head reaches the end of the shape: <b>One-shot</b> plays it once per gate, <b>Hold</b> parks at the drawing’s end, <b>Looping</b> starts over, and <b>Ping-Pong</b> turns around and reads back the other way.</p>
+  <p>Looping is the mode this manual keeps reaching for: a looped Segments is an <a href="lfo.html">LFO</a> whose waveform is whatever you drew — including shapes no LFO menu offers, like “climb for a minute, sit still for two, then fall off a cliff.”</p>
+  <p>The right mental image is a cam. Machinists grind a profile onto a rotating wheel; a follower riding that profile converts it into motion, identically, cycle after cycle. Segments is a cam you grind in software and bolt to any parameter.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Start from a bed: <code>Swarm</code> → <code>Low-pass MG</code> → <code>Audio Out</code>, one held note.</li>
+    <li>Add <code>Segments</code> and draw a long rise, a plateau, and a fall. Set the mode to Looping and stretch the drawing to around a minute.</li>
+    <li>Cable it through an <a href="attenuate.html"><code>Attenuate</code></a> (~25%) into the filter cutoff.</li>
+    <li>Listen through two full passes. This is not wobble — it is a story with a beginning, middle, and end, told twice. Redraw the middle; the story changes.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The Grid’s families of motion divide cleanly. Envelopes answer the gate with a fixed grammar; LFOs cycle through fixed shapes; Segments does either job with a free shape — gated storytelling in One-shot, cyclic storytelling in Looping. What it actually replaces is the host’s automation lane, except the arc lives in the preset, needs no timeline, and keeps playing for as long as the patch does.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>One-shot mode</td><td>Plays the drawing once per gate</td><td>Entrance arcs no ADSR could spell</td></tr>
+    <tr><td>Hold mode</td><td>Plays once, then parks at the end</td><td>Power-up-and-stay staging</td></tr>
+    <tr><td>Looping mode</td><td>Repeats the drawing indefinitely</td><td>The drawn LFO; 90-second to 4-minute arcs</td></tr>
+    <tr><td>Ping-Pong mode</td><td>Alternates forward and backward passes</td><td>Seam-free back-and-forth tides</td></tr>
+  </table>
+  <p>Two crafts matter. <b>The seam:</b> in Looping mode the drawing’s end hands off to its beginning — make the ends meet or the parameter lurches once per cycle; Ping-Pong dodges the seam by reversing. <b>The dwell:</b> plateaus are as expressive as moves — a value that sits still for forty seconds makes the eventual move mean something. Cliffs are events; ramps are tides; asymmetry (slow rise, quick collapse) reads as effort and failure, which is the emotional grammar of this music anyway.</p>
+  <p>The output is an envelope signal, 0 to 1 — place its range on the target with <a href="attenuate.html">Attenuate</a> and Bias like every other modulator in the brain.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s core split: <b>many shallow modulations, one dramatic mover</b>. The lattice of <a href="lfo.html">LFOs</a> and <a href="sh-lfo.html">S/H LFOs</a> keeps every parameter breathing a few percent; Segments takes the one parameter that carries the piece and moves it a lot, slowly, on purpose. Two competing multi-minute arcs fight for the listener’s attention — one arc plus shimmer reads as a composition.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Mixer","c":"utl"},{"n":"Amplify","c":"utl"},{"n":"Wavefolder","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Segments · 90 s","c":"mov","to":1,"port":"gain","label":"drive arc"}'></div>
+  <p>Rust Choir draws a 90-second ramp-and-plateau and runs the <a href="wavefolder.html">Wavefolder</a>’s drive with it, via the <a href="amplify.html">Amplify</a> feeding the folder: intensity gets a long arc instead of a wobble. Feedback Furnace hands Segments the most dangerous knob in the patch — the loop-gain Attenuate, drawn to breathe between 0.72 and 0.88 over three minutes, so the drone cycles between decaying and blooming. Grain Static loops one on its pitch-shift mix: shimmer that swells and recedes. The manual’s arrangement rule — something changes every 30 to 60 seconds — is met by construction, in a patch you can carry to any project.</p>
+  <p>For multi-parameter scene changes, the sibling technique is the <a href="phasor.html">Phasor</a>-plus-<a href="data-tables.html">Data tables</a> score: one very slow ramp reading several drawn tables at once — the composed, many-parameter alternative to Segments’ freehand solo line.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Unrelated loop lengths.</b> Two looped Segments at 90 and 210 seconds never realign — the slow-LFO lattice’s no-common-factor logic, applied to form itself.</p>
+  <p><b>One-shot entrances.</b> A multi-minute One-shot fired by the first note is the piece’s power-up sequence — staging far longer than any ADSR attack could sensibly be.</p>
+  <p><b>Stepped drawings.</b> Draw a staircase instead of a curve and the looped output switches between discrete states on a schedule you authored — sectional changes, hand-composed rather than counted.</p>
+  <div class="gotcha"><b>Gotcha</b> — Decide what a new note should do to your arc. If retriggering restarts the drawing, a three-minute form resets every time you play; audition legato behavior, or drive the patch from one held, latched note — the drone default anyway.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Envelope module (drawable multi-segment, loopable)</li>
+    <li><b>Key controls</b> — curve editor, play mode, drawing length</li>
+    <li><b>Sounds like</b> — The plot of the piece, applied to one parameter</li>
+    <li><b>Pairs with</b> — <a href="attenuate.html">Attenuate</a>, <a href="lfo.html">LFO</a>, <a href="wavefolder.html">Wavefolder</a>, <a href="phasor.html">Phasor</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="pluck.html">← Pluck</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="follower.html">Follower →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

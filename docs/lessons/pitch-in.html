@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch In — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pitch In in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span></p>
+    <h1>Pitch In</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The note you are playing, as a cable you can grab. Pre-cords hand it to your oscillators invisibly; <code>Pitch In</code> is for when pitch must be bent, scaled, or quantized before an oscillator sees it.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Pitch In</code> is an I/O module that outputs the played note’s pitch as an explicit signal. You rarely need it, because The Grid already delivers this signal behind the walls: unconnected oscillator pitch inputs carry a <a href="concept-pre-cords.html">pre-cord</a> — a faded default connection — wired to the played note, the way every tap in a building runs without anyone seeing the water main. Pitch In is the access panel where the pipe surfaces, so you can fit a valve before the water reaches the taps.</p>
+  <p>Patch it when the note itself is raw material — pitch to be offset, stretched, drifted, or snapped to a key before it is distributed to the oscillators.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>. Play — the pre-cord already delivers pitch.</li>
+    <li>Add <code>Pitch In</code>, cabled into the Sine’s pitch input. Play again: identical — the invisible wire, made visible.</li>
+    <li>Insert an <a href="attenuate.html"><code>Attenuate</code></a> at 50% between them. Play an octave — you hear roughly half an octave. The keyboard just shrank.</li>
+    <li>Set the Attenuate to −100%. Rising lines now fall: the keyboard is mirrored around its center, near middle C.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Pitch In","c":"pit"},{"n":"Attenuate","c":"utl","k":"pitch"},{"n":"Sine","c":"osc","k":"pitch"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>In The Grid, pitch is an ordinary signal with a calibration convention: <b>0.1 per octave</b>, with 0 near middle C (see <a href="concept-pitch-calibration.html">Pitch calibration</a>). Hold a note and Pitch In emits a constant; play a line and it steps from value to value. One semitone is 0.1 divided by 12 — arithmetic <a href="transpose.html">Transpose</a> handles for you.</p>
+  <p>The payoff: <em>arithmetic on the cable is musical</em>. Adding a constant transposes. Scaling stretches or shrinks intervals — the 50% trick above. Quantizing snaps notes to a key (<a href="scale.html">Scale</a>). And like every Grid cable, a pitch cable is stereo: left and right can carry slightly different pitches — detune as a stereo effect, for free.</p>
+  <div class="gotcha"><b>Gotcha</b> — patching one oscillator’s pitch input does nothing for its neighbors: their pre-cords still read the raw note, and the stack quietly drifts apart from itself. Cable the processed signal to <em>every</em> oscillator that should obey it.</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Plenty of industrial drones ignore the keyboard entirely — that is <a href="pitch.html">Pitch</a> and <a href="root-key.html">Root Key</a> territory. Pitch In matters for the performed kind, where one held note steers the whole machine: take the note once, process it once, distribute it everywhere.</p>
+  <p><b>Interval stacks.</b> One Pitch In fanned into several <a href="transpose.html">Transpose</a> modules (root, +7, +12, −12) turns a single key into the manual’s consonant foundation — the Foundry Bed fifth is this exact move.</p>
+  <p><b>Shared drift.</b> Sum a slewed <a href="sh-lfo.html">S/H LFO</a> into the cable, a few cents deep, before it fans out: the whole stack goes flat and sharp together, like a machine under varying load.</p>
+  <p><b>Glide.</b> A slew after Pitch In (Tectonic Drift’s Ø Lag trick) is hand-built portamento: new notes arrive as slow slides rather than steps.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>The vibrato–FM continuum.</b> Sum an audio-rate sine into the pitch cable. At tiny depths it is vibrato; push depth and rate and it crosses into frequency-modulation sidebands — snarl applied to every oscillator downstream at once.</p>
+  <p><b>Feed the color stage too.</b> Cable the processed pitch to a key-tracked <a href="comb.html">Comb</a> or a filter cutoff as well: resonators then follow the bent, quantized pitch rather than the raw note.</p>
+  <p><b>Generative front ends.</b> Drive the Poly Grid from a <a href="note-grid.html">Note Grid</a> emitting slow generative notes: Pitch In is where that brain’s decisions enter, and the same chain disciplines a random source and a human equally.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — I/O module (pitch source)</li>
+    <li><b>Key controls</b> — none; it is the played note surfacing as a cable</li>
+    <li><b>Sounds like</b> — nothing by itself; it decides what everything downstream calls “in tune”</li>
+    <li><b>Pairs with</b> — <a href="transpose.html">Transpose</a>, <a href="scale.html">Scale</a>, <a href="attenuate.html">Attenuate</a>, <a href="gate-in-out.html">Gate In / Gate Out</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="noise.html">← Noise</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="pitch.html">Pitch →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

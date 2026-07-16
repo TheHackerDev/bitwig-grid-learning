@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Noise in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Noise</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Every frequency at once and no pattern to any of it. Noise is air, steam, and hiss on its own — and the hammer that makes The Grid’s resonators ring like struck metal.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Noise</code> module (it lives in the Random category) outputs a continuous random signal: energy smeared across the whole spectrum, with no harmonics and no pitch. Its color ranges from dark rumble to white hiss.</p>
+  <p>Think of rain on a tin roof — countless uncorrelated impacts blurring into a wash. In drone work noise holds two jobs: as <b>texture</b> it is air, steam, and room tone; as <b>excitation</b> it is the energy you pour into resonators to make them sing. The second job is where the “metal sheet” sounds come from.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Noise</code> → <code>Audio Out</code> — and set the track fader modest first; hiss is louder than it looks.</li>
+    <li>Sweep the color from dark to bright: rumble, then room roar, then open hiss.</li>
+    <li>Insert a <a href="comb.html"><code>Comb</code></a> between them, key-tracked to the note, feedback around 85%: the wash collapses into pitched, metallic ringing.</li>
+    <li>Play different notes. The pipework follows you.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Comb","c":"fil"},{"n":"Attenuate","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"S/H LFO · 0.05 Hz","c":"mov","to":1,"port":"feedback","label":"85→95%"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Colors.</b> White noise has equal energy per Hz — and since every octave upward spans twice as many Hz as the last, the top octaves carry most of the power: white reads bright and hissy. Pink noise has equal energy per octave — balanced to the ear, the sound of rain and waterfalls. Tilt further down and you approach rumble, where the low end dominates. The module’s color control travels this axis from dark to white; choose color by register, exactly as you would choose a waveform.</p>
+  <p><b>Excitation, defined.</b> A resonator — a <a href="comb.html">Comb</a>, a <a href="ripple.html">Ripple</a>, any filter near self-oscillation — is a system with strong frequency preferences: put energy in at those frequencies and it rings. Noise contains energy at <em>every</em> frequency, so it feeds all of a resonator’s preferences at once, and the resonator keeps its favorites and discards the rest. Sustained noise is bowing or blowing — steam through a pipe that happens to sing. A short burst is striking — everything at once for an instant, then the resonator ringing on alone. The entire struck-girder family is just noise, shaped in time, into something resonant.</p>
+  <p><b>Filtered noise is instant scenery.</b> A narrow <a href="svf.html">SVF</a> band-pass makes wind through a gap; dark, low-passed noise makes the far machinery floor. No resonator required.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Machine Room shows both jobs. The <b>air branch</b>: Noise (dark) → Comb (key-tracked to the root, feedback ~85%) → <a href="attenuate.html">Attenuate</a> → Mixer — steam and ringing pipework under the hum, with a slewed <a href="sh-lfo.html">S/H LFO</a> drifting the comb feedback toward 95% so the ring tightens and loosens over minutes. The <b>clank branch</b>: sparse triggers pass a <a href="chance.html">Chance</a> gate, fire a <a href="pluck.html">Pluck</a> envelope that gates Noise through an <a href="amplify.html">Amplify</a>, and the burst pings a <a href="ripple.html">Ripple</a> in Fire mode — struck metal that never lands on a predictable grid.</p>
+  <p>As a layer, noise is the sources stage’s non-pitched voice. High-pass it above the <a href="sub.html">Sub</a>’s territory so air never blurs the floor, and give its level a slow LFO — a ventilation system, breathing.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Envelope time is material.</b> The Pluck decay feeding a resonator decides what object you struck: a few milliseconds reads as hammer on girder; hundreds of milliseconds reads as a dragged chain or a bowed sheet. Sweep the decay slowly and the object itself morphs.</p>
+  <p><b>Noise as modulator.</b> It is already a random modulation source at audio rate; low-passed heavily, it approximates drift. For drift with a rate control, reach for the purpose-built slewed <a href="sh-lfo.html">S/H LFO</a> instead.</p>
+  <p><b>Ghost whistle.</b> A whisper of Noise into a <a href="low-pass-mg.html">Low-pass MG</a> at maximum resonance keys the filter’s self-oscillation — a wind-blown whistle layer over the drone.</p>
+  <div class="gotcha"><b>Gotcha</b> — sustained noise into high resonator feedback is a loudness trap: energy keeps arriving and the resonance keeps accumulating. Keep the dedicated Attenuate after the Comb, a <a href="saturator.html">Saturator</a> ceiling before <code>Audio Out</code>, and start your monitors low — the manual’s feedback safety card applies here too.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Noise generator (Random category; audio source)</li>
+    <li><b>Key controls</b> — color, from dark rumble to white hiss</li>
+    <li><b>Sounds like</b> — Steam finding every leak in the pipe room</li>
+    <li><b>Pairs with</b> — <a href="comb.html">Comb</a>, <a href="ripple.html">Ripple</a>, <a href="pluck.html">Pluck</a>, <a href="sh-lfo.html">S/H LFO</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="wavetable.html">← Wavetable</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="pitch-in.html">Pitch In →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

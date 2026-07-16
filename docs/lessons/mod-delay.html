@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mod Delay — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Mod Delay in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>Mod Delay</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A delay built to have its time moved. Left alone it is a plain echo; wiggle the time slowly and you get chorus, tape warble, and pitch smear — motion for layers that refuse to move.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Mod Delay</code> is a delay line whose delay time is a modulation-friendly input — a port you patch signals into, not a value you set and forget. Picture a tape echo with a hand resting on the reel: as the hand drags and releases, playback bends flat and sharp. That bend is the point.</p>
+  <p>A static delay copies the past; a <em>moving</em> delay re-pitches it. Every chorus, flanger, and warble effect ever made is a short delay with its time in motion, and Mod Delay is that mechanism handed to you raw.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Mod Delay</code> → <code>Audio Out</code>, base time around 10 ms. A held note sounds unchanged.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.1 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> (a few percent) into the time input.</li>
+    <li>Hold the note. The pitch sways gently — tape warble, from a delay whose time is breathing.</li>
+    <li>Use <a href="blend.html"><code>Blend</code></a> to mix the wobbling copy against the dry signal: that shimmer is chorus, built by hand.</li>
+    <li>Open the Attenuate further and the sway turns seasick. Depth is the difference between vintage and broken.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Mod Delay","c":"dly"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.1 Hz","c":"mov","to":1,"port":"time","label":"x0.05"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Delay time is the distance between the write and read positions in memory. While that distance <em>changes</em>, the read head plays the past slightly faster or slower than real time — and resampling time is exactly what a pitch change is. This is the Doppler effect, the ambulance-siren physics: a source moving away stretches waves (pitch drops), one approaching compresses them (pitch rises). Growing delay time is moving away; shrinking is approaching.</p>
+  <p>The crucial intuition: the pitch offset follows the <em>rate of change</em>, not the amount of delay. A slow, shallow wiggle bends pitch by a few cents; the same depth swept faster bends by semitones; the instant motion stops, pitch snaps back true. Every classic effect is a recipe of rate and depth: a few modulated milliseconds against dry is chorus (<a href="chorus-plus.html">Chorus+</a> runs several such voices at once), under a millisecond or two with feedback is a flanger (<a href="flanger-plus.html">Flanger+</a>), and an irregular slow wobble is wow and flutter.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Time (base)</td><td>Where the read head sits when nothing moves</td><td>5–20 ms for chorusing; 100–300 ms for smear</td></tr>
+    <tr><td>Time input</td><td>The port that makes it Mod Delay — external motion of the read head</td><td>Always through an Attenuate, depth in single digits</td></tr>
+    <tr><td>Wet/dry</td><td>Chorus and comb effects need dry to beat against</td><td>Blend around half wet; full wet for pure smear</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Mod Delay is the space stage’s slow-smear tool. Set a long base time (100–300 ms), then drift the time input with a slewed <a href="sh-lfo.html">S/H LFO</a> at a whisper of depth: the echoes come back slightly bent, never twice the same — the aged-machine wow that <a href="union.html">Union</a> has built in, applied to any layer. On a static bed this is often the only motion you need.</p>
+  <p>It is also the granulator’s trick: the <a href="fx-grid.html">FX Grid</a> variant of Grain Static replaces the Wavetable with <a href="audio-in.html">Audio In</a> read through Mod Delay micro-reads — <a href="window.html">Window</a>-shaped grain envelopes gate an <a href="amplify.html">Amplify</a> while the time input scrubs the read head through the track’s recent past. Feed it a field recording and it hands back grains: pseudo-granular processing of real audio, no sampler involved.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate time modulation.</b> Push the time input into audio rate and the Doppler math produces sidebands — an FM-adjacent clatter that turns a plain tone metallic. Small depths; it gets rude fast.</p>
+  <p><b>Free stereo warble.</b> Enable Stereo-ize on the depth Attenuate so left and right bend in opposite directions. Decorrelated pitch sway is instant width.</p>
+  <p><b>The bend budget.</b> Depth times rate sets the bend — double either and the warble doubles. When a patch drifts out of tune, you know which two suspects to interrogate.</p>
+  <div class="gotcha"><b>Gotcha</b> — Large, fast time moves are huge pitch bends. Keep the valve small — and regeneration with processing inside the cycle belongs in a <a href="long-delay.html">Long Delay</a> loop.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (modulation-ready delay)</li>
+    <li><b>Key controls</b> — base time, and above all the time input</li>
+    <li><b>Sounds like</b> — The past played back slightly bent</li>
+    <li><b>Pairs with</b> — <a href="chorus-plus.html">Chorus+</a>, <a href="flanger-plus.html">Flanger+</a>, <a href="sh-lfo.html">S/H LFO</a>, <a href="window.html">Window</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="delay.html">← Delay</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="long-delay.html">Long Delay →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

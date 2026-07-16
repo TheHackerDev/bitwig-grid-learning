@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Shift — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pitch Shift in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span><span class="kver">5.3</span></p>
+    <h1>Pitch Shift</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A pitch shifter inside the patch: parallel octaves, ghost fifths, ten-cent width. It moves sound the musical way — by ratio — and can be phase-modulated while it does it.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Pitch Shift</code>, added in Bitwig 5.3, transposes incoming audio by a musical interval while the audio keeps playing. Every frequency is multiplied by the same ratio, so harmonic material stays harmonic: shift a series at 100, 200, 300 Hz up an octave and you get 200, 400, 600 Hz — still perfectly harmonic, just higher. A second choir member singing the same line a fifth up: relationships intact, one voice added.</p>
+  <p>Hold that thought against its sibling: <a href="freq-shift-plus.html">Freq Shift+</a> <em>adds</em> a fixed number of hertz and destroys those relationships. Multiplying preserves intervals; adding breaks them. Intervals are this module; metal is that one.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Pitch Shift</code> → <code>Audio Out</code>.</li>
+    <li>Set the shift to +12 semitones and the mix around 25%. Hold a low note: an octave halo floats over the tone.</li>
+    <li>Try +7: a parallel fifth — instant size, the organ-builder’s oldest trick.</li>
+    <li>Now shift by ten cents and raise the mix: no interval, just a thick doubled sheen.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Sawtooth","c":"osc"},{"n":"Pitch Shift","c":"pit"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A pitch shifter must change pitch <em>without</em> changing duration — it can’t simply play the buffer faster, or it would run out of signal. So it works granularly: reading short overlapping windowed snippets of the recent past, resampling each to the new pitch, and splicing them back together. Two consequences follow. First, transients smear slightly and the texture gains a faint grain — a flaw on drums, near-irrelevant on drones; sustained industrial material is the best-case input. Second, the splicing cycle is reachable: the module exposes a <b>phase control</b>, and the shifting itself can be phase-modulated — nudge it slowly and the shifted layer flutters; drive it hard and the splices churn audibly, granular judder as a feature.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Pitch</td><td>The interval, as a ratio applied to everything</td><td>+7 or +12 for shimmer; ±10 cents for width</td></tr>
+    <tr><td>Mix</td><td>Shifted layer against dry</td><td>~25% — a halo, not a lead</td></tr>
+    <tr><td>Phase input</td><td>External control of the read/splice cycle</td><td>Slow stir for animation; audio-rate for abuse</td></tr>
+  </table>
+  <p>One example keeps the shifters straight: 100/200/300 Hz through Pitch Shift +12 is 200/400/600 — harmonic, an octave, music. Through Freq Shift+ at +7 Hz it is 107/207/307 — no longer whole-number ratios, on its way to being a bell. Reach for the wrong one and nothing warns you; it just sounds wrong in a way EQ cannot fix.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This is the shimmer department of the space stage. Grain Static is the reference placement: the grain cloud passes through Pitch Shift at +12, mix around 25%, then <a href="blur.html">Blur</a> and two <a href="all-pass-delay.html">All-pass Delays</a> — the +12 sits over the cloud like gaslight, and a looping <a href="segments.html">Segments</a> rides the mix so the glow swells over minutes. Generalized: run parallel +7 and +12 branches, tuck both low into the <a href="mixer.html">Mixer</a>, diffuse after — a choir above the machinery.</p>
+  <p>The classic shimmer patch — shifted signal regenerating through a space — translates directly: build a <a href="long-delay.html">Long Delay</a> feedback loop, put Pitch Shift +12 inside it, add an All-pass Delay or two for wash: each generation climbs an octave and dissolves upward out of hearing. Trim the loop <a href="attenuate.html">Attenuate</a> hard and observe <a href="concept-feedback.html">the disciplines</a> — octave-climbing feedback is beautiful right up until it isn’t.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Micro-shift width.</b> <a href="stereo-split-merge.html">Stereo Split</a>, shift the sides a few cents in opposite directions, merge: ±10 cents of left/right disagreement is width that survives mono better than comb tricks. Check the fold anyway.</p>
+  <p><b>−12 under the bed.</b> A quiet octave-down branch adds lumber without another oscillator — but it collides with your real <a href="sub.html">Sub</a> layer, so pick one owner for the basement (<a href="crossover.html">Crossover-2</a> arbitrates).</p>
+  <p><b>Wrong intervals on purpose.</b> +6 or +13 at low mix is a dissonant halo — Rust Choir adjacency without ring modulation, somewhere between choir and alarm.</p>
+  <p><b>Zero-shift blur.</b> Even at unity pitch, full-wet shifting still windows and splices — a granular softener for a too-precise layer, and a reminder that this is a texture processor wearing a transposer’s badge.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (granular pitch shifter, added 5.3)</li>
+    <li><b>Key controls</b> — interval, mix, phase input</li>
+    <li><b>Sounds like</b> — A ghost choir doubling the machine an octave up</li>
+    <li><b>Pairs with</b> — <a href="freq-shift-plus.html">Freq Shift+</a>, <a href="blur.html">Blur</a>, <a href="long-delay.html">Long Delay</a>, <a href="segments.html">Segments</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="flanger-plus.html">← Flanger+</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="freq-shift-plus.html">Freq Shift+ →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

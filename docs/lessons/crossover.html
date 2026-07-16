@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossover-2 / Crossover-3 — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Crossover-2 / Crossover-3 in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span><span class="kver">5.2</span></p>
+    <h1>Crossover-2 / Crossover-3</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Split the spectrum into two or three bands, treat each band as its own signal, then recombine. Lows stay clean, mids get folded, highs get shredded — multiband processing is how industrial drones stay brutal without turning to mud.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Crossover-2</code> and <code>Crossover-3</code>, added in Bitwig 5.2, are frequency splitters: one input, two or three band outputs. Picture the sorting screens at a quarry — rubble in at the top, and separate conveyors carry away the coarse, the medium, and the fine. Each conveyor can then run to different machinery.</p>
+  <p>Left untouched, the bands sum back to the input. The point, as with <a href="stereo-split-merge.html">Stereo Split / Merge</a>, is to break that symmetry on purpose.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Take a full-range drone bed — <a href="swarm.html"><code>Swarm</code></a> plus <a href="sub.html"><code>Sub</code></a> through a <a href="mixer.html"><code>Mixer</code></a> works.</li>
+    <li>Insert <code>Crossover-3</code> after the mix. Set the split points around 150 Hz and 2 kHz.</li>
+    <li>Low band: straight to a second Mixer, untouched. Mid band: through a <a href="wavefolder.html"><code>Wavefolder</code></a>. High band: through <a href="bit-8.html"><code>Bit-8</code></a> or <a href="shred.html"><code>Shred</code></a>, then an <a href="attenuate.html"><code>Attenuate</code></a>.</li>
+    <li>Recombine in the second Mixer → <a href="saturator.html"><code>Saturator</code></a> → <code>Audio Out</code>.</li>
+    <li>Now sweep the lower split point slowly. You are moving the border between “foundation” and “furnace”.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A crossover carves the spectrum with complementary filters at each split frequency: what the low output loses, the high output keeps. The band outputs are ordinary Grid signals — full stereo, audio-rate — so anything can live on a band: a shaper, a delay, a whole feedback loop.</p>
+  <p>Why split before distorting? A nonlinear stage generates new frequencies from <em>everything</em> it is fed, all at once. Push a full-range drone into a folder and the sub intermodulates with the mids — that churning, muddy roughness that swallows detail. Split first and each band only interacts with itself: the folder chews the mids into clangor while the sub underneath stays a clean pillar. Multiband processing is not politeness; it is how you get to run <em>more</em> distortion without the sound collapsing.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Split frequency (low)</td><td>Border between foundation and body</td><td>100–200 Hz — keep the sub’s territory clean</td></tr>
+    <tr><td>Split frequency (high, Crossover-3)</td><td>Border between body and air</td><td>1.5–4 kHz — where shred stops being tone</td></tr>
+    <tr><td>Per-band levels (at recombination)</td><td>A coarse EQ with processing inside</td><td>High band lower than you think</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The manual’s pipeline gives Crossover a standing assignment: <b>the sub bypasses the space stage.</b> Split with Crossover-2 before <a href="blur.html">Blur</a> and the delays, send only the upper band into the wash, and rejoin the dry lows at the output Mixer — diffusion smears low end into fog, and this two-module detour is the cure. Foundry Bed’s rule of keeping the Sub out of the filter path is the same instinct; Crossover makes it explicit and adjustable.</p>
+  <p>Beyond hygiene, the three-band treatment chain — clean lows, folded mids, shredded and attenuated highs — is a complete grit stage in itself, and every band boundary and band level is a modulation target for the slow-<a href="lfo.html">LFO</a> lattice.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Moving borders.</b> Modulate a split frequency very slowly and material migrates between treatments — a partial that spent a minute as clean body drifts across the line and starts getting folded. A spectral tide, and one of the more original slow-evolution moves available.</p>
+  <p><b>Multiband stereo.</b> Combine with the stereo strategy: high band wide (Chorus+, Stereo-ize’d treatments), low band untouched and centered. Crossover plus <a href="stereo-split-merge.html">M/S</a> covers both axes of “huge”.</p>
+  <p><b>Spectral cross-ducking.</b> A <a href="follower.html">Follower</a> on the low band driving (through an inverting <a href="attenuate.html">Attenuate</a>) an <a href="amplify.html">Amplify</a> on the mids: every sub swell pushes the mids back. Machinery that makes room for itself.</p>
+  <p><b>Seam checks.</b> Heavy processing on one band can leave the region around a split point sounding hollow or phasey after recombination. If the seam sounds wrong, nudge the split frequency or rebalance the bands rather than reaching for EQ.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Mix utilities (2-/3-band frequency splitter)</li>
+    <li><b>Key controls</b> — split frequencies; per-band destinations and levels</li>
+    <li><b>Sounds like</b> — Nothing alone; it decides which register meets which machine</li>
+    <li><b>Pairs with</b> — <a href="wavefolder.html">Wavefolder</a>, <a href="mixer.html">Mixer</a>, <a href="stereo-split-merge.html">Stereo Split / Merge</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="stereo-split-merge.html">← Stereo Split / Stereo Merge</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="value.html">Value →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

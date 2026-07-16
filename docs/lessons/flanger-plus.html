@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flanger+ — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Flanger+ in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>Flanger+</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A comb filter that never stops moving. At demo speeds it is a jet flyby; at drone speeds — one sweep in five minutes — it stops being an effect and becomes a form of composition.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Flanger+</code> is Bitwig’s Flanger+ device as a Grid module, with four character modes. Flanging mixes a signal with a copy of itself delayed by a few milliseconds or less, which carves a comb of notches into the spectrum; sweeping that tiny delay slides the whole comb up and down, and feedback sharpens its teeth. The name is older than synthesizers — engineers pressing a finger on the flange of a tape reel to drag one copy against another — but the sound the ear knows is the jet engine passing overhead.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="noise.html"><code>Noise</code></a> → <code>Flanger+</code> → <code>Audio Out</code>. Broadband sources show the sweep best.</li>
+    <li>Set the sweep rate slow and the depth generous: there is the flyby.</li>
+    <li>Raise the feedback and the whoosh gains a whistle — the comb’s teeth turning into resonances.</li>
+    <li>Step through the four modes and pick a personality.</li>
+    <li>Now swap Noise for <a href="swarm.html"><code>Swarm</code></a> and slow the rate until one sweep takes a minute — the drone setting.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Flanger+","c":"dly"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Signal plus delayed copy equals comb filter, with notches spaced at one-over-the-delay-time. At flanger delays — under a few milliseconds — the notches are so widely spaced that only a handful land in the audible range, so instead of a texture you hear <em>one</em> resonant contour, and when the delay time sweeps, every notch slides in proportion: the whoosh. This separates it from its relatives: <a href="chorus-plus.html">Chorus+</a> uses longer delays (dense fine comb, no sweep — thickness); <a href="comb.html">Comb</a> holds still and rings (a tuned resonator); Flanger+ is the comb <em>in motion</em> — a <a href="mod-delay.html">Mod Delay</a> with the modulation built in, pointed at color rather than pitch.</p>
+  <p>Feedback recirculates the delayed copy, steepening the comb from polite dips into ringing peaks; pushed far it approaches self-oscillation and the flanger whistles its own note through the material. Positive and negative feedback differ — nasal and peaked versus hollow and pipe-like — and the four modes shade the voicing further; set character by ear. The module’s reason to exist over a hand-rolled Mod Delay patch is that these voicings are already good.</p>
+  <p>The drone move is radical slowness. At ordinary rates the ear hears “flanger.” Slow the sweep to the multi-minute range — the manual’s 0.005–0.01 Hz territory — and nobody hears an effect at all: just the drone’s spectrum slowly tilting, focusing, relaxing. Slow, deep flanging over a static drone is a whole genre, and this module makes it a one-module genre.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Flanger+ sits between color and space in the pipeline — after the grit stage, before the final width. None of the six recipes hard-wires one, and all six accept one: over a Foundry Bed-style static bed, a single Flanger+ at a glacial rate is the cheapest large-scale evolution available, one module doing the work of a whole modulation lattice. It is especially at home on noise layers — flange Machine Room’s steam-and-pipework air branch and the weather starts moving through the factory.</p>
+  <p>Keep the <a href="sub.html">Sub</a> out of its path: when a deep notch crawls across the fundamental, the floor drops out of the drone for thirty seconds. Split with <a href="crossover.html">Crossover-2</a> and flange what sits above.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Freeze the sweep.</b> Take the rate to nothing and Flanger+ becomes a fixed comb coloration voiced by mode and feedback — then move the sweep by hand from a mapped remote control. One slow manual pass per section is arrangement, not effect.</p>
+  <p><b>Ride the edge.</b> Feedback just below self-oscillation over a dark bed adds an alarm-like whine that belongs to no note in the patch — inharmonic menace with one knob. A <a href="saturator.html">Saturator</a> after it keeps the edge civilized.</p>
+  <p><b>Flanger in the loop.</b> Inside a <a href="long-delay.html">Long Delay</a> feedback cycle, the comb is re-applied every generation: notches deepen and drift, and the spectrum develops moving holes — spectral erosion, rust in real time. Feedback on feedback compounds fast, so trim the loop <a href="attenuate.html">Attenuate</a> low and observe <a href="concept-feedback.html">the disciplines</a>.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (swept comb; four modes)</li>
+    <li><b>Key controls</b> — sweep rate (very slow), depth, feedback, mode</li>
+    <li><b>Sounds like</b> — A jet that takes five minutes to pass</li>
+    <li><b>Pairs with</b> — <a href="comb.html">Comb</a>, <a href="chorus-plus.html">Chorus+</a>, <a href="mod-delay.html">Mod Delay</a>, <a href="noise.html">Noise</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="chorus-plus.html">← Chorus+</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="pitch-shift.html">Pitch Shift →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

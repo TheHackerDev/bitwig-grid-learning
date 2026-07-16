@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chorus+ — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Chorus+ in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Delay &amp; texture</span></p>
+    <h1>Chorus+</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The ensemble effect as a Grid module: one voice becomes a section of voices that almost agree. The finishing width on a drone bed — last polish before the door.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Chorus+</code> is Bitwig’s Chorus+ device, available as a module inside The Grid. Chorusing runs copies of a signal through short delays whose times wobble slowly; each copy drifts a few cents sharp and flat of the original, and the mix of original plus drifting copies reads as several performers instead of one. The industrial version of the picture: one turbine is a tone; a hall of turbines at almost the same speed is a presence — the sum swells and shimmers because they never quite agree.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> → <code>Chorus+</code> → <code>Audio Out</code> and hold a mid-register note.</li>
+    <li>Bypass and re-enable. Dry: a synthesizer line. Wet: a bed.</li>
+    <li>Now feed it something already thick — <a href="swarm.html"><code>Swarm</code></a> with moderate detune. Source-level detune plus end-of-chain ensemble stack cleanly; this is the Foundry Bed upgrade in two modules.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Swarm","c":"osc"},{"n":"Chorus+","c":"dly"},{"n":"Audio Out","c":"utl"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The physics is <a href="mod-delay.html">Mod Delay</a>’s Doppler lesson multiplied: a delay whose time is changing re-pitches what passes through it, so several short delays (a handful to a few tens of milliseconds) wobbling independently at slow rates produce several copies that are always a few cents off, always differently. Mixed with the dry signal, that yields two intertwined effects — a gentle, ever-moving comb filtering, and a pitch spread the ear interprets as multiple sources. Detune-like thickening, from one input.</p>
+  <p>Its neighbors clarify it. <a href="flanger-plus.html">Flanger+</a> uses a much shorter delay with feedback: one audible comb, swept — an effect you hear <em>as motion</em>. Chorus aims at thickness, not sweep. And <a href="swarm.html">Swarm</a> or voice stacking detune real, independent oscillators at the source, where Chorus+ fakes its ensemble from a single signal at the end of the chain. They are not rivals; the deepest beds use both.</p>
+  <p>Placement doctrine: <b>late — after the grit stage, before the output</b>. Run a chorused signal into a <a href="wavefolder.html">Wavefolder</a> or <a href="saturator.html">Saturator</a> and the shaper’s intermodulation re-glues the copies into roughness; the width collapses. Chorus the folded signal instead, and the ensemble stays open. Keep the <a href="sub.html">Sub</a> layer out as well — pitch wobble on low frequencies reads as a seasick foundation, so split with <a href="crossover.html">Crossover-2</a> and chorus only what sits above.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Chorus+ is the space stage’s width department, and the recipes use it exactly where the doctrine says. Foundry Bed’s listed evolution move is simply “add Chorus+ before the output” — the same bed, suddenly wall-to-wall. Tectonic Drift closes its whole chain with it: <a href="mixer.html">Mixer</a> → <a href="low-pass-mg.html">Low-pass MG</a> → <a href="heat.html">Heat</a> → Chorus+ → <code>Audio Out</code>, the generative wavetable choir receiving its ensemble at the door.</p>
+  <p>For industrial work, keep it modest: chorus flatters, and a drone that is all flattery loses its menace. The manual’s balance is grit forward, ensemble behind — the machines in front of the choir.</p>
+  <div class="tip"><b>Tip</b> — Width that breathes beats width that sits still. Expose the module’s depth or mix as a remote control and let a very slow device-panel modulator swell it over minutes — the bed grows and recedes like weather.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Mid/side chorus.</b> Split with <a href="stereo-split-merge.html">Stereo Split</a>, chorus only the side channel, and merge. The stereo edges bloom while the center — root, hum, sub — stays anchored. Width without smearing the drone’s spine.</p>
+  <p><b>Chorus in the furnace.</b> Inside a <a href="long-delay.html">Long Delay</a> feedback loop, Chorus+’s wobbling delays add a few cents of drift to every generation — a blurrier cousin of the <a href="freq-shift-plus.html">Freq Shift+</a> spiral. Use it when you want the loop to haze rather than climb, and trim the loop gain to taste.</p>
+  <p><b>Order against Blur.</b> Chorus+ into <a href="blur.html">Blur</a> puts an ensemble inside the metal room; Blur into Chorus+ smears the room itself. The difference is subtle and worth an audition — the first is usually cleaner, the second stranger.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Delay/FX module (multi-voice chorus)</li>
+    <li><b>Key controls</b> — rate, depth, mix — all modest</li>
+    <li><b>Sounds like</b> — One machine becoming a hall of machines that almost agree</li>
+    <li><b>Pairs with</b> — <a href="swarm.html">Swarm</a>, <a href="mod-delay.html">Mod Delay</a>, <a href="flanger-plus.html">Flanger+</a>, <a href="stereo-split-merge.html">Stereo Split / Merge</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="blur.html">← Blur</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="flanger-plus.html">Flanger+ →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

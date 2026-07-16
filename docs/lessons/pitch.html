@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pitch in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span></p>
+    <h1>Pitch</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A note picker: one constant pitch, chosen by hand, held forever. Machines do not care what key you press — <code>Pitch</code> is how a drone stops caring too.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Pitch</code> outputs a constant pitch value. You pick a note; the module emits that note’s pitch signal until you pick another. Nothing tracks, nothing wanders — it is the electrical hum of a factory, which holds its frequency no matter what anyone sings next to it.</p>
+  <p>Normally an oscillator’s pitch input follows the played note through a <a href="concept-pre-cords.html">pre-cord</a> (the faded default connection on an unpatched port). Cable a Pitch module into that input and the performer is replaced by a decision.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code> with <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>.</li>
+    <li>Add <code>Pitch</code>, cable it into the Sine’s pitch input, and set it low — two octaves or so below middle C.</li>
+    <li>Play up and down the keyboard. The pitch never moves; keys only open the envelope. Notes have become triggers.</li>
+    <li>Add a second Sine (pre-cord intact) into a <code>Mixer</code> with the first: one voice obeys you, one ignores you — the split at the heart of half the drones in this manual.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The output is a constant on a pitch-calibrated wire — 0.1 per octave, zero near middle C (<a href="concept-pitch-calibration.html">Pitch calibration</a>) — but you choose it as a note and octave and the module does the decimals. Two details make it more useful than it sounds.</p>
+  <p><b>Keys still gate.</b> In a Poly Grid the note’s gate still opens envelopes through their own pre-cords, so the keyboard keeps deciding <em>when</em>, just not <em>what</em>. A <code>Latch</code> (from the <a href="logic-family.html">logic family</a>) converts one touched key into a held-forever gate — the drone-as-installation switch.</p>
+  <p><b>FX Grid has no note.</b> An FX Grid processing track audio has no played pitch at all, so Pitch is the tuning reference there: it is how a <a href="comb.html">Comb</a> resonator gets tuned to a note when no note will ever arrive.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The Machine Room recipe is the canonical use: a Sine pinned near 50 Hz by a Pitch module — around G1, whose 49 Hz is close enough to European mains hum that nobody will file a complaint — then a <a href="rectifier.html">Rectifier</a> to grow the 100 Hz transformer harmonic. The hum branch ignores the keyboard completely, because the hum is scenery, not melody.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Pitch · ~50 Hz","c":"pit"},{"n":"Sine","c":"osc","k":"pitch"},{"n":"Rectifier","c":"shp"},{"n":"Audio Out","c":"utl"}]'></div>
+  <p>Fixed-pitch design is a question you ask of every layer: does this belong to the performer or to the room? Foundations, hums, and resonator tunings usually belong to the room — pin them with Pitch and let the played key steer only what should answer it. A drone whose floor cannot be dragged around by a stray note is a drone you can perform on top of safely.</p>
+  <p>When the pinned note should follow the piece instead, swap Pitch for <a href="root-key.html">Root Key</a> — Machine Room’s own evolution note. Keep Pitch for notes the project does not know about: mains hum, or the measured fundamental of a field recording (see <a href="zero-crossings.html">Zero Crossings</a> for taking that measurement).</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Crossfaded roots.</b> Two Pitch modules into a <a href="blend.html">Blend</a>: crossfading two constant pitch signals sweeps continuously through everything between them. Drive the blend with a very slow modulator and the drone performs a tectonic glissando between two named states.</p>
+  <p><b>Aged-machine drift.</b> Sum a slewed <a href="sh-lfo.html">S/H LFO</a>, a cent or two deep, on top of the constant. Still “fixed” — but alive, like a motor under varying load.</p>
+  <p><b>The tuning bus.</b> One Pitch fanned through several <a href="transpose.html">Transpose</a> modules tunes an entire comb bank or oscillator stack from a single module. Retune the whole machine by changing one note.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch utility (constant note)</li>
+    <li><b>Key controls</b> — the note and octave you pick; that is the whole interface</li>
+    <li><b>Sounds like</b> — nothing; it is the decision of where the machine hums</li>
+    <li><b>Pairs with</b> — <a href="root-key.html">Root Key</a>, <a href="comb.html">Comb</a>, <a href="transpose.html">Transpose</a>, <a href="sine.html">Sine</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="pitch-in.html">← Pitch In</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="transpose.html">Transpose →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

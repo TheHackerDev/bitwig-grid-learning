@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bite — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Bite in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Bite</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The bright, aggressive one: a character oscillator for the moments when Union and Swarm are simply too polite. When the drone needs teeth at the source, start here.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Bite</code> is a <b>character oscillator</b>. Where <a href="sawtooth.html">Sawtooth</a> and <a href="triangle.html">Triangle</a> aim for textbook neutrality, Bite is voiced — bright, edgy, and aggressive straight out of the box. Most oscillators are raw bar stock you machine into shape; a character oscillator comes off the rack pre-sharpened. You choose it for its opinion.</p>
+  <p>This manual documents its role rather than its panel: treat it functionally, as an aggressive spectrum with handles, and let your ears map the handles.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Bite</code> → <code>Audio Out</code> and hold a low-mid note.</li>
+    <li>Swap a <a href="sawtooth.html"><code>Sawtooth</code></a> in and back: notice where Bite pushes harder in the upper spectrum.</li>
+    <li>Add a <code>Spectrum</code> module after it and work through Bite’s controls one at a time, watching what each does — the honest way to learn any character source.</li>
+    <li>Finish with a <a href="low-pass-mg.html"><code>Low-pass MG</code></a> after it. Brightness you can carve is an asset; brightness you can’t is fatigue.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>“Character oscillator” names a category, not a circuit: a conventional core bundled with built-in tone-shaping, voiced toward a personality. Instead of assembling aggression from a neutral wave plus a stack of shapers, you start further along the brightness axis and work by subtraction from there. The working method is the same for any opinionated source: audition each control against an analyzer, find the registers where it flatters, then pair it with a dark filter.</p>
+  <p>That pairing is classic subtractive logic — it is better to carve from too much than to inflate too little. A dense harmonic supply from the module plus control from the filter beats either alone, and <a href="low-pass-sk.html">Low-pass SK</a>, which bites when pushed, compounds Bite into the most usefully hostile polite signal path in the manual.</p>
+  <p>Where it sits among the sources: <a href="sawtooth.html">Sawtooth</a> is the neutral full series, <a href="union.html">Union</a> is vintage drift, <a href="swarm.html">Swarm</a> is mass — Bite is attitude. Reach for it when the polite trio needs an argument.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Bite is a <b>trouble layer or hard body</b>. When a Foundry Bed-shaped patch sounds too well-mannered, swap the body: Bite → Low-pass SK, cutoff dark — the bed acquires an edge the MG version never had. It is also excellent resonator food: a bright source excites more of a resonator’s modes, so Bite → <a href="comb.html">Comb</a> (key-tracked) rings harder and more metallic than any triangle could manage.</p>
+  <div class="tip"><b>Tip</b> — mix it low. Aggression reads at surprisingly small levels; a bright layer tucked well under the bed adds menace without harshness.</div>
+  <div class="gotcha"><b>Gotcha</b> — it may need no extra grit at all. Folding or heavily driving an already-bright source turns the top end to hash. Audition the patch with the grit stage bypassed before you commit a <a href="wavefolder.html">Wavefolder</a> to it.</div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Furnace seed.</b> Replace Feedback Furnace’s quiet <a href="union.html">Union</a> with an even quieter Bite: the loop’s folder and filter get more to chew on every pass. Lower the loop-gain <a href="attenuate.html">Attenuate</a> to compensate, and keep the safety <a href="saturator.html">Saturator</a> in place.</p>
+  <p><b>Split it.</b> Through <a href="crossover.html">Crossover-2</a>, keep only Bite’s top band and layer it as pure edge over a warmer body — aggression as a garnish rather than a diet.</p>
+  <p><b>Filter FM donor.</b> At audio rate into a filter’s cutoff, a bright wave produces harsher, denser sidebands than a sine — trouble-layer glitter on demand.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (bright, aggressive character)</li>
+    <li><b>Key controls</b> — pitch input (pre-corded); its character controls, best learned with a Spectrum open</li>
+    <li><b>Sounds like</b> — A source that arrives pre-sharpened</li>
+    <li><b>Pairs with</b> — <a href="low-pass-sk.html">Low-pass SK</a>, <a href="comb.html">Comb</a>, <a href="union.html">Union</a>, <a href="swarm.html">Swarm</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="phase-1.html">← Phase-1</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="scrawl.html">Scrawl →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

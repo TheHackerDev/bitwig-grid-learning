@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuner — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Tuner in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span><span class="kver">6.1</span></p>
+    <h1>Tuner</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A pitch-detection readout living inside the patch: tap it onto any cable and read what is actually sounding there. For drones built on found sound, resonators, and feedback, it is the difference between tuning by folklore and tuning by measurement.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Tuner</code>, added in Bitwig 6.1 and built on Bitwig’s new pitch-detection algorithm, is a display module: feed it a signal and it shows the detected pitch. It changes nothing — like the <a href="scopes.html">Oscilloscope and Spectrum</a>, it consumes a copy and reports. The same tuner also exists as a standalone device for use outside The Grid.</p>
+  <p>Think of it as a multimeter for pitch. An electrician does not guess what a wire carries; they clip a probe on and read. Tuner is the probe, and a Grid drone — detuned layers, key-tracked combs, feedback loops that develop opinions of their own — is a circuit that rewards probing.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>Put an <a href="fx-grid.html"><code>FX Grid</code></a> on a track holding a machine or room recording.</li>
+    <li>Patch <code>Audio In</code> → <code>Tuner</code> and play the track: read the hum’s note.</li>
+    <li>Add <a href="noise.html"><code>Noise</code></a> → <a href="comb.html"><code>Comb</code></a> → <code>Audio Out</code>, mixed beside the dry signal.</li>
+    <li>Tap a second Tuner on the Comb’s output and adjust the comb’s tuning until the two readings agree. The recording and your resonator now ring as one object.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Noise","c":"osc"},{"n":"Comb","c":"fil"},{"n":"Tuner","c":"pit"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p><b>Pitch detection</b> is the estimation of a signal’s repetition rate — its fundamental — and its translation into a note. Bitwig 6.1’s detection algorithm does the estimating; the module’s job is presentation. What general theory guarantees, whatever the algorithm: detection needs <em>periodicity</em>. Sustained, monophonic, tonal material reads cleanly. Chords, noise, and heavily inharmonic signals have no single honest answer, and the readout will tell you so by refusing to settle — which is not a malfunction but a measurement.</p>
+  <p>Tuner and <a href="zero-crossings.html">Zero Crossings</a> are the two halves of pitch detection in The Grid. Zero Crossings emits its estimate as a signal the patch can react to; Tuner reports to your eyes so that <em>you</em> can decide. Measure with Tuner when a human is in the loop; patch Zero Crossings when the machine must follow.</p>
+  <p>And tap upstream of the grit. After a <a href="wavefolder.html">Wavefolder</a> or a ring modulator the signal’s periodicity has been deliberately wrecked, and no detector owes you a clean answer there. Meter sources, resonators, and loops — not the mangled mix.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The found-sound workflow is three steps, and it replaces ten minutes of hunting by ear through a dense mix. <b>Meter the source</b>: recording → Tuner, read the fundamental. <b>Set the patch</b>: pin a <a href="pitch.html">Pitch</a> module, a comb tuning, or an oscillator root to that note. <b>Verify the ring</b>: tap the resonator’s output and check that the two readings agree.</p>
+  <p><b>Verify inharmonic ratios.</b> Rust Choir tunes its ring-mod pair to 1:2.76 via <a href="transpose.html">Transpose</a> +17.6 semitones. A Tuner on each sine confirms the interval landed where intended — precise inharmonicity is still precision, and “detuned by design” is not the same as “detuned by accident.”</p>
+  <p><b>Interrogate feedback.</b> A Feedback Furnace loop develops a resonance that is written on no knob — the delay time, filter, and shifter negotiate it among themselves. Tap the loop and read where it actually sings, then tune the in-loop filter or your outside layers to agree with it, or to deliberately argue.</p>
+  <p><b>Leave the gauges in.</b> A large drone patch deserves permanent instrumentation: one Tuner on the source stack, one on the trouble layer, one on the loop — dials on a boiler (see <a href="concept-metering.html">Metering</a>).</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>An unstable reading is a verdict.</b> The trouble layer is supposed to confuse a pitch detector. If its Tuner settles on one clean note, the layer has drifted toward polite — push the fold or the ratio until the reading turns nervous again. Instrumentation works in both directions.</p>
+  <p><b>Beating pairs.</b> Two layers a few cents apart read as the same note while beating audibly; the beat rate is the frequency difference. Use the Tuner to confirm the neighborhood and your ear to set the beat — the throb is the point, and no display hears throb.</p>
+  <p><b>Cross-check the follower.</b> When a <a href="zero-crossings.html">Zero Crossings</a>-tracked patch warbles, tap a Tuner on the same material. Readout steady while the follower jumps: discipline the follower (pre-filter, slew, freeze). Both stumbling: the material itself is the problem, and no amount of patching downstream will fix the evidence.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Display module (pitch readout); also a standalone device</li>
+    <li><b>Key controls</b> — none to speak of; patch a signal in and read</li>
+    <li><b>Sounds like</b> — nothing; it is the gauge on the boiler</li>
+    <li><b>Pairs with</b> — <a href="zero-crossings.html">Zero Crossings</a>, <a href="comb.html">Comb</a>, <a href="audio-in.html">Audio In</a>, <a href="scopes.html">Scopes</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="pitch-class.html">← Pitch Class</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="phasor.html">Phasor →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

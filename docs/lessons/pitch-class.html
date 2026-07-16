@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Class — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Pitch Class in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Pitch &amp; key</span><span class="kver">6.0</span></p>
+    <h1>Pitch Class</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A note name rather than a note: C-ness or F♯-ness, chosen by hand and emitted as a signal. The hand-picked member of the 6.0 harmony family, for when the logic needs a note the project did not offer.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Pitch Class</code>, added in Bitwig 6.0 alongside <a href="scale.html">Scale</a>, <a href="scale-steps.html">Scale Steps</a>, and <a href="root-key.html">Root Key</a>, lets you freely select a pitch as a <b>note class</b> — a note name, independent of octave — and outputs that choice as a signal for building harmonic logic.</p>
+  <p>A class is a specification, not a part. “M8 bolt” names every M8 in the bin; only choosing a length puts one in your hand. “C” names every C on the keyboard; only choosing a register makes it a particular tone.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Create a <code>Poly Grid</code>: <a href="sine.html"><code>Sine</code></a> → <code>Audio Out</code>.</li>
+    <li>Cable <code>Pitch Class</code> into the Sine’s pitch input.</li>
+    <li>Hold a note and step through classes — C, F♯, B♭. The drone re-roots by name.</li>
+    <li>Add a <a href="transpose.html"><code>Transpose</code></a> after it to place the register where the drone should sit.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Music theory’s <b>pitch-class</b> idea rests on octave equivalence: doubling a frequency produces a tone the ear files under the same name, so “C” usefully means <em>all</em> Cs at once. Twelve classes cover equal temperament, and any full pitch decomposes cleanly into class plus octave. The split earns its keep because harmony is mostly class-talk — a key, a chord, a root are sets of note names, true in every register — while voicing and weight are octave-talk. State the harmonic rule once in classes; place it in registers afterward.</p>
+  <p>In The Grid the module is exactly that grammar: it hands you the chosen class as a pitch signal, and the modules around it supply the rest — <a href="transpose.html">Transpose</a> for octave placement, Scale and Root Key for the project’s harmonic frame. Where Root Key answers “what does the project say the root is,” Pitch Class answers “what do <em>I</em> say the note is.”</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Its role is the <b>hand-picked center</b>: a specific note parked under or against the key. Industrial harmony runs on sanctioned bedrock plus unsanctioned trouble, and a class the project scale does not contain — the flat second leaning on the root, the tritone standing off it — is precisely the tension note that <a href="scale.html">Scale</a> will never volunteer. Feed one to a spare oscillator or a <a href="comb.html">Comb</a> tuning, keep it low in the mix, and the room turns uneasy.</p>
+  <p>For sectional logic, several Pitch Class choices switched by gates or a slow counter give a root progression that moves independently of — or deliberately against — the project key the Scale voices obey.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Classes first, registers second.</b> Decide the harmony in note names, then place octaves with Transpose. Patches built in that order retune cleanly and still read clearly months later.</p>
+  <p><b>Crossfaded names.</b> Two Pitch Class modules through a <a href="blend.html">Blend</a> sweep continuously through the pitches between two named roots — a slow lean from consonance into trouble and back, driven by one unhurried modulator.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Pitch utility (note-class source)</li>
+    <li><b>Key controls</b> — the class (note name) selection</li>
+    <li><b>Sounds like</b> — nothing; it is a name until an oscillator reads it</li>
+    <li><b>Pairs with</b> — <a href="root-key.html">Root Key</a>, <a href="scale.html">Scale</a>, <a href="transpose.html">Transpose</a>, <a href="pitch.html">Pitch</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="root-key.html">← Root Key</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="tuner.html">Tuner →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

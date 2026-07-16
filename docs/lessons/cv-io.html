@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV In · CV Out · CV Pitch In · CV Pitch Out — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on CV In · CV Out · CV Pitch In · CV Pitch Out in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">I/O &amp; meters</span><span class="kver">5.3</span></p>
+    <h1>CV In · CV Out · CV Pitch In · CV Pitch Out</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Four doors between The Grid and the physical world: CV In and CV Out carry control voltages through a DC-coupled interface; CV Pitch In and CV Pitch Out translate between hardware pitch and The Grid’s calibrated pitch signals. Patch them, and The Grid becomes the brain of a hardware drone rig.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The CV family is The Grid’s hardware I/O for integrating modular and other CV-controlled gear. <code>CV In</code> brings a control voltage into the patch as a signal; <code>CV Out</code> sends any Grid signal to a hardware output; <code>CV Pitch Out</code> sends a pitch signal out to drive hardware oscillators; and <code>CV Pitch In</code> — added in Bitwig 5.3 — brings hardware pitch in, with DC/AC modes, octave range, root key, and smoothing settings for taming what arrives.</p>
+  <p>The hardware requirement is a <b>DC-coupled audio interface</b>. Ordinary audio outputs high-pass their signal, and a 0.01 Hz drift is indistinguishable from DC — it gets blocked. DC coupling passes standing voltages, and standing voltages are what CV is.</p>
+  <p>Analogy: the plant gets outbuildings. Cables run across the yard to machines older than the computer, and the control room does not care where a machine lives.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Connect a DC-coupled interface output to a hardware filter’s cutoff CV input — levels low while you verify.</li>
+    <li>In a Grid patch, cable a slewed <a href="sh-lfo.html"><code>S/H LFO</code></a> through an <a href="attenuate.html"><code>Attenuate</code></a> into <code>CV Out</code>, addressed to that interface output.</li>
+    <li>The hardware filter now drifts on The Grid’s schedule. Open the Attenuate until the movement is musical.</li>
+    <li>Return the hardware’s audio into the patch through <a href="audio-in.html"><code>Audio In</code></a> and treat it as one more source layer. The rig is now a single instrument with the patch as its brain.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Segments · loop","c":"mov"},{"n":"Attenuate","c":"utl","k":"mod"},{"n":"CV Out","c":"utl","k":"mod"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Inside The Grid there is nothing to convert: everything is already a signal (<a href="concept-signals.html">Everything is a stereo signal</a>), so CV In and CV Out are doors, not translators — a slewed random walk leaves the patch exactly as it would arrive at a filter cutoff inside it. Pitch is the exception. The Grid’s calibration is 0.1 per octave centered near middle C (<a href="concept-pitch-calibration.html">the units lesson</a>); hardware speaks its own volts-per-octave conventions; CV Pitch In and CV Pitch Out exist to translate, so a pitch on one side means the same music on the other.</p>
+  <p>CV Pitch In’s settings are about reading the incoming voltage usefully: the DC/AC modes set how the voltage is interpreted, octave range and root key map the incoming span onto pitches, and smoothing slews stepped sources — a hardware sequencer’s staircase becomes a glide instead of a click. The module’s job, functionally: hardware pitch in, musically calibrated; the settings tune that reading.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The Grid as brain, hardware as body. The slow-LFO lattice, <a href="segments.html">Segments</a> arcs, and <a href="phasor.html">Phasor</a>-plus-<a href="data-tables.html">Data</a> scores do not care whether their destination is a Grid SVF or an analog filter across the yard — CV Out turns the entire evolution toolbox into a hardware controller. One patch can hold the whole score for a rack that has no memory of its own.</p>
+  <p>The reverse rig: a modular sequencer or touch controller decides the roots — CV Pitch In, then <a href="scale.html">Scale</a> if you want the project key enforced, then on to oscillators. And the hybrid furnace: send audio out to a hardware processor — a spring reverb, an analog filter — return it through Audio In, and close the loop through <a href="long-delay.html">Long Delay</a> with the usual discipline (<a href="concept-feedback.html">Feedback needs a Long Delay</a>). The room’s own electronics, inside the feedback loop.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Audio-rate CV.</b> Grid signals run at audio rate, so CV Out can carry audible-rate modulation to hardware inputs that accept it — the interface’s bandwidth and the destination circuit set the limits, not The Grid.</p>
+  <p><b>Scope what arrives.</b> Hardware brings noise, drift, and offsets. Keep an <a href="scopes.html">Oscilloscope</a> on CV In and trim with <a href="attenuate.html">Attenuate</a> plus <a href="bias.html">Bias</a> before trusting a voltage.</p>
+  <p><b>Know your ranges.</b> Interfaces and modules disagree about voltage spans. Start with small signals and verify against the hardware’s documentation rather than assuming full scale means the same thing on both sides of the wall.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — I/O module family (DC-coupled hardware CV)</li>
+    <li><b>Key controls</b> — CV Pitch In’s DC/AC modes, octave range, root key, smoothing</li>
+    <li><b>Sounds like</b> — Nothing itself; it is the cable run across the yard</li>
+    <li><b>Pairs with</b> — <a href="audio-in.html">Audio In</a>, <a href="concept-pitch-calibration.html">±1 and 0.1 per octave</a>, <a href="scale.html">Scale</a>, <a href="sh-lfo.html">S/H LFO</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="modulator-out.html">← Modulator Out</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="scopes.html">Oscilloscope · Spectrum · Meter →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

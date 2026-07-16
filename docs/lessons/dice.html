@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Dice in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Movement</span></p>
+    <h1>Dice</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">Dice deals a new random value on every trigger and holds it until the next one. Fed through a quantizer, it becomes a note-picker with no memory and no habits — the brain of the Grid’s generative drone voices.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Dice</code> does one thing: when a trigger arrives, it outputs a fresh random value and holds it. It has no clock of its own — that is the whole difference from the <a href="sh-lfo.html">S/H LFO</a>, which is the same idea with a built-in metronome and slew. Dice waits for whatever trigger topology you build: note gates, a <a href="data-tables.html">Triggers</a> table, a <a href="chance.html">Chance</a>-thinned stream, a logic combination.</p>
+  <p>Picture a bingo cage bolted to a machine shaft. The shaft decides <em>when</em> to crank; the cage decides <em>what</em> comes out. Dice is the cage, and everything upstream of its trigger input is the shaft.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Sine</code> → <code>Audio Out</code>; hold a low note. A steady tone.</li>
+    <li>Add a <code>Phasor</code> synced to one bar, reading a <code>Triggers</code> table with a single active step: one trigger per bar.</li>
+    <li>Cable the table → <code>Dice</code> → <a href="attenuate.html"><code>Attenuate</code></a> at 10% → the Sine’s pitch input. The oscillator now ignores the keyboard and jumps to a new pitch each bar — ±0.1 in pitch terms, an octave either side of middle C.</li>
+    <li>Insert <a href="scale.html"><code>Scale</code></a> (added in Bitwig 6.0) after the Attenuate. Same randomness, but every landing snaps to the project key.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The held value is an ordinary Grid signal, so the craft is all in the conditioning. Raw randomness spans the full nominal range, and almost no destination wants that. The manual’s chain — used verbatim in Tectonic Drift — reads left to right below.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Dice","c":"mov"},{"n":"Attenuate + Bias","c":"utl","k":"mod"},{"n":"Scale","c":"pit","k":"mod"},{"n":"Wavetable","c":"osc","k":"pitch"}]'
+    data-mod='{"n":"Chance · 50%","c":"mov","to":0,"port":"trigger","label":"trig"}'></div>
+  <p><a href="attenuate.html">Attenuate</a> sets the spread — 10% is ±1 octave, because pitch runs 0.1 per octave. <a href="bias.html">Bias</a> moves the center, parking the spread around your drone’s root rather than middle C. Then <a href="scale.html">Scale</a> quantizes: a quantizer maps a continuous region onto a set of legal values, here the notes of the project key. The order matters. Scale-and-offset <em>before</em> the quantizer chooses which region of the scale is reachable; an Attenuate placed after Scale would shrink its calibrated pitches and detune every note.</p>
+  <p>Two finishing touches from the recipes: <a href="phase-lag.html">Ø Lag</a> after the quantizer turns jumps into slides — random destinations, continuous travel, the drone way — and <a href="chance.html">Chance</a> ahead of the trigger input makes re-choices arrive irregularly instead of on a schedule.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Tectonic Drift runs on three of these brains. Each voice: a slow trigger stream → Dice → Attenuate and Bias (confined to about an octave) → Scale → slew → a <code>Wavetable</code> oscillator’s pitch. Because the three voices re-choose at different slow intervals, the chord voicing rewrites itself continuously — and because Scale guards the output, it can never leave the key. A static Root Key sub underneath anchors the drift: evolution over bedrock, which is what makes a long drone listenable.</p>
+  <p>Nothing says the value must be pitch. Dice → Attenuate → any parameter gives each event its own circumstances: a new cutoff per clank, a new pan position per ping, a new grain rate per section. Anywhere a value should change <em>sometimes</em> rather than continuously, Dice is the tool.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>One choice, eight consequences.</b> Feed a Dice stream into a <a href="shift-register.html">Shift Register</a> and each decision echoes across eight delayed taps — the same value arriving at eight destinations in sequence, canon logic for generative voices.</p>
+  <p><b>Walking by degree.</b> Step the value down to integers with the Quantize math module and feed <a href="scale-steps.html">Scale Steps</a>, which addresses the key by scale degree — random voice-leading in steps rather than in frequencies.</p>
+  <p><b>Audio-rate abuse.</b> Clock Dice from an oscillator and it becomes a noise source with a sample-rate knob — downsampled random values pitched by the trigger stream. Thin with Chance for sparse crackle.</p>
+  <div class="gotcha"><b>Gotcha</b> — Bipolar spreads center on middle C at pitch inputs, since 0 sits near C3 — not on your drone’s root. Bias, or summing the played pitch back in, puts the cage over the right numbers.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Random module (trigger-sampled value source)</li>
+    <li><b>Key controls</b> — trigger input; range shaped downstream</li>
+    <li><b>Sounds like</b> — Nothing; it makes the choices other modules perform</li>
+    <li><b>Pairs with</b> — <a href="scale.html">Scale</a>, <a href="attenuate.html">Attenuate</a>, <a href="bias.html">Bias</a>, <a href="chance.html">Chance</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="chance.html">← Chance</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="adsr.html">ADSR →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

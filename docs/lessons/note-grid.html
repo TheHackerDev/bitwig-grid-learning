@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note Grid — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Note Grid in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Grid devices</span></p>
+    <h1>Note Grid</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid as a note processor: notes in, notes out, the full module set in between. In a drone rig this is the generative brain — the device that decides, slowly, what everything downstream should play.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Note Grid</code> is the third Grid chassis, alongside <a href="poly-grid.html">Poly Grid</a> and <a href="fx-grid.html">FX Grid</a>. It consumes and produces <b>notes</b>: played notes arrive as pitch and gate signals, the patch does whatever it likes with them, and whatever you cable into the device’s note outputs — <a href="gate-in-out.html">Gate Out</a> and its pitch counterpart — leaves as ordinary playable notes for the next device in the chain.</p>
+  <p>It is the control room of the plant. No product flows through it, only work orders — and the machinery that actually sounds, whether a Poly Grid, any Bitwig instrument, or hardware via <a href="cv-io.html">CV</a>, sits downstream and does what the paper says.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>Make an instrument track — the obvious partner is a <a href="poly-grid.html">Poly Grid</a> drone patch — and insert a <code>Note Grid</code> before the instrument.</li>
+    <li>Inside it, cable a <a href="phasor.html"><code>Phasor</code></a> (slow — two bars or more) into a <a href="data-tables.html"><code>Triggers</code></a> table with a sparse pattern, then through <a href="chance.html"><code>Chance</code></a> at ~25%, into <code>Gate Out</code>.</li>
+    <li>For pitch, cable a stepped <a href="sh-lfo.html"><code>S/H LFO</code></a> through <a href="attenuate.html"><code>Attenuate</code></a> plus <a href="bias.html"><code>Bias</code></a> (confining it to about an octave) into <a href="scale.html"><code>Scale</code></a> — the 6.0 key-signature quantizer — and on to the pitch output.</li>
+    <li>Press play and touch nothing. The instrument receives occasional, unpredictable, in-key notes: the track plays itself.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 2 bars","c":"phs"},{"n":"Triggers","c":"phs","k":"phase"},{"n":"Chance 25%","c":"mov","k":"gate"},{"n":"Gate Out","c":"utl","k":"gate"}]'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>The module set is identical to the other Grids; only the doors differ. The real decision this device asks of you is <em>where evolution should live</em>. A Poly Grid evolves timbre — the sound changes while the note holds. A Note Grid evolves the score — which pitches sound, when, and how often. Timbral drift over a static root reads as one machine aging; note-level drift reads as the machine making decisions. Industrial drones usually want mostly the former, seasoned with a little of the latter.</p>
+  <p>Because the output is just notes, the downstream instrument owes nothing to The Grid: a hardware synth, a sampler, an organ — anything that eats notes obeys the same brain. And since played notes are available inside via <a href="pitch-in.html">Pitch In</a> and <a href="gate-in-out.html">Gate In</a>, the device can transform a performance rather than replace one: hold a single note and let the patch reinterpret it.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The signature move is the <b>slow random walk</b>: <a href="dice.html">Dice</a> or a stepped S/H LFO → <a href="scale.html">Scale</a> → the pitch output, re-choosing every 30–120 seconds. That is Tectonic Drift’s voice logic relocated into notes — and now <em>any</em> instrument gets generative in-key drift, not just Grid patches. Root migration is the sectional version: an <a href="phase-counter.html">Ø Counter</a> staircase driving <a href="select-toggle.html">Select</a> between a few <a href="pitch.html">Pitch</a> constants, so the drone’s root re-chooses itself every few minutes.</p>
+  <p>Probability gates are the other half: <a href="chance.html">Chance</a> chains emitting sparse events — Machine Room’s clank logic as a note stream, firing a separate percussion instrument instead of an in-patch branch. Nothing forces note rates to be conventional, either: a note every 90 seconds is a legitimate score.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>One brain, many machines.</b> A Note Grid ahead of a layered instrument chain steers every layer at once. Keep the logic in one place; let per-layer transposition happen downstream.</p>
+  <p><b>Gate logic.</b> The <a href="logic-family.html">logic gates</a> combine streams into conditions — emit a note only when the slow clock AND the dice agree — and <a href="logic-family.html">Latch</a> turns one played note into an infinite drone gate for unattended installations.</p>
+  <p><b>Key-signature symbiosis.</b> Built on <a href="scale.html">Scale</a> and <a href="root-key.html">Root Key</a>, the whole generative layer follows the project key. Change the key signature mid-piece and every instrument downstream follows — Tectonic Drift’s closing trick, applied to the entire rig.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Grid device (note-processor chassis)</li>
+    <li><b>Key controls</b> — note outputs (gate and pitch); the same module set as its siblings</li>
+    <li><b>Sounds like</b> — Nothing itself; it is the score the rest of the rig obeys</li>
+    <li><b>Pairs with</b> — <a href="poly-grid.html">Poly Grid</a>, <a href="gate-in-out.html">Gate In / Gate Out</a>, <a href="scale.html">Scale</a>, <a href="chance.html">Chance</a>, <a href="dice.html">Dice</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="fx-grid.html">← FX Grid</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="sine.html">Sine →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

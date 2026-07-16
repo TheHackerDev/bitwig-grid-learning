@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-pass LD — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Low-pass LD in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>Low-pass LD</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The ladder that sings. Low-pass LD keeps its composure all the way up the resonance range — and then screams, musically, in tune, like a siren that took voice lessons.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Low-pass LD</code> is a ladder-style low-pass filter, one of The Grid’s family of character low-passes. Its siblings each have a temperament: <a href="low-pass-mg.html">Low-pass MG</a> is thick and gently compressing, <a href="low-pass-sk.html">Low-pass SK</a> bites and distorts. LD’s trait is what happens at high resonance — it screams, and the scream stays musical. Where other circuits turn harsh, thin, or chaotic when pushed, LD’s peak stays pitched, focused, and loud.</p>
+  <p>If MG is a heavy door between you and the machine room, LD is a horn mounted on the wall: narrow the opening and it starts to sing through it. This is the solo voice of the filter section — the one you hand the melody to.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> into <code>Low-pass LD</code> into <code>Audio Out</code>, and hold a low note.</li>
+    <li>Sweep the cutoff — the standard darkening gesture, well behaved.</li>
+    <li>Raise resonance to around 70% and sweep again: a whistling voice now rides the cutoff, louder and prouder than MG would allow.</li>
+    <li>Push resonance to the top. The filter self-oscillates; sweep slowly and it sings a glissando over the darkened saw.</li>
+    <li>Cable the note pitch (<a href="pitch-in.html"><code>Pitch In</code></a>) through an <a href="attenuate.html"><code>Attenuate</code></a> into the cutoff, so the scream follows what you play.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Ladder filters generate resonance by feeding the output back around the ladder stages; as the feedback rises, the emphasis peak at the cutoff grows until the circuit <b>self-oscillates</b> — it produces a sine at the cutoff frequency with no input at all. What distinguishes LD is the quality of the journey: the peak remains strong, clean, and pitched from first glow to full scream, so the extreme settings are not a danger zone but a playable register.</p>
+  <p>The practical consequence: key-tracking turns the resonant peak into a voice. With cutoff following the note, the scream becomes a formant that transposes with the music — a lead instrument living inside a filter.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Cutoff</td><td>Where the roll-off begins — and the pitch of the scream</td><td>300–800 Hz base; key-track it for melodic use</td></tr>
+    <tr><td>Resonance</td><td>Glow, then whistle, then a full singing scream</td><td>60–90% when the filter is the voice</td></tr>
+    <tr><td>Key-track depth (via Attenuate)</td><td>How closely the scream follows the note</td><td>50–100% for a playable voice</td></tr>
+  </table>
+  <p>Casting the family: MG is glue — it rounds, compresses, disappears flatteringly into the mix. SK is menace. LD is projection. If the filter <em>is</em> the gesture, cast LD.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>LD is the wail layer. <a href="noise.html">Noise</a> into an LD at high resonance is a wind-siren; add a slow <a href="lfo.html">LFO</a> on the cutoff and you have distant machinery howling — a legitimate alternative air branch for Machine Room, whose stock version rings a <a href="comb.html">Comb</a> instead. And when a drone needs one element that reads as a voice in pain — where Rust Choir’s <a href="vowels.html">Vowels</a> feel too human and <a href="ripple.html">Ripple</a> too violent — LD’s scream sits exactly between.</p>
+  <p>A solo voice needs a stage: keep the bed’s filters darker than LD’s operating range, or carve space with <a href="crossover.html">Crossover-2</a>, so the one loud peak in the patch is always this one.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Self-oscillation as a lead.</b> At maximum resonance, key-tracked, with nothing but a whisper of noise at the input, LD is a playable whistle — like the MG version of the trick, but louder and prouder. Treat it as a lead voice and mix accordingly.</p>
+  <p><b>Portamento for the siren.</b> Slew the cutoff modulation — a one-pole <a href="one-pole-filters.html">Low-pass</a> on the control cable works — so the scream slurs between targets instead of stepping. Sirens do not step.</p>
+  <p><b>The drone leans in, the filter wails.</b> A <a href="follower.html">Follower</a> on the bed, attenuated small, into LD’s resonance: swells in the music push the filter from glow toward scream. Cross-coupling like this makes the wail feel earned rather than programmed.</p>
+  <p><b>In loops, it howls in tune.</b> Inside a <a href="long-delay.html">Long Delay</a> feedback loop, a high-resonance LD pins the regeneration to a singable pitch. It also adds energy fast — keep the loop gain conservative (<a href="concept-feedback.html">feedback discipline</a>).</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (ladder low-pass)</li>
+    <li><b>Key controls</b> — cutoff, resonance, key-track depth</li>
+    <li><b>Sounds like</b> — A tuned siren over dark machinery</li>
+    <li><b>Pairs with</b> — <a href="low-pass-mg.html">Low-pass MG</a>, <a href="low-pass-sk.html">Low-pass SK</a>, <a href="noise.html">Noise</a>, <a href="follower.html">Follower</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="xp.html">← XP</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="low-pass-mg.html">Low-pass MG →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturator — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Saturator in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span></p>
+    <h1>Saturator</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid’s default answer to “make it angrier” — and, run gently, the seatbelt that keeps feedback patches from tearing your monitors apart. Most of this manual’s recipes end in a Saturator; the dangerous ones contain a second.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Saturator</code> is a waveshaper — a module that passes the signal through a fixed transfer curve mapping every input sample to an output one — whose curve does <b>soft saturation</b>: the harder the signal pushes, the more firmly the curve pushes back, rounding the peaks by degrees instead of slicing them. The name comes from magnetic tape and transformer iron: past a point the magnetic material cannot absorb more signal, and peaks come back rounded — no wall, only mounting resistance.</p>
+  <p>Two personalities follow. At low drive it is <b>glue</b> — mixes through it sound denser, warmer, more finished; at high drive, genuine distortion. And its gradual resistance makes it the manual’s recommended safety ceiling inside feedback loops — covered below.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Saturator</code> → <code>Audio Out</code> and hold a low note.</li>
+    <li>Set the drive low and toggle bypass a few times. Engaged, the bed is slightly denser and more solid — glue, not distortion.</li>
+    <li>Raise the drive. Warmth becomes growl, growl becomes snarl, and the swarm fuses into one mass.</li>
+    <li>Add a <code>Spectrum</code> module after it (<a href="scopes.html">Scopes</a>) and watch new partials appear at whole-number multiples of the note as you push.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A waveshaper is memoryless: one sample in, one sample out through the curve, no reaction time. A soft-saturation curve has its steepest slope near zero, flattening as level rises — so gain falls smoothly as a sample grows. That is <b>gradual limiting</b>. It resembles compression, but a compressor listens over milliseconds and adds little of its own; a saturator acts within the sample and adds harmonics — with a symmetric curve, the odd series (third, fifth), low orders first: dense, reedy warmth.</p>
+  <p>Glue follows directly. Every layer passing through shares one level-dependent gain, so whichever layer pokes out gets pressed hardest; peaks round off, the average can come up, and a stack of separate sounds congeals into a mix.</p>
+  <p>The controls extend the curve in two directions. Separate drive settings address the <b>loud</b> and <b>quiet</b> ends — how firmly loud material is pressed into the flat region, and how strongly quiet material is pushed into the curve, thickening low-level detail. The bipolar <b>skews</b> tilt the curve asymmetric in either direction; an asymmetric curve treats the wave’s halves differently, adding even harmonics (second, fourth) — rounder and warmer than odd-only grit.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Loud drive</td><td>How hard loud material leans on the curve</td><td>Low for output glue; high for snarl</td></tr>
+    <tr><td>Quiet drive</td><td>How far quiet material is pushed into the curve</td><td>A touch — lifts ghost detail</td></tr>
+    <tr><td>Skews (bipolar)</td><td>Tilt the curve asymmetric; adds even harmonics</td><td>Small offsets, by ear — warmth</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Saturator holds two standing jobs. The first is <b>stage five, output</b>: the pipeline ends Mixer → gentle Saturator → <code>Audio Out</code> — “your glue and your seatbelt.” Foundry Bed, Machine Room, and Grain Static all close this way. Keep the drive low there; the job is finishing, not flavoring. For intensity as a gesture, make the manual’s standard move: drive <em>into</em> the shaper through an <a href="amplify.html"><code>Amplify</code></a>, so a slow modulator can push the whole drone hotter over minutes.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Mixer","c":"utl"},{"n":"Amplify","c":"utl"},{"n":"Saturator","c":"shp"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Segments · loop","c":"mov","to":1,"port":"level","label":"drive"}'></div>
+  <p>The second job is <b>ceiling inside feedback loops</b> (see <a href="concept-feedback.html">Feedback</a>). Loop discipline is fixed: route through a <a href="long-delay.html">Long Delay</a>, set loop gain on a dedicated <a href="attenuate.html">Attenuate</a>, DC-block with a High-pass, Saturator as ceiling. Why a soft ceiling stabilizes: if round-trip gain exceeds 1 the signal grows — but growth pushes it up the curve, where gain falls, until the loop settles exactly where round-trip gain equals 1. Runaway becomes sustain: the loop parks at the ceiling, saturated and alive, drifting around equilibrium instead of exploding. Feedback Furnace uses one as the safety stage on the loop’s tap to the output, and permits gain past 1.0 only with the ceiling engaged. For an absolute wall rather than a cushion, see <a href="hard-clip.html">Hard Clip</a>.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>It is not a limiter.</b> Soft saturation only approaches its ceiling and has no lookahead; it cannot guarantee a peak level. Keep the Peak Limiter on the master while experimenting — the Saturator is the seatbelt, not the airbag (see <a href="concept-metering.html">Metering</a>).</p>
+  <p><b>Placement around space.</b> Heavy drive belongs in stage three, before Blur and the delays — distorting a diffused tail dirties the room itself. After space, keep saturation gentle — why the output Saturator stays at low drive.</p>
+  <p><b>Wandering skew.</b> Expose a skew as a remote control and let a slow device-panel modulator drift it: the even/odd harmonic balance breathes — subtler than any cutoff move. Quiet drive plays the same game with detail, territory <a href="soar.html">Soar</a> turns into a whole module.</p>
+  <p><b>After The Grid.</b> Like all Grid waveshapers, Saturator also lives inside the Filter+ and Sweep devices — the same glue, post-Grid.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (soft saturation)</li>
+    <li><b>Key controls</b> — loud/quiet drive settings, bipolar skews</li>
+    <li><b>Sounds like</b> — tape pushed hot: denser, rounder, angrier by degrees</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="long-delay.html">Long Delay</a>, <a href="hard-clip.html">Hard Clip</a>, <a href="heat.html">Heat</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="dome.html">← Dome</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="distortion.html">Distortion →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

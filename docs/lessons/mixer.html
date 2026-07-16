@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixer — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Mixer in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Mix, level &amp; logic</span></p>
+    <h1>Mixer</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The patch’s mixing console: several inputs, one output, a level fader per channel. Every multi-layer drone needs a place where its layers meet at deliberate levels — this is that place.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Mixer</code> sums several signals into one, giving each input its own level control. Picture a pipe manifold: several feeds converging into one main line, a hand valve on each feed. Nothing about it is glamorous, and everything about it is structural — the balance between a drone’s foundation, body, and trouble layer <em>is</em> the sound, and the Mixer is where that balance gets set.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="swarm.html"><code>Swarm</code></a> → <a href="low-pass-mg.html"><code>Low-pass MG</code></a> → <code>Mixer</code> channel 1.</li>
+    <li><a href="sub.html"><code>Sub</code></a> (−1 octave) straight into channel 2 — bypassing the filter keeps the low end solid.</li>
+    <li><code>Mixer</code> → <a href="saturator.html"><code>Saturator</code></a> (low drive) → <code>Audio Out</code>. That is the Foundry Bed skeleton.</li>
+    <li>Hold a low note and ride the channel levels against each other. The sub wants to sit lower than instinct says, and the drone changes character with every rebalance — you are mixing inside the instrument.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A mixer is addition with manners: each input is scaled by its level, then everything is summed — a <a href="sum-product.html">Sum</a> with faders. Two consequences run the show.</p>
+  <p><b>Levels stack.</b> Three full-scale layers can sum well past the nominal −1…+1 range. The Grid’s internal math has generous headroom, so nothing breaks at the cable — but the next <em>nonlinear</em> stage reacts entirely to how hard you hit it. A Saturator or <a href="wavefolder.html">Wavefolder</a> after the Mixer hears the combined level, which makes the Mixer your drive control: the faders decide the balance, the total decides the aggression. This is gain staging, and in The Grid it is patch design.</p>
+  <p><b>Offsets stack too.</b> DC — the zero-frequency component — adds just like audio. A DC-drifting source such as <a href="union.html">Union</a> quietly eats headroom and shifts where downstream shapers bite. If a summed bus behaves asymmetrically, insert a <a href="one-pole-filters.html">High-pass</a> at 20–30 Hz before the shaper.</p>
+  <p>Channel levels are set by hand; when a balance should <em>move</em>, put an <a href="amplify.html">Amplify</a> on that cable before the Mixer and modulate its gain — the manual’s recipes do exactly this.</p>
+  <div class="tip"><b>Tip</b> — Mix with your eyes open: a <code>Spectrum</code> module on the Mixer output shows layers colliding long before your ears agree (see <a href="concept-metering.html">metering</a>).</div>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>In the five-stage pipeline the console appears twice. Mid-patch, a Mixer is where branches reunite — Machine Room merges its hum, air, and clank branches into one signal before the grit stage. At the end, nearly every recipe closes with <code>Mixer → Saturator → Audio Out</code>: the output-stage console feeding the glue-and-seatbelt shaper.</p>
+  <p>Balance doctrine from the manual: foundation firm, body dominant, trouble layer quieter than you think — inharmonic content reads louder than its meter level. And a static mix is a wasted mix: an Amplify per channel, each driven by a different slow <a href="lfo.html">LFO</a> at small depth, lets the layers trade places over minutes — many shallow modulations, applied to the mix itself.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Submixing.</b> Larger patches deserve section buses: one Mixer for sources, one for the return taps of a feedback network, a final one at the output stage. Keeping them distinct is what makes a 40-module patch legible months later.</p>
+  <p><b>Headroom arithmetic.</b> Two copies of the same signal sum to double (+6 dB); two unrelated layers land nearer +3 dB. Detuned copies of one waveform sit in between, drifting through moments of full addition — which is why a detuned bed seems to swell and sag on its own. That slow level weather is free; leave headroom for it.</p>
+  <p><b>In feedback networks.</b> Use a Mixer to merge several taps of a <a href="long-delay.html">Long Delay</a> loop into the output stage, but keep the loop’s own gain on a dedicated <a href="attenuate.html">Attenuate</a> — one clearly named suspect for when things run away.</p>
+  <p><b>CPU.</b> Effectively free. Use as many as the patch wants.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Mix utility (multi-input summer, per-channel level)</li>
+    <li><b>Key controls</b> — one level per channel; the summed total into the next stage</li>
+    <li><b>Sounds like</b> — Nothing; it is the console the drone is mixed on</li>
+    <li><b>Pairs with</b> — <a href="amplify.html">Amplify</a>, <a href="saturator.html">Saturator</a>, <a href="sum-product.html">Sum / Product</a>, <a href="crossover.html">Crossover</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="blend.html">← Blend</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="select-toggle.html">Select / Toggle →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

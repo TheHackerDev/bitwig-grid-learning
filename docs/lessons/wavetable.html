@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavetable — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Wavetable in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Sources</span></p>
+    <h1>Wavetable</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">A stack of single-cycle waves and one input — table position — that chooses which of them plays. Sweep that choice over minutes and timbre itself becomes the composition. For slow evolution, nothing else in The Grid comes close.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>The <code>Wavetable</code> module plays from a <b>wavetable</b>: an ordered collection of single-cycle waveforms stored in one file. Its <b>table position</b> input scans between the stored waves, so the tone can travel while the pitch stands still. It loads standard wavetable files, which makes its raw material effectively unlimited.</p>
+  <p>Think of a flipbook. Each page is a waveform; the position input is your thumb deciding which page is open; flip slowly and the drawing moves. Because position is an <em>input</em>, anything can do the flipping — your hand, an LFO taking three minutes per pass, a drawn score. The Grid has no sample-playback module (as of 6.1), and Wavetable is the closest thing to playing back <em>material</em> rather than a shape.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <code>Wavetable</code> → <code>Audio Out</code>, load any factory table, and hold a low note.</li>
+    <li>Drag the table position by hand from end to end: a guided tour of every wave in the file.</li>
+    <li>Cable an <a href="lfo.html"><code>LFO</code></a> at 0.005 Hz through an <a href="attenuate.html"><code>Attenuate</code></a> into position — one traversal every three-plus minutes.</li>
+    <li>Add a <a href="low-pass-mg.html"><code>Low-pass MG</code></a> before the output. Walk away; when you come back, the drone is somewhere else.</li>
+  </ol>
+  <div class="mini-patch"
+    data-chain='[{"n":"Wavetable","c":"osc"},{"n":"Low-pass MG","c":"fil"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"LFO · 0.005 Hz","c":"mov","to":0,"port":"position","label":"3-min sweep"}'></div>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Playback is the standard Grid mechanism — a phase ramp reads a waveform lookup (<a href="concept-phase.html">Phase is time</a>) — with one extra axis: <b>phase</b> decides where you are within the cycle, <b>position</b> decides which cycle you are reading. Keep those two axes straight and the module holds no mysteries.</p>
+  <p>Scanning is not filtering. A filter shades one fixed spectrum; a position sweep moves through <em>different</em> spectra — formants migrate, harmonics appear and vanish, character flips entirely. A good table contains a journey, and position is the read head on it. That is why this input is the king of slow evolution: one cable turns stored variety into time.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Table position input</td><td>Which stored wave plays — the timbre axis</td><td>Ridden by a 0.005–0.006 Hz modulator</td></tr>
+    <tr><td>Unison modes</td><td>Detuned multi-voice reads inside the module</td><td>×2 for width (see <a href="swarm.html">Swarm</a> for the math)</td></tr>
+    <tr><td>Stereo table reads</td><td>Per-channel reading of the table</td><td>Slightly offset per side — deep, decorrelated width</td></tr>
+    <tr><td>Fundamental / DC removal</td><td>Cleans the table read</td><td>DC off always; fundamental off when layering over a Sub</td></tr>
+    <tr><td>Phase input</td><td>External read head for the cycle itself</td><td>The granular door — see below</td></tr>
+  </table>
+  <p>The housekeeping options earn their place: DC removal strips the constant lean that drawn or found tables often carry, and fundamental removal thins the root out of the read so the wavetable can ride as pure overtone color above a <a href="sub.html">Sub</a> or <a href="sine.html">Sine</a> that owns the bottom.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Two of the manual’s recipes are built on this module. <b>Tectonic Drift</b> uses three Wavetable voices (same table, unison ×2) whose pitches are re-chosen by Dice → <a href="scale.html">Scale</a>, while one 0.005 Hz LFO rides all three table positions through separate attenuators at slightly different depths — harmonic drift and timbre drift, interlocked but never synchronized, over a static Root Key sub.</p>
+  <p><b>Grain Static</b> uses the phase input instead: a <a href="phasor.html">Phasor</a> around 8 Hz, scaled by <a href="phase-scaler.html">Ø Scaler</a>, becomes the grain read head — each ramp reads a chunk of the table — while <a href="window.html">Window</a> shapes an amplitude envelope through an <a href="amplify.html">Amplify</a>. Window times oscillator equals a grain; several such voices at inharmonic rates (7.1, 9.3, 11.7 Hz) equal a cloud; and a 0.006 Hz LFO on the shared position is the cloud’s multi-minute journey.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor · 8 Hz","c":"phs"},{"n":"Ø Scaler ×0.5","c":"phs","k":"phase"},{"n":"Wavetable","c":"osc","k":"phase"},{"n":"Amplify","c":"utl"},{"n":"Audio Out","c":"utl"}]'
+    data-mod='{"n":"Window","c":"phs","to":3,"port":"control","label":"grain env"}'></div>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Composed timbre scores.</b> A very slow Phasor into a <a href="data-tables.html">Steps</a> table into position gives sectional, drawn timbre changes — an automation lane living inside the patch. A looping <a href="segments.html">Segments</a> arc does the same with curves instead of steps.</p>
+  <p><b>Audio-rate position.</b> Scanned at audio rate, position stops sounding like morphing and becomes rough spectral mangling — sidebands and hash. A trouble-layer color at low mix, not a bed.</p>
+  <p><b>Audition the whole travel.</b> Waves inside one table are not guaranteed equal loudness, and a slow sweep turns level differences into slow tremolo. Play the full range end to end before you commit a drone to a table.</p>
+  <p><b>CPU note.</b> Unison multiplies read cost per voice — and multiplies again under Poly Grid voice stacking. ×2 unison on three modules is usually plenty of width before stacking enters the picture.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Oscillator module (wavetable playback)</li>
+    <li><b>Key controls</b> — table position input, unison, stereo table reads, fundamental/DC removal, phase input</li>
+    <li><b>Sounds like</b> — A slow tour through a museum of waveforms</li>
+    <li><b>Pairs with</b> — <a href="phasor.html">Phasor</a>, <a href="window.html">Window</a>, <a href="scale.html">Scale</a>, <a href="lfo.html">LFO</a>, <a href="concept-phase.html">Phase is time</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="scrawl.html">← Scrawl</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="noise.html">Noise →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

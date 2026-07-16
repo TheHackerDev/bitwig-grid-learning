@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XP — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on XP in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Filters &amp; resonators</span></p>
+    <h1>XP</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">One filter, a whole rack of slopes. XP runs from a 6 dB tilt that barely admits it is filtering to a 24 dB wall — and teaches the least-discussed decision in subtractive synthesis: not where to cut, but how steeply.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>XP</code> is a multimode filter whose defining feature is its menu of <b>pole configurations</b> — the same module can shade a sound gently at 6 dB per octave or carve it steeply at 24. Think of it as earthworks: a low berm and a sheer retaining wall both stop material, but everything rolls partway over the berm, while the wall stops it dead. Cutoff decides where the barrier stands; the pole configuration decides which kind of barrier it is.</p>
+  <p>Most filters make that decision for you. XP puts it on the panel, which makes it the module to learn slopes on.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="sawtooth.html"><code>Sawtooth</code></a> into <code>XP</code> into <code>Audio Out</code>, and hold a low note.</li>
+    <li>Pick the gentlest low-pass configuration, cutoff near 500 Hz. The saw is shaded — a little duller — but nobody would call it filtered.</li>
+    <li>Step through steeper configurations at the same cutoff. Same corner, progressively more decisive: by 24 dB the top end is simply gone.</li>
+    <li>Sweep the cutoff in the steepest mode, then in the gentlest. The same gesture reads first as an event, then as weather.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>A filter’s slope is measured in <b>dB per octave</b>: how much more attenuation each octave past the cutoff receives. At 6 dB/octave, content two octaves above a low-pass cutoff is down just 12 dB — a tilt. At 24 dB/octave the same two octaves are 48 dB down — effectively erased.</p>
+  <p>A <b>pole</b> is one reactive stage of the filter circuit, and each pole contributes about 6 dB/octave to the eventual slope. So the configurations translate directly: one pole is 6 dB (shading), two poles are 12 dB (the classic synth filter), four poles are 24 dB (carving). To the ear: at 6 dB you notice the tone changed, not that a filter did it. At 12 dB the shaping is audible but natural. At 24 dB the filter is an object in the mix — sweeps become gestures, and resonance reads sharper because the peak stands on a steeper shoulder.</p>
+  <table class="knob-table">
+    <tr><th>Control</th><th>What it does</th><th>Drone setting</th></tr>
+    <tr><td>Cutoff</td><td>Where the barrier stands</td><td>300–800 Hz on bodies; higher for shading</td></tr>
+    <tr><td>Resonance</td><td>Emphasis at the cutoff; reads sharper on steeper slopes</td><td>Re-judge it by ear after every slope change</td></tr>
+    <tr><td>Pole configuration</td><td>6 dB shading to 24 dB carving, across its response types</td><td>Gentle on beds, steep on trouble layers</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>Slope is a per-layer decision in the color stage. Steep settings suit the trouble layer — 24 dB carving isolates a register and keeps a screaming element from swallowing the mix. Gentle settings suit the whole: a 6 dB low-pass across the summed bed, before the grit stage, darkens the entire drone without announcing a filter — the closest thing this manual has to a tone control.</p>
+  <p>The other structural job is band-limiting into shapers: a steep XP low-pass ahead of a <a href="wavefolder.html">Wavefolder</a> decides how much harmonic content arrives to be folded — carving before the fold is a different instrument from carving after it. None of the six recipes calls XP by name; it substitutes anywhere <a href="low-pass-mg.html">Low-pass MG</a> or <a href="svf.html">SVF</a> sits, whenever the slope itself is the point.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Slope as arrangement.</b> Switching pole configuration is a bigger timbral event than any cutoff move. Change it at section boundaries — the 30–60 second marks where a drone needs news — rather than modulating around it.</p>
+  <p><b>Stack for walls.</b> Two XPs in series at 24 dB approach a 48 dB brick — extreme isolation. For actual band <em>splits</em>, use <a href="crossover.html">Crossover-2</a> instead.</p>
+  <p><b>Resonance is not portable.</b> The same resonance whistles on four poles and merely glows on one; after a slope change, re-voice the resonance before touching the cutoff.</p>
+  <p><b>Know when to go simpler.</b> If all you need is a resonance-free 6 dB utility — a darkener or a DC blocker — the <a href="one-pole-filters.html">one-pole pair</a> does it with less to think about.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Filter module (multimode, selectable pole count)</li>
+    <li><b>Key controls</b> — cutoff, resonance, pole configuration</li>
+    <li><b>Sounds like</b> — A berm or a retaining wall, your choice, at the same map coordinate</li>
+    <li><b>Pairs with</b> — <a href="svf.html">SVF</a>, <a href="one-pole-filters.html">Low-pass / High-pass</a>, <a href="wavefolder.html">Wavefolder</a>, <a href="crossover.html">Crossover-2</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="svf.html">← SVF</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="low-pass-ld.html">Low-pass LD →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>

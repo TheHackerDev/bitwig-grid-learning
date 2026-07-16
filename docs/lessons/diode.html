@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diode — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on Diode in Bitwig Studio’s Grid, from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Shapers &amp; distortion</span><span class="kver">5.1</span></p>
+    <h1>Diode</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The oldest distortion circuit in electronics, rebuilt with modern math: the diode clipper behind a thousand fuzz pedals and hot mixing consoles. When a drone should sound like it passed through old hardware, this is the stage.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p><code>Diode</code>, added in Bitwig 5.1, is a circuit model of the classic <b>diode clipper</b>, computed with zero-delay math. A diode is a one-way valve for current that opens only once the push exceeds a small threshold. In the clipper circuit, a diode pair across the signal path bleeds away whatever exceeds that threshold — a pressure-relief valve on a boiler: below rated pressure, nothing; above it, the excess vents and the peaks come back shaved.</p>
+  <p>That tiny circuit is the engine of fuzz and overdrive pedals, and much of why consoles and preamps driven hot sound “warm” rather than broken. Diode is that lineage in Grid form: warm, vintage-console growl.</p>
+</section>
+
+<section>
+  <h2>First sound in 60 seconds</h2>
+  <ol class="steps">
+    <li>In a <code>Poly Grid</code>, patch <a href="union.html"><code>Union</code></a> → <code>Diode</code> → <code>Audio Out</code> and hold a low note — Union’s drift suits the theme.</li>
+    <li>At low drive, listen for thicker mids and softened peak tips: console warmth, not distortion.</li>
+    <li>Push the drive. The growl arrives fast — this circuit reaches fuzz territory sooner than <a href="distortion.html"><code>Distortion</code></a> does.</li>
+    <li>Swap Diode for Distortion and back. Same job, different decade — that comparison is the whole lesson.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Like every waveshaper, Diode applies a fixed transfer curve — a rule mapping each input sample to an output sample — and only input level decides how much curve the signal engages. The distinction is the <em>knee</em>. A diode does not switch on like a wall: conduction rises smoothly but very steeply past the threshold, so the bend arrives fast yet stays rounded — between <a href="saturator.html">Saturator</a>’s gradual squeeze and <a href="hard-clip.html">Hard Clip</a>’s flat slab: strong odd harmonics, more edge than saturation, less hostility than clipping.</p>
+  <p>Then there is the asymmetry. Real diode pairs never match perfectly, and many classic circuits were lopsided on purpose. A curve that treats the wave’s halves differently adds <b>even</b> harmonics — second, fourth — alongside the odd, and that mix is what ears file under “expensive vintage warmth” rather than “buzz.”</p>
+  <p><b>Zero-delay math</b>, briefly: an analog circuit contains instantaneous feedback — the output influences its own input within the same moment. Naive digital models break that with a one-sample delay — fine at low drive, audibly wrong when pushed: the knee smears, the top hardens. A zero-delay-feedback model solves the circuit equation within each sample, so behavior holds at high drive and high frequencies. You never operate the math; you just get to trust the knee.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>The pipeline’s grit stage names Heat and Diode as its warmth options, and that is where Diode lives: after the body-plus-trouble mix, before the space stage, driven <em>into</em> through an <a href="amplify.html"><code>Amplify</code></a> so a slow modulator can push intensity — the standard move. Its particular role is <b>age</b>. <a href="heat.html">Heat</a> reads as modern industrial temperature; Diode reads as worn hardware. Swap it into any recipe’s output <a href="saturator.html">Saturator</a> slot when the piece should sound recorded on something from a brown decade — Foundry Bed through a Diode is the same drone, twenty years older.</p>
+  <p>It also flatters metal. A <a href="comb.html">Comb</a> trouble layer clipped gently by Diode distorts the way old spring hardware does — the resonances fray at the tips instead of staying glassy.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Keep the sub out.</b> Clipping deep bass produces intermodulation mud and eats headroom — a low fundamental spends most of its cycle at high level, engaging the knee constantly. Split with <a href="crossover.html">Crossover-2</a>, clip from the mids up, leave the <a href="sub.html">Sub</a> clean.</p>
+  <p><b>Full fuzz as texture.</b> Driven hard, Diode turns a sustained bed dense and raspy — a legitimate drone surface. Tame the spray with a dark one-pole Low-pass after it (<a href="one-pole-filters.html">one-pole filters</a>) rather than backing off the drive; you keep the fur, lose the glare.</p>
+  <p><b>Audit the warmth.</b> Put a <code>Spectrum</code> module after it (<a href="scopes.html">Scopes</a>) and watch the second harmonic rise as you drive — even-harmonic content is visible, and seeing it teaches hearing it. Like all Grid waveshapers, Diode also appears inside the Filter+ and Sweep devices post-Grid.</p>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Shaper module (diode-clipper circuit model)</li>
+    <li><b>Key controls</b> — drive; the Amplify feeding it</li>
+    <li><b>Sounds like</b> — a hot console channel from a brown decade</li>
+    <li><b>Pairs with</b> — <a href="distortion.html">Distortion</a>, <a href="heat.html">Heat</a>, <a href="comb.html">Comb</a>, <a href="amplify.html">Amplify</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="distortion.html">← Distortion</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="push.html">Push →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>
