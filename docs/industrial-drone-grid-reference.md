@@ -40,6 +40,15 @@ Faded stubs on module inputs are **pre-cords** — sensible default connections 
 ### 1.5 Feedback needs a Long Delay
 The Grid disallows zero-delay cycles. To patch feedback (the beating heart of industrial drones), route the loop **through a Long Delay module** — it's the module that legalizes a cycle. Discipline inside any feedback loop: **attenuate** (keep loop gain below 1 unless you want runaway), **DC-block** (a High-pass at 20–30 Hz), and **limit** (a Saturator or Hard Clip as the safety ceiling). Loud-noise warning applies: keep a limiter on your master while experimenting.
 
+### 1.6 When, which, whether — a note is three converging signals
+There is no "note" object in The Grid. A discrete note is *assembled* from three independent branches that happen to meet at a voice, and keeping them separate is what makes generative drones tractable — coming from a piano roll, the trap is hunting for the single setting that "plays a note sometimes," and there isn't one. There is only signal, split three ways:
+
+- **When** — a clock emits the trigger that says *an event happens now*: a `Phasor` division, an `S/H LFO`, or a `Triggers` table read by a slow `Phasor`. On its own it makes no sound; it's a metronome, not a voice.
+- **Which** — a pitch branch decides the note. A random source (`Dice`, `S/H LFO`) through `Scale` **[6.0]** snaps to the project key signature — and because that selector lets you switch scale degrees on and off, it *is* your custom scale; alternatively a hand-drawn `Pitches` table only ever offers the notes you drew (custom scale either way). `Root Key` **[6.0]** anchors the tonic for a never-moving sub.
+- **Whether** — a probability gate passes the trigger only some of the time: `Chance` (one global %), a `Probabilities` table (per-step odds, read by the same `Phasor` as the sequence), or `logic gates` (`slow-clock AND Chance`). This is the "only sometimes," and it is a *separate* branch from timing.
+
+They combine as `Phasor → Chance → Pluck`, with the pitch branch (`Dice → Scale`) cabled into that same `Pluck`'s pitch input: the trigger travels the main line and does double duty — choosing a fresh `Dice` value *and* striking the voice — while pitch arrives from the side. Because timing, pitch, and probability are three cables rather than three fields on one object, "play in a custom scale, but only sometimes" is three small jobs. Running the three branches on *unrelated* slow clocks (a 0.3 Hz pulse, an 0.05 Hz drift, an 0.008 Hz tide) is exactly what makes Recipe 5 (Tectonic Drift) and the clank engine in Recipe 3 (Machine Room) read as alive rather than looped. One gotcha: a pitch cable only sets what a voice *would* play — you still need a trigger into an envelope or `Pluck` to make it sound.
+
 ---
 
 ## 2. Which Grid device to use
