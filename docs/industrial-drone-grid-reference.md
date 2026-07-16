@@ -286,7 +286,7 @@ Settings are starting points, not law. Each recipe lists the signal flow, the wh
 
 **Flow:**
 - Seed: `Union` (quiet, root) → `Sum` (loop input)
-- **The loop:** `Sum` → `Long Delay` (~350 ms, no internal feedback — we patch our own) → `High-pass` (25 Hz, DC block) → `Freq Shift+` (+0.7 Hz) → `Wavefolder` (gentle) → `SVF` (BP, key-tracked, res ~30%) → `Attenuate` (**0.80 — this is the loop gain, your master risk knob**) → back into `Sum`
+- **The loop:** `Sum` → `Long Delay` (~350 ms — the feedback path is the one we patch by hand) → `High-pass` (25 Hz, DC block) → `Freq Shift+` (+0.7 Hz) → `Wavefolder` (gentle) → `SVF` (BP, key-tracked, res ~30%) → `Attenuate` (**0.80 — this is the loop gain, your master risk knob**) → back into `Sum`
 - Tap the loop after SVF → `Saturator` (safety) → `Blur` → `Audio Out`
 - **Brain:** `S/H LFO` (slewed, 0.03 Hz, small) → Long Delay **time** (±20 ms — slow pitch-smear); `LFO` (0.01 Hz) → SVF **cutoff**; `Segments` (looping, 3 min) → loop-gain `Attenuate` (0.72→0.88 — the drone breathes between decaying and blooming).
 
