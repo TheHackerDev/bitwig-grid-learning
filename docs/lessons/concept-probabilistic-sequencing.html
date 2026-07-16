@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When, which, whether — Grid Lessons</title>
+<meta name="description" content="Beginner-to-advanced lesson on how timing, pitch, scale, and probability combine to trigger in-scale notes in a Grid drone patch — from the Industrial Drones manual.">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="lhead">
+  <div class="lwrap">
+    <nav class="crumbs"><a href="../index.html">← The manual</a><span>·</span><a href="index.html">All lessons</a></nav>
+    <p class="kicker"><span class="kgroup">Foundations</span></p>
+    <h1>When, which, whether</h1>
+  </div>
+</header>
+<main class="lwrap lesson">
+<p class="deck">The Grid has no “note” object. What you hear as a note is three <em>separate</em> signals that happen to line up at one instant: a clock that says <b>when</b>, a pitch that says <b>which</b>, and a gate that decides <b>whether</b>. Wire those three as their own branches and “play in-scale notes automatically, but only sometimes” stops being a mystery and becomes three small jobs.</p>
+
+<section>
+  <h2>What it is</h2>
+  <p>Coming from a piano roll, a note is one thing: a block with a position, a pitch, and a length. You place it and it plays. The Grid does not work like that, and trying to find the setting that “makes a note happen sometimes” is a search for a thing that doesn’t exist. There is no note. There is only signal.</p>
+  <p>So a note has to be <em>assembled</em> from parts that already exist as ordinary signals, and every part is a different cable doing a different job:</p>
+  <ul class="steps">
+    <li><b>WHEN</b> — a timing signal (a trigger from a clock) that says <em>an event happens right now</em>.</li>
+    <li><b>WHICH</b> — a pitch signal that says <em>the pitch, at this instant, is this</em>.</li>
+    <li><b>WHETHER</b> — a gate or dice-roll that lets the event through <em>only some of the time</em>.</li>
+  </ul>
+  <p>The thing that isn’t obvious — and the thing your whole question hinges on — is that these are <strong>three independent branches that converge</strong>, not three fields on one object. Timing does not know about pitch. Probability does not know about timing. You build each one on its own and let them meet at a sound source. Once you see the three branches, “custom scale” and “only sometimes” are just <em>which branch you’re editing</em>.</p>
+</section>
+
+<section>
+  <h2>See it for yourself</h2>
+  <ol class="steps">
+    <li>In a <a href="poly-grid.html">Poly Grid</a>, add a <a href="phasor.html"><code>Phasor</code></a> and set it to a tempo division (say 1/8). This is your clock — the <b>WHEN</b>. On its own it makes no sound; it’s a metronome, not a voice.</li>
+    <li>Add a <a href="pluck.html"><code>Pluck</code></a> and cable the Phasor into its trigger, Pluck → <code>Audio Out</code>. Now every 1/8 you get a struck note — but a machine-gun of identical pitches. You have WHEN, but no WHICH and no WHETHER.</li>
+    <li>Add the <b>WHICH</b> branch, separately: <a href="dice.html"><code>Dice</code></a> → <a href="scale.html"><code>Scale</code></a> → into the Pluck’s <b>pitch</b> input. Trigger the Dice from the same Phasor. Now each strike picks a new random pitch, snapped to your key. The notes are in-scale — but still every 1/8.</li>
+    <li>Add the <b>WHETHER</b> branch: put a <a href="chance.html"><code>Chance</code></a> module <em>between</em> the Phasor and the Pluck’s trigger, set to ~30%. Now roughly seven of every ten triggers are eaten before they reach the Pluck. Same clock, same scale — but the notes arrive only sometimes, and never on a grid you can predict.</li>
+  </ol>
+  <p>Three cables, three jobs, one voice. Reach for the branch that matches the problem: too fast → the Phasor (WHEN); wrong notes → the Scale branch (WHICH); too busy → the Chance (WHETHER).</p>
+</section>
+
+<section>
+  <h2>How it really works</h2>
+  <p>Here is the whole idea as one hookup. Read it as three cables meeting at the Pluck: the trigger travels the main line, the pitch arrives from the side, and Chance is the gate standing in the trigger stream.</p>
+  <div class="mini-patch"
+    data-chain='[{"n":"Phasor 1/8","c":"phs"},{"n":"Chance 30%","c":"mov","k":"gate"},{"n":"Pluck","c":"mov","k":"gate"},{"n":"Audio Out","c":"utl","k":"audio"}]'
+    data-mod='{"n":"Scale ◄ Dice","c":"pit","to":2,"port":"pitch","label":"which note"}'></div>
+  <p>Each time the Phasor wraps, it emits a trigger (WHEN). <a href="chance.html">Chance</a> rolls the dice and, ~70% of the time, <em>swallows</em> that trigger — nothing reaches the Pluck and the drone just continues (WHETHER). When a trigger does pass, it does two things at once: it tells <a href="dice.html">Dice</a> to choose a fresh value and it strikes the Pluck. That value is squeezed to a sensible range and run through <a href="scale.html">Scale</a>, which snaps it to the nearest note in your key (WHICH). The Pluck sounds <em>that</em> pitch, <em>that</em> instant. Three independent decisions — now, this note, yes-or-no — resolved at one point.</p>
+  <p>The two branches that trip people up:</p>
+  <table class="knob-table">
+    <tr><th>Branch</th><th>The question</th><th>Where the control lives</th></tr>
+    <tr><td>Clock</td><td>When?</td><td><a href="phasor.html">Phasor</a> rate/division; a <a href="sh-lfo.html">S/H&nbsp;LFO</a>; or a <a href="data-tables.html">Triggers</a> table read by a slow Phasor</td></tr>
+    <tr><td>Pitch + scale</td><td>Which note?</td><td><a href="dice.html">Dice</a>/random → <a href="scale.html">Scale</a>, <em>or</em> a hand-drawn <a href="data-tables.html">Pitches</a> table; <a href="root-key.html">Root Key</a> as the anchor</td></tr>
+    <tr><td>Probability</td><td>Whether it fires?</td><td><a href="chance.html">Chance</a> %, a <a href="data-tables.html">Probabilities</a> table, or <a href="logic-family.html">logic gates</a></td></tr>
+    <tr><td>Voice</td><td>Make the sound</td><td><a href="pluck.html">Pluck</a>, or an oscillator + <a href="adsr.html">envelope</a></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Where “custom scale” actually lives</h2>
+  <p>“Play in a custom scale” has two honest answers, and they’re just two different WHICH branches:</p>
+  <p><b>Quantize to the project key.</b> Generate a wandering pitch and run it through <a href="scale.html">Scale</a> <b>[6.0]</b>, which snaps to the current <em>project key signature</em>. The part people miss: Bitwig’s key-signature selector lets you switch scale degrees on and off, so you can define your <em>own</em> scale there — and every <a href="scale.html">Scale</a> module in the patch obeys it. Change the project scale mid-piece and the whole drone re-voices itself in tune. <a href="root-key.html">Root Key</a> <b>[6.0]</b> gives you the tonic as a pitch signal for the never-moving anchor underneath.</p>
+  <p><b>Hand-pick the notes.</b> A <a href="data-tables.html">Pitches</a> table <em>is</em> a custom scale — you draw the exact notes you want into its steps, so there is nothing to quantize; only your chosen notes can ever come out. Walk it degree-by-degree with <a href="scale-steps.html">Scale Steps</a> <b>[6.0]</b> or jump around it with <a href="step-access.html">Step Access</a> <b>[5.3]</b>. Use this when you want <em>composed</em> voice-leading rather than random-but-in-key.</p>
+  <p>Both are correct. One says “roll dice, then round to my scale”; the other says “only ever offer these notes.” Pick by how much you want chance to decide.</p>
+</section>
+
+<section>
+  <h2>In drone work</h2>
+  <p>This three-branch model is the engine under the manual’s generative recipes. <b>Tectonic Drift</b> runs it three times over: three voices, each a <a href="dice.html">Dice</a> → <a href="scale.html">Scale</a> pitch branch, each re-triggered by its own slow clock, all sitting on a static <a href="root-key.html">Root Key</a> sub. Because every voice quantizes to the same key, the chord can wander for minutes and never leave it. <b>Machine Room</b> is the same skeleton at a sparser setting: <code>Phasor → Triggers → Chance (25%) → Pluck</code> — struck-metal events that feel like a machine <em>doing things</em> rather than a loop.</p>
+  <p>The reason it reads as “alive” is timing you <em>don’t</em> synchronize. If the clock, the pitch changes, and the probability all move on unrelated slow cycles — a 0.3&nbsp;Hz pulse, a 0.05&nbsp;Hz drift, an 0.008&nbsp;Hz tide — no two events land in the same relationship twice, and the ear stops hearing a pattern. Probability plus deliberately out-of-phase clocks is what keeps a long drone from betraying its loop. Aligning everything to one clock is the mistake; keeping them coprime is the craft.</p>
+</section>
+
+<section>
+  <h2>Advanced</h2>
+  <p><b>Per-step probability.</b> Swap the single <a href="chance.html">Chance</a> percentage for a <a href="data-tables.html">Probabilities</a> table read by the <em>same</em> Phasor that drives the sequence. Now each step carries its own likelihood — a strong downbeat at 90%, ghost steps at 15% — so the pattern has a fixed skeleton that fills in differently every pass. “Which step” and “how likely is this step” stay locked because they share a read-head.</p>
+  <p><b>Conditions, not just dice.</b> <a href="logic-family.html">Logic gates</a> let you compound the WHETHER: <code>slow-clock AND Chance</code> fires only when a rare window and a dice roll agree — events that feel deliberate yet never repeat. <a href="logic-family.html">Sample&nbsp;/&nbsp;Hold</a> on the pitch branch freezes the note the instant the trigger passes, so the pitch can’t smear between strikes.</p>
+  <p><b>Decouple pitch-change from note-attack.</b> The pitch branch doesn’t have to update on every strike. Trigger the <a href="dice.html">Dice</a> from a <em>slower</em> clock than the Pluck and several notes will share a pitch before it moves — melody and rhythm on separate timelines, which is exactly how <a href="concept-phase.html">phase-as-time</a> wants you to think.</p>
+  <div class="gotcha"><b>Gotcha</b> — If you hear nothing, you almost certainly have WHEN and WHICH but no <em>attack</em>: a pitch cable sets what a voice <em>would</em> play, but only a trigger into an <a href="pluck.html">envelope</a> or Pluck makes it sound. A steady pitch with no gate is a drone; a gate with no pitch is a rhythm on one note; you need both cables arriving at the voice.</div>
+</section>
+
+<aside class="qr">
+  <h3>Quick reference</h3>
+  <ul>
+    <li><b>Type</b> — Core concept; assembling discrete notes from converging signals</li>
+    <li><b>The three branches</b> — <a href="phasor.html">Clock</a> (when) · <a href="scale.html">Pitch+Scale</a> (which) · <a href="chance.html">Probability</a> (whether)</li>
+    <li><b>Custom scale</b> — <a href="scale.html">Scale</a> obeys the project key, or draw notes into a <a href="data-tables.html">Pitches</a> table</li>
+    <li><b>Sounds like</b> — In-key notes that arrive unpredictably over a held bed</li>
+    <li><b>Pairs with</b> — <a href="concept-phase.html">Phase is time</a>, <a href="data-tables.html">The Data tables</a>, <a href="pluck.html">Pluck</a></li>
+  </ul>
+</aside>
+</main>
+<footer class="lfoot">
+  <div class="lwrap fnav">
+    <a class="fprev" href="concept-metering.html">← Watch the spectrum, not the clock</a>
+    <a class="fidx" href="index.html">Lesson index</a>
+    <a class="fnext" href="poly-grid.html">Poly Grid →</a>
+  </div>
+</footer>
+<script src="lesson.js"></script>
+</body>
+</html>
