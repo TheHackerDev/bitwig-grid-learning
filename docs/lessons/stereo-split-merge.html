@@ -16,7 +16,7 @@
   </div>
 </header>
 <main class="lwrap lesson">
-<p class="deck">Crack a stereo signal open, work on its halves separately, weld it back together. <code>Stereo Split</code> and <code>Stereo Merge</code> are how you process the center of a drone differently from its edges — the single biggest cheap upgrade to a static stereo image.</p>
+<p class="deck">Crack a stereo signal open, work on its halves separately, weld it back together. <code>Stereo Split</code> and <code>Stereo Merge</code> are how you process the center of a drone differently from its edges.</p>
 
 <section>
   <h2>What it is</h2>
@@ -37,7 +37,7 @@
 
 <section>
   <h2>How it really works</h2>
-  <p>The M/S transform is reversible: from M and S you can rebuild L = M+S and R = M−S (give or take scaling). Split and immediately merge, and nothing changes. The power move is breaking that symmetry — every difference you impose between the M path and the S path becomes a difference between the drone’s center and its edges:</p>
+  <p>The M/S transform is reversible — L = M+S, R = M−S, give or take scaling — so a split followed immediately by a merge changes nothing. The power move is breaking that symmetry: every difference you impose between the M path and the S path becomes a difference between the drone’s center and its edges.</p>
   <p><b>Filter them apart.</b> Dark mid, bright side is the classic huge-drone shape: weight in the middle, hiss and air at the walls. The reverse — bright mid, dark side — sounds focused and close.</p>
   <p><b>Level them apart.</b> The side path’s level is a width knob. An <a href="amplify.html">Amplify</a> on S, driven by a slow <a href="lfo.html">LFO</a>, makes the stereo field itself breathe — the room widens and narrows over minutes.</p>
   <p><b>Keep the sub mono.</b> A <a href="one-pole-filters.html">High-pass</a> on the side path (100–200 Hz) forces everything low into the center. Low frequencies carry no useful direction, and side-channel bass wastes headroom and wobbles the mono sum.</p>
@@ -46,16 +46,15 @@
 
 <section>
   <h2>In drone work</h2>
-  <p>This pair is the heavy tool in the manual’s stereo strategy (alongside Stereo-ize on level utilities and <a href="phase-wrap.html">Ø Wrap</a> phase offsets): split M/S at the end of the space stage, keep the mid clean and solid, and push the side through the character gear — <a href="blur.html">Blur</a>, a little <a href="bit-8.html">Bit-8</a>, a whisper of <a href="noise.html">Noise</a>-fed comb. Dark mid, corroded sides reads as a vast, rusting hall with a firm machine at its center.</p>
+  <p>This pair is the heavy tool in the manual’s stereo strategy (alongside Stereo-ize and <a href="phase-wrap.html">Ø Wrap</a> phase offsets): split M/S at the end of the space stage, keep the mid solid, and push the side through the character gear — <a href="blur.html">Blur</a>, a little <a href="bit-8.html">Bit-8</a>, a whisper of <a href="noise.html">Noise</a>-fed comb. Dark mid, corroded sides reads as a vast, rusting hall with a firm machine at its center.</p>
   <p>It also polices the low end in any recipe: after wideners like Chorus+ or Blur, an M/S split with a high-passed side puts the foundation back in the middle where Foundry Bed and Machine Room need it.</p>
 </section>
 
 <section>
   <h2>Advanced</h2>
   <p><b>Side-only space.</b> Diffusion on S alone (Blur, or a pair of <a href="all-pass-delay.html">All-pass Delays</a>) gives ambience that never blurs the center — the room without the wash.</p>
-  <p><b>Dual-mono L/R processing.</b> Split into left and right and give each channel a genuinely different treatment — two filters at slightly different cutoffs, two delays at unrelated times. Extreme decorrelation; merge and confirm the center still holds, because heavy asymmetry can smear it.</p>
+  <p><b>Dual-mono L/R processing.</b> Split into left and right and give each channel a genuinely different treatment — two filters at slightly different cutoffs, two delays at unrelated times. Extreme decorrelation; confirm afterward that the center still holds.</p>
   <p><b>Nonlinear asymmetry.</b> A shaper on only one path (drive the mid, not the side) changes how the image folds down: distortion products appear in the center while the edges stay clean — an unsettling, close-up aggression.</p>
-  <p><b>Meter it.</b> An <code>Oscilloscope</code> or <a href="concept-metering.html">meter</a> on the S output is a width meter for free: the louder S runs relative to M, the wider (and less mono-proof) the drone.</p>
 </section>
 
 <aside class="qr">
